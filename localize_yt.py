@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import tempfile
+import time
 from pathlib import Path
 
 from deep_translator import GoogleTranslator
@@ -21,19 +22,28 @@ def _translate_text(text: str, lang: str) -> str:
     if not text.strip():
         return text
     translator = GoogleTranslator(source="en", target=lang)
-    # Chunk under 4500 chars for translator limit
+
+    def _call(chunk: str) -> str:
+        for attempt in range(3):
+            try:
+                time.sleep(1.2)
+                return translator.translate(chunk) or chunk
+            except Exception:
+                time.sleep(3 * (attempt + 1))
+        return chunk
+
     if len(text) <= 4500:
-        return translator.translate(text) or text
+        return _call(text)
     parts: list[str] = []
     cur = ""
     for line in text.splitlines(keepends=True):
         if len(cur) + len(line) > 4200:
-            parts.append(translator.translate(cur) or cur)
+            parts.append(_call(cur))
             cur = line
         else:
             cur += line
     if cur:
-        parts.append(translator.translate(cur) or cur)
+        parts.append(_call(cur))
     return "".join(parts)
 
 
