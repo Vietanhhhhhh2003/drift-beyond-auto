@@ -76,6 +76,66 @@
       "narration": "Because Martian air is one hundred times thinner than Earth's and mostly carbon dioxide, sounds on Mars travel slightly slower and fade quickly—making high-pitched voices sound strangely muffled across short distances."
     },
     {
+      "chapter": "Why Sound Needs a Medium",
+      "query": "earth atmosphere waves clouds from space",
+      "media_type": "image",
+      "narration": "Every sound you have ever heard—a distant train, rainfall against glass, or the quiet rhythm of your own breathing—is a physical ripple moving through matter. When something vibrates, it nudges the air molecules right beside it, which nudge their neighbors, sending a tiny wave of compression outward until it reaches your eardrum. Remove the air, and the chain breaks immediately. In the near-perfect vacuum between planets, molecules are spaced so far apart that a vibrating bell or roaring rocket engine cannot push them into a wave. Out there, no matter how violent an explosion looks, silence surrounds it."
+    },
+    {
+      "chapter": "The Myth of Roaring Starships",
+      "query": "space shuttle launch plume nasa",
+      "media_type": "image",
+      "narration": "Science fiction films taught generations of us to expect thunderous rumbles whenever a spacecraft sweeps past the camera. In reality, if you floated a short distance away from an orbital thruster firing in vacuum, you would hear nothing at all. Inside the spacecraft, however, astronauts hear plenty. Fans hum continuously to keep air circulating so carbon dioxide does not pool around sleeping crew members. Pumps whirr, metal panels creak subtly as sunlight warms one side of the hull and shadow cools the other, and every tap against a bulkhead travels straight through the aluminum walls into the cabin air."
+    },
+    {
+      "chapter": "Sonification: Turning Light into Sound",
+      "query": "chandra xray nebula supernova remnant",
+      "media_type": "image",
+      "narration": "When you hear NASA release an eerie, haunting audio clip of a black hole or a distant nebula, you are not listening to sound waves captured by a microphone in space. Instead, astronomers use a technique called data sonification. Telescopes like Hubble, Chandra, and the James Webb Space Telescope record invisible X-rays, infrared light, and radio waves arriving from across the cosmos. Scientists then map brightness, frequency, and position onto musical pitches, volume, and stereo channels. The result lets our ears explore light waves that our eyes could never see, translating silent cosmic structures into ambient harmonies."
+    },
+    {
+      "chapter": "Plasma Waves Around Earth",
+      "query": "earth magnetosphere aurora borealis space",
+      "media_type": "image",
+      "narration": "Even though empty space carries no acoustic sound, it is filled with invisible electromagnetic waves—and some of them oscillate at the exact frequencies human ears can hear. High above Earth's atmosphere, trapped inside our planet's magnetic field, charged particles from the solar wind spiral along magnetic field lines. Spacecraft equipped with plasma-wave antennas pick up these fluctuating electric and magnetic fields and convert them directly into audio signals. When played through speakers, Earth's magnetosphere produces rising whistles, ghostly chirps known as chorus waves, and soft whistling tones caused by lightning bolts striking thousands of miles below."
+    },
+    {
+      "chapter": "The Deep Hum of Jupiter",
+      "query": "jupiter aurora radio waves juno",
+      "media_type": "image",
+      "narration": "No planet in our solar system sings in radio frequencies quite like Jupiter. With a magnetic field roughly twenty thousand times stronger than Earth's and volcanic moons feeding tons of sulfur and oxygen into space every second, Jupiter acts like a colossal natural radio transmitter. As NASA's Juno spacecraft dove through the giant planet's auroras, its instruments recorded sweeping electromagnetic whispers, crackling bursts, and deep resonant tones. Played back as audio, Jupiter sounds like a windswept ocean cavern—an electric portrait of storms larger than our entire planet."
+    },
+    {
+      "chapter": "Saturn's Eerie Radio Choir",
+      "query": "saturn rings cassini spacecraft space",
+      "media_type": "image",
+      "narration": "Before the Cassini spacecraft plunged into Saturn's atmosphere in twenty-seventeen, it spent thirteen years listening to the ringed giant's electromagnetic environment. Around Saturn's poles, radio emissions shift up and down in frequency like a slow, otherworldly choir, rising and falling in sweeping arcs over minutes and hours. Scientists discovered that these radio waves are tightly linked to Saturn's auroras and even the subtle gravitational tug of its icy moons. Though an astronaut floating beside the rings would experience total acoustic silence, Saturn's magnetic field is alive with constant electromagnetic motion."
+    },
+    {
+      "chapter": "Listening to Mars with a Real Microphone",
+      "query": "mars perseverance rover surface landscape",
+      "media_type": "image",
+      "narration": "Unlike deep space, some worlds do have enough atmosphere to carry real acoustic sound—and in twenty-twenty-one, NASA's Perseverance rover finally let humanity hear another planet directly. Mars's air is roughly one hundred times thinner than Earth's and made mostly of carbon dioxide. Because the air is so thin and cold, sounds on Mars are noticeably quieter, muffled, and slightly delayed. High-pitched tones fade out quickly over just a few yards, while lower frequencies travel a little farther. Listening to Martian wind through Perseverance's microphone feels strangely familiar yet unmistakably alien—a soft, dry breeze sweeping across an ancient desert."
+    },
+    {
+      "chapter": "The Crushing Thunder of Venus",
+      "query": "venus surface radar magellan nasa",
+      "media_type": "image",
+      "narration": "If Mars whispers, Venus would roar. With an atmospheric pressure ninety times greater than Earth's—roughly equivalent to standing half a mile underwater—Venus's dense carbon dioxide air conducts sound with extraordinary efficiency. Soviet Venera landers in the nineteen-eighties actually carried acoustic sensors to the surface and recorded the low, steady rumble of scorching winds sweeping across basalt plains. In air that thick, even a gentle breeze carries heavy momentum, and any thunderclap from Venus's sulfuric clouds would travel for miles like a deep underwater boom."
+    },
+    {
+      "chapter": "The Low B-Flat of a Black Hole",
+      "query": "perseus galaxy cluster black hole chandra",
+      "media_type": "image",
+      "narration": "Surprisingly, there actually is a place in deep space where real pressure waves ripple across millions of light-years. At the heart of the Perseus galaxy cluster, two hundred and fifty million light-years away, a supermassive black hole periodically sends shockwaves into the vast cloud of hot gas surrounding the cluster. Astronomers at the Chandra X-ray Observatory noticed concentric ripples in that gas—literal acoustic pressure waves traveling through interstellar plasma. Their pitch is a B-flat, fifty-seven octaves below middle C, far too deep for any human ear to detect, resonating across space for hundreds of thousands of years."
+    },
+    {
+      "chapter": "Rest in the Cosmic Silence",
+      "query": "milky way night sky calm stars",
+      "media_type": "image",
+      "narration": "So when you look up at the stars tonight, remember that the silence of space is not empty—it is simply peaceful. Light crosses billions of years without making a whisper, plasma waves dance silently inside planetary magnetic fields, and distant stars burn in calm, unbroken quiet. Only where atmospheres gather around worlds like ours does the universe find a voice to speak in wind, rain, and song. Let your thoughts settle into that same stillness now, breathing slowly as the night carries you into deep, uninterrupted rest."
+    },
+    {
       "chapter": "10. Listening Peacefully to the Cosmos",
       "query": "nebula cloud space",
       "media_type": "video",

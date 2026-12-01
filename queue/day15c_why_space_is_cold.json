@@ -76,6 +76,66 @@
       "narration": "Down here on Earth, our thin blue atmosphere acts like a gentle thermal blanket—circulating equatorial warmth toward the poles through winds and ocean currents while keeping nights mild long after sunset."
     },
     {
+      "chapter": "Heat Without Air",
+      "query": "sun corona solar radiation space",
+      "media_type": "image",
+      "narration": "To understand why space feels freezing right next to a blazing star, we have to look closely at what heat actually is. On Earth, we are surrounded by an ocean of air molecules—nitrogen, oxygen, water vapor, and carbon dioxide—constantly bumping into our skin and into one another. When sunlight warms the ground, the ground warms the air, and that air carries thermal energy around the planet through conduction and convection. In the vacuum of space, there is almost no matter to hold or transfer that energy. Sunlight travels across ninety-three million miles as pure electromagnetic radiation, passing silently through empty blackness without warming the emptiness itself."
+    },
+    {
+      "chapter": "The Thermometer Paradox",
+      "query": "international space station orbit earth sunlight",
+      "media_type": "image",
+      "narration": "If you placed a thermometer in deep space, its reading would depend entirely on whether it was facing a star or sitting in shadow. In direct sunlight near Earth's orbit, an unshielded metal surface can heat up to more than two hundred and fifty degrees Fahrenheit, hot enough to boil water instantly if there were pressure to keep it liquid. Yet step just a few feet behind a spacecraft's solar shield, into the shadow of the hull, and the temperature plunges below minus two hundred and fifty degrees Fahrenheit. Nothing in the vacuum brings warmth around the corner. Light travels in straight lines, and where photons cannot reach, cold dominates."
+    },
+    {
+      "chapter": "How Objects Lose Heat",
+      "query": "infrared earth thermal space view",
+      "media_type": "image",
+      "narration": "Every warm object in the universe continuously glows in infrared light, quietly shedding its internal energy into the dark. On Earth, a cup of tea cools down mainly because cooler air touches its surface and rises away. In space, there is no breeze to carry heat off. Instead, planets, moons, asteroids, and astronauts lose warmth strictly through thermal radiation. Because the surrounding cosmos sits near minus four hundred and fifty-four degrees Fahrenheit—just two point seven Kelvin above absolute zero—anything warm radiates its energy outward far faster than the faint background glow of the universe can ever replenish it."
+    },
+    {
+      "chapter": "Why Sunlight Feels Different on Mercury",
+      "query": "mercury planet surface craters messenger",
+      "media_type": "image",
+      "narration": "Mercury offers one of the strangest demonstrations of this rule in our solar system. Orbiting closer to the Sun than any other planet, its daytime surface bakes at roughly eight hundred degrees Fahrenheit. One might assume the entire world is a furnace. Yet Mercury has virtually no atmosphere to trap that warmth or carry it to the night side. As the planet slowly rotates into darkness, the heat escapes straight into space. By midnight, temperatures on Mercury drop to nearly minus two hundred and ninety degrees Fahrenheit—cold enough that permanent water ice survives inside deep polar craters that never see a single ray of sunlight."
+    },
+    {
+      "chapter": "Venus and the Blanket of Gas",
+      "query": "venus clouds atmosphere ultraviolet",
+      "media_type": "image",
+      "narration": "Compare Mercury with its neighbor Venus, which orbits nearly twice as far from the Sun yet holds the title of hottest planet in the solar system. Venus is wrapped in a crushing atmosphere of carbon dioxide and sulfuric acid clouds. Sunlight filters down to the surface, warms the rock, and tries to escape as infrared radiation. Instead of slipping freely back into space, that infrared energy is absorbed and re-emitted in every direction by the thick greenhouse gases. Even on Venus's night side, the temperature stays near nine hundred degrees Fahrenheit. The Sun provides the spark, but an atmosphere decides whether a world keeps it."
+    },
+    {
+      "chapter": "Earth's Gentle Equilibrium",
+      "query": "earth atmosphere blue horizon space",
+      "media_type": "image",
+      "narration": "Our own planet sits in a remarkably delicate balance between those two extremes. Earth's atmosphere is thin compared to the size of the globe—if the planet were an apple, the breathable air would be thinner than its skin—yet it performs a quiet miracle every second. Nitrogen, oxygen, water vapor, and trace gases hold enough daytime warmth to keep oceans liquid through the night, while winds and ocean currents gently redistribute tropical heat toward the frozen poles. Without that thin blanket, Earth's average surface temperature would plunge below freezing, turning our blue world into a silent sphere of ice."
+    },
+    {
+      "chapter": "Inside the Solar Corona",
+      "query": "solar flare sun surface nasa sdo",
+      "media_type": "image",
+      "narration": "There is another twist hidden near the Sun itself that surprises almost everyone who hears it for the first time. The visible surface of the Sun, the photosphere, glows at about ten thousand degrees Fahrenheit. Yet the Sun's outer atmosphere, the wispy corona stretching millions of miles into space, reaches temperatures of over two million degrees. How could an astronaut fly near a two-million-degree region and not instantly vaporize? The answer lies in density. The corona is so extraordinarily thin—billions of times less dense than Earth's air—that even fast-moving particles rarely collide with a spacecraft. Temperature measures particle speed, while heat transfer depends on how many particles actually hit you."
+    },
+    {
+      "chapter": "The Echo of the Big Bang",
+      "query": "cosmic microwave background planck space",
+      "media_type": "image",
+      "narration": "Travel far beyond the orbits of Neptune and Pluto, out into the vast stretches between stars and galaxies, and even starlight fades to faint pinpricks. Yet space never reaches absolute zero, the theoretical floor where all atomic motion ceases. Every cubic centimeter of the universe is still bathed in the Cosmic Microwave Background—the stretched, cooled afterglow of the universe's fiery birth nearly fourteen billion years ago. Over billions of years of cosmic expansion, that ancient light cooled from thousands of degrees down to a whisper of microwave energy at minus four hundred and fifty-four point eight degrees Fahrenheit, setting the baseline chill of the cosmos."
+    },
+    {
+      "chapter": "Keeping Astronauts Warm and Cool",
+      "query": "astronaut spacewalk earth background nasa",
+      "media_type": "image",
+      "narration": "For engineers designing spacesuits and orbital habitats, the challenge in space is often not staying warm—it is getting rid of heat. Inside a sealed, insulated spacesuit, a working astronaut's body generates warmth just like a furnace. With no surrounding air to carry that sweat and body heat away, an astronaut would quickly overheat without help. Modern spacesuits weave miles of thin water-filled tubing directly against the skin, circulating chilled water to absorb body heat and carry it to a porous plate on the backpack, where tiny amounts of water sublimate into the vacuum, carrying excess warmth into the void."
+    },
+    {
+      "chapter": "Drifting Through the Quiet Dark",
+      "query": "deep space nebula stars hubble",
+      "media_type": "image",
+      "narration": "When we step back and look at the night sky, the coldness of space stops feeling harsh and begins to feel serene. The Sun pours unimaginable energy outward every millisecond, yet the emptiness around it remains calm, dark, and unbothered. Heat belongs to matter—to planets, oceans, atmospheres, and living things gathered together in rare pockets of warmth. Between those islands of light, the universe rests in a stillness nearly fourteen billion years in the making. Take a slow breath, let your shoulders soften, and let the quiet scale of the cosmos carry you gently toward sleep."
+    },
+    {
       "chapter": "10. Quiet Sunlight Crossing the Void",
       "query": "stars cosmos",
       "media_type": "video",
