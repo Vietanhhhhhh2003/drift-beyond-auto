@@ -43,6 +43,7 @@ def main() -> None:
         py, "-u", str(uploader),
         "--video", str(long_mp4),
         "--privacy", args.privacy,
+        "--localize",
         "--auto-comment",
         "Which part of tonight's journey fascinated you most? Let us know below! 🌌\n\n💤 Full Sleep & Study Playlist: https://www.youtube.com/playlist?list=PLFwQqhGuAcqA",
     ]
