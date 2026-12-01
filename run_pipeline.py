@@ -39,7 +39,13 @@ def main() -> None:
     uploader = Path(__file__).parent / "upload_youtube.py"
 
     # Upload long-form video first and capture its YouTube Video ID
-    long_cmd = [py, "-u", str(uploader), "--video", str(long_mp4), "--privacy", args.privacy]
+    long_cmd = [
+        py, "-u", str(uploader),
+        "--video", str(long_mp4),
+        "--privacy", args.privacy,
+        "--auto-comment",
+        "Which part of tonight's journey fascinated you most? Let us know below! 🌌\n\n💤 Full Sleep & Study Playlist: https://www.youtube.com/playlist?list=PLFwQqhGuAcqA",
+    ]
     if args.playlist:
         long_cmd.extend(["--add-to-playlist", args.playlist])
     long_proc = subprocess.run(
@@ -60,7 +66,10 @@ def main() -> None:
     for short_mp4 in short_mp4s:
         cmd = [py, "-u", str(uploader), "--video", str(short_mp4), "--privacy", args.privacy]
         if long_url:
-            cmd.extend(["--related-url", long_url])
+            cmd.extend([
+                "--related-url", long_url,
+                "--auto-comment", f"▶ Full 10-minute documentary here: {long_url}\nWhat topic should Drift Beyond explore next? 👇",
+            ])
         short_proc = subprocess.run(cmd)
         if short_proc.returncode != 0:
             raise SystemExit(f"Upload failed for {short_mp4}")

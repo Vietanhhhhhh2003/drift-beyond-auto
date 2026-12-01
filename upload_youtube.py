@@ -73,6 +73,7 @@ def main() -> None:
     parser.add_argument("--thumbnail", type=Path, default=None, help="Path to 1280x720 thumbnail .jpg/.png (auto-detected if omitted).")
     parser.add_argument("--related-url", default=None, help="Optional full documentary URL to prepend to description.")
     parser.add_argument("--add-to-playlist", default=None, help="Optional playlist title to add this video into (created if missing).")
+    parser.add_argument("--auto-comment", default=None, help="Optional engagement comment to post under the uploaded video.")
     parser.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
     parser.add_argument("--publish-at", default=None, help="Optional ISO-8601 UTC time for scheduled publish (requires private), e.g. 2026-11-28T14:00:00Z")
     parser.add_argument("--category-id", default="28", help="YouTube category ID (28 = Science & Technology, 27 = Education).")
@@ -179,6 +180,21 @@ def main() -> None:
             body={"snippet": {"playlistId": pl_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
         ).execute()
         print(f"Added {video_id} to playlist '{pl_title}'")
+
+    if args.auto_comment:
+        try:
+            youtube.commentThreads().insert(
+                part="snippet",
+                body={
+                    "snippet": {
+                        "videoId": video_id,
+                        "topLevelComment": {"snippet": {"textOriginal": args.auto_comment}},
+                    }
+                },
+            ).execute()
+            print(f"Posted engagement comment on {video_id}")
+        except Exception as exc:
+            print(f"Auto-comment skipped: {exc}")
 
 
 if __name__ == "__main__":
