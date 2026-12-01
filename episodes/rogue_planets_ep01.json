@@ -1,0 +1,141 @@
+﻿{
+  "title": "Rogue Planets: Worlds Drifting Alone in Eternal Darkness (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "exoplanet dark space stars",
+  "thumbnail_subtitle": "Billions of sunless worlds wandering through the dark between stars",
+  "short_hook": "WORLDS WITH NO SUN",
+  "description": "Far beyond the warmth of any star, billions of rogue planets drift silently through interstellar darkness. In this calm space documentary, explore how these orphan worlds are born, what their frozen surfaces look like, and whether life could survive beneath their ice.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "rogue planets",
+    "space documentary",
+    "astronomy",
+    "sleep documentary",
+    "deep space",
+    "exoplanets",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. Worlds Without a Sun",
+      "query": "deep space stars darkness",
+      "media_type": "video",
+      "narration": "Imagine standing on the surface of a planet where the sky never brightens. There is no sunrise, no afternoon, and no sunset. Overhead, the constellations hang motionless in pitch-black space, uninterrupted by the glare of any sun. Welcome to the strange reality of a rogue planet, a world cast adrift into the cold expanse between the stars."
+    },
+    {
+      "chapter": "1. Worlds Without a Sun",
+      "query": "milky way galaxy stars",
+      "media_type": "video",
+      "narration": "For most of human history, we assumed planets could only exist in neat, predictable orbits around stars, like our Earth circling the Sun. Yet modern infrared telescopes have revealed a startling truth. Our Milky Way galaxy may hold billions, perhaps even trillions, of planetary worlds wandering entirely alone."
+    },
+    {
+      "chapter": "1. Worlds Without a Sun",
+      "query": "infrared space telescope",
+      "media_type": "image",
+      "narration": "These orphan worlds are not science fiction. Astronomers have already spotted dozens of them glowing faintly in infrared light, drifting silently across the galactic dark at tens of thousands of miles per hour."
+    },
+    {
+      "chapter": "2. How a Planet Loses Its Star",
+      "query": "protoplanetary disk star formation",
+      "media_type": "video",
+      "narration": "To understand how a planet becomes a wanderer, we have to travel back to the violent youth of a solar system. When a new star ignites inside a swirling cloud of gas and dust, dozens of young planets begin to form at the same time."
+    },
+    {
+      "chapter": "2. How a Planet Loses Its Star",
+      "query": "jupiter planet space",
+      "media_type": "video",
+      "narration": "In those early millions of years, orbits are unstable and crowded. Giant worlds like Jupiter or Saturn act like gravitational slingshots. If a smaller rocky planet passes too close to a gas giant, the encounter can fling the smaller world outward, faster than the escape velocity of its home star."
+    },
+    {
+      "chapter": "2. How a Planet Loses Its Star",
+      "query": "binary star system",
+      "media_type": "image",
+      "narration": "Other rogue planets are born when two stars pass near each other in a dense stellar nursery. Their competing gravity tears planetary systems apart, scattering entire worlds into the void like leaves in a cosmic wind."
+    },
+    {
+      "chapter": "2. How a Planet Loses Its Star",
+      "query": "nebula cloud space",
+      "media_type": "video",
+      "narration": "Some astronomers even believe a few giant rogue planets never belonged to a star at all. Instead, they formed directly from collapsing pockets of interstellar gas, like tiny failed stars that never grew massive enough to ignite nuclear fusion."
+    },
+    {
+      "chapter": "3. The Surface of Eternal Night",
+      "query": "ice planet surface space",
+      "media_type": "image",
+      "narration": "Once a planet is ejected from its solar system, its fate changes forever. As it moves farther from its parent star, temperatures plummet. Within a few million years, oceans freeze solid, and any remaining atmosphere begins to condense into snow."
+    },
+    {
+      "chapter": "3. The Surface of Eternal Night",
+      "query": "pluto surface ice mountains",
+      "media_type": "image",
+      "narration": "On an Earth-sized rogue planet, the surface would resemble an endless, silent desert of nitrogen and water ice, colder than minus two hundred degrees Celsius. No wind would blow across its frozen plains, and no rain would ever fall."
+    },
+    {
+      "chapter": "3. The Surface of Eternal Night",
+      "query": "aurora borealis space earth",
+      "media_type": "video",
+      "narration": "Yet even in total darkness, a rogue planet may not be completely dead. If it still possesses a strong magnetic field, passing cosmic rays could spark faint, ghostly auroras shimmering silently across the endless night sky."
+    },
+    {
+      "chapter": "4. Hidden Oceans Beneath the Ice",
+      "query": "europa ice crust ocean",
+      "media_type": "video",
+      "narration": "Surprisingly, freezing on the outside does not always mean frozen on the inside. Deep beneath miles of insulating ice, a rogue planet retains internal heat from its formation and from radioactive elements decaying within its rocky core."
+    },
+    {
+      "chapter": "4. Hidden Oceans Beneath the Ice",
+      "query": "deep ocean hydrothermal vent",
+      "media_type": "video",
+      "narration": "Combined with a thick blanket of hydrogen gas in the atmosphere that traps heat like a greenhouse, some rogue worlds could maintain vast, liquid oceans hidden beneath their icy shells for billions of years."
+    },
+    {
+      "chapter": "4. Hidden Oceans Beneath the Ice",
+      "query": "bioluminescent deep sea",
+      "media_type": "video",
+      "narration": "Here on Earth, we find thriving ecosystems around deep-sea hydrothermal vents, miles below the ocean surface where sunlight has never touched. If similar volcanic vents exist at the bottom of a rogue planet's subsurface ocean, primitive microbial life could quietly endure in complete isolation from the universe above."
+    },
+    {
+      "chapter": "5. How We Find Invisible Worlds",
+      "query": "gravitational lensing space",
+      "media_type": "video",
+      "narration": "Detecting a dark planet floating in dark space is one of the hardest challenges in astronomy. Because they reflect almost no starlight, ordinary telescopes cannot see them directly."
+    },
+    {
+      "chapter": "5. How We Find Invisible Worlds",
+      "query": "hubble deep field",
+      "media_type": "image",
+      "narration": "Instead, scientists rely on a clever trick predicted by Albert Einstein called gravitational microlensing. When an invisible rogue planet passes directly in front of a distant background star, its gravity acts like a magnifying glass, briefly bending and brightening the star's light for a few hours or days."
+    },
+    {
+      "chapter": "5. How We Find Invisible Worlds",
+      "query": "nancy grace roman space telescope",
+      "media_type": "image",
+      "narration": "Soon, NASA's Nancy Grace Roman Space Telescope will survey the center of the Milky Way with unprecedented sensitivity, expected to uncover hundreds of new Earth-sized rogue planets drifting between the stars."
+    },
+    {
+      "chapter": "6. Could One Enter Our Solar System?",
+      "query": "solar system planets orbit",
+      "media_type": "video",
+      "narration": "With billions of wanderers roaming the galaxy, a natural question arises: could a rogue planet ever drift into our own solar system? Statistically, space is unimaginably vast, so a direct collision with Earth is extraordinarily unlikely."
+    },
+    {
+      "chapter": "6. Could One Enter Our Solar System?",
+      "query": "comet oort cloud space",
+      "media_type": "image",
+      "narration": "However, even a distant pass through the outer edge of our solar system, in the icy Oort Cloud, could disturb thousands of dormant comets, sending a slow-motion shower of icy visitors toward the inner planets over millions of years."
+    },
+    {
+      "chapter": "6. Could One Enter Our Solar System?",
+      "query": "earth from space iss",
+      "media_type": "video",
+      "narration": "As you rest tonight beneath a quiet sky, remember that the darkness between the stars is not empty. Out there in the silent void, countless orphan worlds are drifting onward, carrying frozen oceans, ancient heat, and mysteries waiting to be discovered."
+    }
+  ]
+}
+
+

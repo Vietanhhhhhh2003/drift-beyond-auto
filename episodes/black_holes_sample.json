@@ -1,0 +1,45 @@
+﻿{
+  "title": "What Happens If You Fall Into a Black Hole? (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_subtitle": "A quiet journey to the edge of gravity, light, and time",
+  "description": "A calm, scientifically grounded journey to the event horizon of a supermassive black hole. Relax and explore how gravity, light, and time behave at the edge of the cosmos.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "tags": [
+    "space documentary",
+    "black hole",
+    "astronomy",
+    "space sleep",
+    "cosmos"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. The Edge of Darkness",
+      "query": "black hole",
+      "media_type": "video",
+      "narration": "Imagine drifting quietly through deep space, miles away from the nearest star. Ahead of you lies a region where light itself cannot escape: the event horizon of a supermassive black hole."
+    },
+    {
+      "chapter": "2. Time Slows Down",
+      "query": "hubble galaxy",
+      "media_type": "video",
+      "narration": "As you move closer, gravity begins to bend both space and time. To an observer watching from far away, your clock appears to slow down, until you seem frozen at the boundary forever."
+    },
+    {
+      "chapter": "3. The Invisible Pull",
+      "query": "nebula",
+      "media_type": "video",
+      "narration": "Yet from your own perspective, time flows normally. Around you, superheated gas swirls in a glowing accretion disk, illuminating the final moments before the point of no return."
+    },
+    {
+      "chapter": "4. Beyond the Horizon",
+      "query": "carina nebula james webb",
+      "media_type": "image",
+      "narration": "Once you cross the event horizon, every direction forward leads deeper toward the center. What lies at the singularity remains one of the greatest mysteries in modern physics."
+    }
+  ]
+}
+
+

@@ -1,0 +1,62 @@
+name: Drift Beyond Daily YouTube Auto
+
+on:
+  schedule:
+    # 04:05 UTC = 11:05 AM Vietnam time (UTC+7)
+    - cron: '5 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Restore YouTube OAuth credentials from Secrets
+        env:
+          YOUTUBE_CLIENT_SECRETS: ${{ secrets.YOUTUBE_CLIENT_SECRETS }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+        run: |
+          if [ -z "$YOUTUBE_CLIENT_SECRETS" ] || [ -z "$YOUTUBE_TOKEN" ]; then
+            echo "Missing YOUTUBE_CLIENT_SECRETS or YOUTUBE_TOKEN in GitHub Secrets!"
+            exit 1
+          fi
+          printf '%s' "$YOUTUBE_CLIENT_SECRETS" > client_secrets.json
+          printf '%s' "$YOUTUBE_TOKEN" > youtube_token.json
+
+      - name: Run daily pipeline (Long video + Thumbnail + 2 Shorts + Upload + Cleanup)
+        run: |
+          python -u auto_daily.py --queue queue --out output --count 1 --privacy public
+
+      - name: Remove temporary credentials
+        if: always()
+        run: rm -f client_secrets.json youtube_token.json
+
+      - name: Commit updated queue and anti-duplicate history
+        run: |
+          git config user.name "drift-beyond-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add queue/ assets_cache/used_nasa_ids.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: publish daily episode [skip ci]"
+            git push
+          else
+            echo "No queue changes to commit."
+          fi

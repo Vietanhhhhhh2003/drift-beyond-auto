@@ -1,0 +1,60 @@
+﻿{
+  "title": "Neutron Stars: The Deadliest Objects in the Universe (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "neutron star pulsar space",
+  "thumbnail_subtitle": "A teaspoon of this star weighs as much as Mount Everest",
+  "short_hook": "DEADLIEST STARS IN SPACE",
+  "description": "When giant stars collapse, they leave behind neutron stars â€” city-sized spheres of unimaginable density, spinning hundreds of times per second. Drift quietly through the physics of pulsars, magnetars, and cosmic extremes.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": false,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": ["neutron star", "pulsar", "magnetar", "space documentary", "sleep documentary", "drift beyond"],
+  "scenes": [
+    {
+      "chapter": "1. Born From a Supernova",
+      "query": "supernova explosion space",
+      "media_type": "video",
+      "narration": "Deep in the quiet expanses of our galaxy, some of the most extreme objects ever discovered are born in blinding violence. When a massive star runs out of nuclear fuel, its core collapses in a fraction of a second, triggering a supernova explosion that outshines an entire galaxy."
+    },
+    {
+      "chapter": "1. Born From a Supernova",
+      "query": "crab nebula hubble",
+      "media_type": "image",
+      "narration": "What remains at the center of that glowing debris cloud is neither a normal star nor a black hole. It is a neutron star, a city-sized ember compressed to densities that defy everyday imagination."
+    },
+    {
+      "chapter": "2. Unimaginable Density",
+      "query": "neutron star",
+      "media_type": "video",
+      "narration": "Imagine squeezing more mass than our entire Sun into a sphere only twenty kilometers wide, roughly the size of a single city. Gravity crushes protons and electrons together until the entire object becomes a giant ball of tightly packed neutrons."
+    },
+    {
+      "chapter": "2. Unimaginable Density",
+      "query": "deep space stars",
+      "media_type": "image",
+      "narration": "If you could somehow scoop up a single teaspoon of neutron star matter and bring it to Earth, it would weigh roughly a billion tons, about the same as an entire mountain range."
+    },
+    {
+      "chapter": "3. Cosmic Lighthouses",
+      "query": "pulsar space animation",
+      "media_type": "video",
+      "narration": "Because the star shrinks so dramatically while keeping its spin, it rotates at astonishing speeds. Some neutron stars spin hundreds of times every single second, sweeping twin beams of radio waves across the cosmos like giant lighthouses. We call these spinning beacons pulsars."
+    },
+    {
+      "chapter": "4. Magnetars",
+      "query": "magnetic field space",
+      "media_type": "video",
+      "narration": "Even stranger are magnetars, neutron stars with magnetic fields trillions of times stronger than Earth's. From a thousand kilometers away, a magnetar's magnetism is powerful enough to distort the very atoms inside your body."
+    },
+    {
+      "chapter": "4. Magnetars",
+      "query": "galaxy stars cosmos",
+      "media_type": "image",
+      "narration": "Yet from light-years away, these silent remnants drift peacefully through the dark, marking the graves of ancient stars that once lit up the early universe."
+    }
+  ]
+}
+

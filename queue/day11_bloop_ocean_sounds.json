@@ -1,0 +1,205 @@
+{
+  "title": "The Strangest Unexplained Sounds Ever Recorded in the Deep Ocean (Calm Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "underwater sound waves ocean",
+  "thumbnail_subtitle": "From The Bloop to Julia—what echoes through the abyss?",
+  "short_hook": "STRANGEST DEEP OCEAN SOUNDS",
+  "short_hook_2": "THE MYSTERY OF JULIA & UPSWEEP",
+  "description": "Light vanishes quickly underwater, so sound rules the deep sea. Explore the eerie, fascinating mysteries behind Upsweep, Julia, Slow Down, and the Western Pacific Biotwang.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "ocean sounds",
+    "the bloop",
+    "deep sea mystery",
+    "hydrophone",
+    "sleep documentary",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. A World Built of Sound",
+      "query": "deep ocean underwater",
+      "media_type": "video",
+      "narration": "While light fades within a few hundred meters beneath the ocean surface, sound travels nearly five times faster in water than in air and can cross entire ocean basins without fading. In the silent depths, hydrophones—underwater microphones—listen to a hidden world we could never see with cameras."
+    },
+    {
+      "chapter": "1. A World Built of Sound",
+      "query": "pacific ocean space",
+      "media_type": "image",
+      "narration": "During the Cold War, networks of seafloor hydrophones were laid across the Atlantic and Pacific to track submarines. When scientists later gained access to those sensitive listening arrays, they began hearing strange, resonant calls echoing from miles beneath the waves."
+    },
+    {
+      "chapter": "2. Upsweep: The Endless Rising Hum",
+      "query": "underwater volcano ocean",
+      "media_type": "video",
+      "narration": "One of the longest-running mysteries is a sound called Upsweep, first recorded in nineteen ninety-one. It consists of a long train of narrow-band upsweeping tones, each lasting several seconds, loud enough to be heard across the entire Pacific Ocean. Remarkably, Upsweep peaks every spring and autumn, and scientists still debate whether underwater volcanic activity causes it."
+    },
+    {
+      "chapter": "3. Julia: A Voice From the Ice",
+      "query": "antarctica ice ocean",
+      "media_type": "video",
+      "narration": "In March nineteen ninety-nine, microphones recorded a haunting, almost vocal-sounding groan lasting about fifteen seconds, nicknamed Julia. It was so loud it registered across the entire Equatorial Pacific array. Later analysis traced Julia to a massive Antarctic iceberg grinding slowly aground against the seafloor."
+    },
+    {
+      "chapter": "4. Slow Down and the Shifting Glaciers",
+      "query": "glacier ocean ice",
+      "media_type": "image",
+      "narration": "Two years earlier, in nineteen ninety-seven, another seven-minute-long sound gradually dropped in frequency until it faded away, earning the name Slow Down. Like Julia, researchers eventually linked it to the friction of a giant Antarctic ice sheet scraping over rock—reminding us how loudly Earth's polar ice sings beneath the water."
+    },
+    {
+      "chapter": "5. The Western Pacific Biotwang",
+      "query": "whale ocean underwater",
+      "media_type": "video",
+      "narration": "Even stranger was a five-part metallic chime recorded near the Mariana Trench in two thousand fourteen, sounding almost like a sci-fi starship sonar. Known as the Western Pacific Biotwang, it puzzled acousticians for years until researchers matched it to an elusive baleen whale: the dwarf minke whale."
+    },
+    {
+      "chapter": "6. The 52-Hertz Whale",
+      "query": "deep ocean blue",
+      "media_type": "video",
+      "narration": "Perhaps the most poetic sound ever captured in the Pacific is the call of the fifty-two-hertz whale. While blue whales sing at ten to thirty-nine hertz, this lone whale has been heard since nineteen eighty-nine singing at an unusually high fifty-two hertz—earning it the nickname the loneliest whale in the world, though researchers later detected a second whale singing at the same pitch."
+    },
+    {
+      "chapter": "7. Listening to a Living Planet",
+      "query": "calm ocean night",
+      "media_type": "image",
+      "narration": "Every crack of polar ice, every distant underwater landslide, and every whale song reminds us that beneath the calm surface of the sea, Earth is constantly speaking in quiet, ancient frequencies."
+    },
+    {
+      "chapter": "8. The SOFAR Channel: Ocean's Sound Highway",
+      "query": "ocean waves underwater",
+      "media_type": "video",
+      "narration": "How can a single whale song or cracking iceberg travel five thousand kilometers across an entire ocean? The secret is a natural acoustic layer called the SOFAR channel—the Sound Fixing and Ranging channel—sitting roughly one thousand meters below the surface. At this exact depth, water temperature and pressure balance in a way that traps sound waves, bending them back inward so they bounce endlessly across the ocean without losing energy."
+    },
+    {
+      "chapter": "8. The SOFAR Channel: Ocean's Sound Highway",
+      "query": "deep ocean blue water",
+      "media_type": "image",
+      "narration": "During World War Two, engineers realized pilots downed at sea could drop a tiny sound charge calibrated to explode inside the SOFAR channel, allowing rescue stations on distant continents to pinpoint their location by timing when the sound arrived."
+    },
+    {
+      "chapter": "9. The Train and Whistle Sounds",
+      "query": "underwater seafloor",
+      "media_type": "video",
+      "narration": "Alongside Upsweep and Julia, oceanographers cataloged other curious sounds in the nineteen nineties, including Whistle—a mysterious rising tone heard in the eastern Pacific—and Train, a steady humming vibration resembling the distant rumble of freight wheels on iron tracks, most likely produced by a giant iceberg dragging across the Antarctic continental shelf."
+    },
+    {
+      "chapter": "10. A Quieter Ocean for Marine Life",
+      "query": "whale swimming ocean",
+      "media_type": "video",
+      "narration": "Because deep-sea whales, dolphins, and fish depend completely on sound to navigate, find mates, and hunt in pitch darkness, modern oceanographers also monitor shipping noise across the sea. Understanding the natural symphony of the abyss helps us protect the acoustic pathways that marine life has relied on for millions of years."
+    },
+    {
+      "chapter": "11. How Icebergs Sing in the Dark",
+      "query": "antarctica iceberg",
+      "media_type": "video",
+      "narration": "When a tabular iceberg breaks free from an Antarctic ice shelf, it does not fall silently. Giant fractures race through kilometers of brittle ice faster than the speed of sound, releasing low-frequency rumbles that travel across the entire Pacific Ocean. When hydrophones speed up those recordings, the calving of a single glacier sounds like a haunting chorus of distant thunder."
+    },
+    {
+      "chapter": "12. Snapping Shrimp and Coastal Crackles",
+      "query": "coral reef ocean",
+      "media_type": "video",
+      "narration": "Even shallow coastal waters are surprisingly loud. Colonies of tiny snapping shrimp snap their specialized claws shut so rapidly that they create microscopic cavitation bubbles—collapsing with a sharp pop and a brief flash of light hotter than the surface of the Sun, filling warm reefs with a steady crackling static."
+    },
+    {
+      "chapter": "13. Listening for Subsea Volcanoes",
+      "query": "underwater volcano",
+      "media_type": "image",
+      "narration": "Deep ocean hydrophones have also become early-warning tools for geologists. Long before satellites spot a plume of pumice on the surface, underwater microphones detect the rhythmic tremors of magma rising beneath mid-ocean ridges—allowing scientists to listen to our planet reshaping its own crust in real time."
+    },
+    {
+      "chapter": "14. Echoes Across the Abyss",
+      "query": "ocean waves night",
+      "media_type": "video",
+      "narration": "Long after sunlight fades, sound carries the pulse of our living oceans across thousands of kilometers of calm, dark water."
+    },
+    {
+      "chapter": "15. How Whale Songs Evolve Across Oceans",
+      "query": "whale ocean",
+      "media_type": "video",
+      "narration": "Humpback whales are among the ocean's most dedicated composers. All males in a single ocean basin sing the exact same complex song each winter, yet the melody slowly shifts and evolves from year to year—and occasionally, a catchy new song spreads across thousands of kilometers from Australia to French Polynesia like a cultural wave."
+    },
+    {
+      "chapter": "16. The Silence Beneath the Storm",
+      "query": "ocean storm waves",
+      "media_type": "video",
+      "narration": "While surface hurricanes roar with crashing waves and howling wind, just two hundred meters down the chaos fades into a gentle, low rumble. Deep water acts as a natural buffer, preserving a calm acoustic sanctuary miles beneath the storm."
+    },
+    {
+      "chapter": "17. Mapping Seafloor Earthquakes",
+      "query": "earth ocean space",
+      "media_type": "image",
+      "narration": "Every day, tiny tectonic shifts along underwater mountain ranges send soft acoustic tremors rippling through the SOFAR channel—reminding listeners that our planet's crust is constantly breathing and shifting beneath the sea."
+    },
+    {
+      "chapter": "18. Listening Into the Deep",
+      "query": "calm ocean night",
+      "media_type": "image",
+      "narration": "In the quiet darkness below the waves, sound reveals an entire hidden symphony—patient, ancient, and endlessly fascinating."
+    },
+    {
+      "chapter": "19. How Sound Maps Ocean Temperatures",
+      "query": "earth ocean space",
+      "media_type": "video",
+      "narration": "Because sound travels slightly faster in warmer water than in cold water, climate scientists can measure average ocean temperatures across entire basins by timing how quickly low-frequency acoustic pulses cross from one coast to another—turning sound into a planetary thermometer."
+    },
+    {
+      "chapter": "20. Mysterious Clicks of Sperm Whales",
+      "query": "sperm whale ocean",
+      "media_type": "video",
+      "narration": "Sperm whales produce the loudest biological sounds on Earth—focused sonar clicks exceeding two hundred and thirty decibels, loud enough to stun squid in pitch darkness and echo back detailed three-dimensional acoustic pictures of the deep seafloor."
+    },
+    {
+      "chapter": "21. Listening Across Centuries",
+      "query": "deep ocean blue",
+      "media_type": "image",
+      "narration": "As listening stations continue recording the subtle hums, whale dialects, and shifting polar ice of our oceans, every sound adds another verse to the quiet story of Earth's hidden depths."
+    },
+    {
+      "chapter": "22. Calm Waves Above, Deep Voices Below",
+      "query": "calm ocean night",
+      "media_type": "video",
+      "narration": "Tonight, beneath the gentle rhythm of surface waves, the deep sea keeps singing its slow, ancient songs across the dark."
+    },
+    {
+      "chapter": "23. Blue Whales: Louder Than a Jet Engine",
+      "query": "blue whale ocean",
+      "media_type": "video",
+      "narration": "The largest animal ever to live on Earth also produces some of the lowest, farthest-reaching songs in the ocean. Blue whale calls rumble at frequencies near the edge of human hearing, vibrating through the SOFAR channel across entire ocean basins so distant pods can stay quietly connected across hundreds of miles."
+    },
+    {
+      "chapter": "24. How Weather Sounds From the Seafloor",
+      "query": "deep ocean underwater",
+      "media_type": "video",
+      "narration": "Even gentle rain falling on the ocean surface creates a distinct, high-frequency hiss that underwater microphones can detect kilometers below—allowing oceanographers to measure rainfall over remote seas just by listening from the abyss."
+    },
+    {
+      "chapter": "25. A Quiet Acoustic Sanctuary",
+      "query": "ocean waves night",
+      "media_type": "image",
+      "narration": "Every sound drifting through the deep ocean tells a story of ice, rock, weather, and life—echoing peacefully in the dark long after the surface grows still."
+    },
+    {
+      "chapter": "26. How Scientists Pinpoint Underwater Sounds",
+      "query": "pacific ocean from space",
+      "media_type": "image",
+      "narration": "Just as seismologists locate an earthquake using multiple ground stations, ocean acousticians triangulate mysterious ocean sounds by comparing the exact millisecond a wave reaches three or more distant hydrophones. Because sound travels at roughly one thousand five hundred meters per second in seawater, timing differences reveal the source within a few kilometers."
+    },
+    {
+      "chapter": "27. Why Low Frequencies Travel Farthest",
+      "query": "ocean waves underwater",
+      "media_type": "video",
+      "narration": "High-pitched clicks from dolphins fade out within a few hundred meters because seawater quickly absorbs rapid vibrations. Deep bass rumbles below twenty hertz, however, barely lose any energy at all—allowing earthquakes, calving icebergs, and blue whales to whisper cleanly across entire hemispheres."
+    },
+    {
+      "chapter": "28. Listening Without Disturbing",
+      "query": "deep ocean blue water",
+      "media_type": "video",
+      "narration": "Passive acoustic monitoring lets researchers study elusive deep-sea whales and shifting polar ice year-round without shining bright lights or chasing animals—simply sitting quietly in the dark and listening."
+    }
+  ]
+}

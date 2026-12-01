@@ -1,0 +1,199 @@
+{
+  "title": "What Would Happen If You Stood on Venus for Just 1 Second? (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "venus planet space",
+  "thumbnail_subtitle": "Hotter than Mercury, heavier than the deep ocean—Earth's twisted twin",
+  "short_hook": "1 SECOND ON VENUS",
+  "short_hook_2": "FLOATING CITIES IN VENUS CLOUDS",
+  "description": "Venus is often called Earth's twin, yet its surface is a crushing, 465-degree oven under sulfuric acid clouds. Discover what happens in a single second on Venus and why the upper clouds are surprisingly Earth-like.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "venus",
+    "solar system",
+    "planet documentary",
+    "space documentary",
+    "sleep documentary",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. Earth's Twisted Twin",
+      "query": "venus planet space",
+      "media_type": "video",
+      "narration": "In size, mass, and rocky composition, Venus is almost identical to Earth. It is our closest planetary neighbor, shining brightly as the morning and evening star in our sky. Yet step through its thick, cream-colored clouds, and you enter the most inhospitable rocky surface in the solar system."
+    },
+    {
+      "chapter": "2. Crushing Atmospheric Weight",
+      "query": "venus clouds atmosphere",
+      "media_type": "image",
+      "narration": "The moment you stand on the basalt plains of Venus without an armored hull, you would feel the weight of its carbon dioxide atmosphere. Surface pressure on Venus is ninety-two times higher than on Earth—the exact same crushing force you would experience nine hundred meters underwater in Earth's oceans."
+    },
+    {
+      "chapter": "3. Hotter Than a Pizza Oven",
+      "query": "volcano lava earth",
+      "media_type": "video",
+      "narration": "Even though Mercury sits much closer to the Sun, Venus is the hottest planet in our solar system. A runaway greenhouse effect traps heat beneath its dense carbon dioxide blanket, pushing ground temperatures to four hundred and sixty-five degrees Celsius—hot enough to melt lead in seconds."
+    },
+    {
+      "chapter": "4. Sulfuric Acid Rain That Never Hits the Ground",
+      "query": "lightning storm clouds space",
+      "media_type": "video",
+      "narration": "High in the sky, thick clouds of sulfuric acid droplets drift across the planet, releasing acid rain. Yet the air below is so fiercely hot that every droplet evaporates miles before ever touching the dry, orange-lit volcanic plains."
+    },
+    {
+      "chapter": "5. The Soviet Venera Landers",
+      "query": "venus surface venera",
+      "media_type": "image",
+      "narration": "Only one series of spacecraft has ever survived long enough to photograph Venus's ground: the Soviet Venera probes of the nineteen seventies and eighties. Built like titanium pressure tanks, Venera thirteen lasted just one hundred and twenty-seven minutes before the heat and pressure silenced its electronics forever."
+    },
+    {
+      "chapter": "6. A Day Longer Than a Year",
+      "query": "solar system planets",
+      "media_type": "video",
+      "narration": "Time itself feels strange on Venus. It rotates backward compared to almost every other planet—so the Sun would rise in the west—and it spins so slowly that a single sidereal day on Venus takes two hundred and forty-three Earth days, longer than Venus's entire two-hundred-twenty-five-day year."
+    },
+    {
+      "chapter": "7. The Surprisingly Pleasant Cloudtops",
+      "query": "earth atmosphere space",
+      "media_type": "video",
+      "narration": "Yet fifty kilometers above that scorching wasteland lies one of the most Earth-like environments anywhere off our planet. In Venus's upper cloud deck, air pressure matches sea level on Earth and temperatures sit comfortably between twenty and thirty degrees Celsius—leading engineers to imagine floating cloud research stations drifting peacefully above the storm."
+    },
+    {
+      "chapter": "8. Was Venus Once a Blue Ocean World?",
+      "query": "earth ocean clouds space",
+      "media_type": "image",
+      "narration": "For billions of years, scientists have asked a haunting question: did Venus once look like Earth? Computer models suggest that when the young Sun was dimmer, Venus may have held shallow liquid oceans and mild temperatures for over two billion years—until rising solar heat evaporated the seas, trapping steam and carbon dioxide in a runaway greenhouse spiral."
+    },
+    {
+      "chapter": "9. Super-Rotating Winds Above the Plains",
+      "query": "venus clouds ultraviolet",
+      "media_type": "video",
+      "narration": "While the air at Venus's surface creeps slowly like a thick, hot ocean current, the upper cloud deck races around the entire planet in just four Earth days—sixty times faster than the solid rock below rotates. Scientists still study how solar heating powers this mysterious super-rotation across the sky."
+    },
+    {
+      "chapter": "10. Upcoming Missions Back to Venus",
+      "media_type": "video",
+      "query": "spacecraft launch orbit",
+      "narration": "After decades of focusing mostly on Mars, space agencies are finally returning to Venus. NASA's DAVINCI probe will plunge through the sulfuric clouds to sniff the ancient atmosphere all the way down to the surface, while VERITAS and Europe's EnVision orbiters will map active volcanoes hidden beneath the haze."
+    },
+    {
+      "chapter": "11. A Cautionary Tale Next Door",
+      "query": "venus earth space",
+      "media_type": "image",
+      "narration": "Shining calmly in our evening twilight, Venus reminds us how delicately balanced a planet's climate really is—and how precious Earth's gentle blue skies are in the quiet neighborhood of our Sun."
+    },
+    {
+      "chapter": "12. Why Venus Spins Backward",
+      "query": "venus space",
+      "media_type": "image",
+      "narration": "One of the enduring mysteries of Venus is its backward, ultra-slow spin. Most astronomers suspect that early in the solar system's violent history, a Mars-sized protoplanet struck Venus at a grazing angle—or that massive atmospheric tides pulled by the Sun gradually slowed and reversed its rotation over billions of years."
+    },
+    {
+      "chapter": "13. Pancake Domes and Endless Volcanoes",
+      "query": "volcano lava",
+      "media_type": "video",
+      "narration": "Radar maps from NASA's Magellan orbiter pierced Venus's thick clouds and revealed more than eighty-five thousand volcanoes across its surface—more than any other planet in the solar system. Recent re-analysis of Magellan radar images even spotted a volcanic vent changing shape over eight months, proving Venus is still geologically active today."
+    },
+    {
+      "chapter": "14. Phosphine and Cloudtop Debates",
+      "query": "venus clouds",
+      "media_type": "image",
+      "narration": "In twenty twenty, astronomers sparked worldwide excitement after reporting faint traces of phosphine gas in Venus's temperate cloud layer, raising questions about whether hardy microbes could drift in the clouds. While follow-up observations remain debated, the mystery reminded everyone how much we still have to learn about our closest neighbor."
+    },
+    {
+      "chapter": "15. Evening Star in the Twilight Sky",
+      "query": "earth venus space",
+      "media_type": "video",
+      "narration": "Tonight, when Venus gleams softly near the western horizon after sunset, it carries both a quiet warning about runaway greenhouses and an endless frontier of scientific discovery."
+    },
+    {
+      "chapter": "16. What Would You See on the Ground?",
+      "query": "venus surface",
+      "media_type": "image",
+      "narration": "If an indestructible camera stood on Venus at noon, the sky would never look blue. Thick clouds scatter away shorter blue wavelengths, bathing the rocky volcanic landscape in a dim, eerie amber-orange twilight—about as bright as an overcast winter afternoon on Earth."
+    },
+    {
+      "chapter": "17. Lightning Without Raindrops",
+      "query": "lightning storm",
+      "media_type": "video",
+      "narration": "Spacecraft orbiting Venus have detected mysterious optical flashes and radio bursts suggestive of lightning crackling inside its high sulfuric clouds—though unlike Earth's water-ice thunderheads, Venusian discharges unfold miles above a dry, scorching desert."
+    },
+    {
+      "chapter": "18. Could Cloud Cities Really Float?",
+      "query": "clouds atmosphere earth",
+      "media_type": "video",
+      "narration": "Surprisingly, ordinary breathable Earth air—nitrogen and oxygen—is lighter than Venus's dense carbon dioxide atmosphere. That means a giant balloon filled with breathable air would naturally float at fifty kilometers altitude on Venus, supporting calm cloud-level habitats."
+    },
+    {
+      "chapter": "19. Twin Worlds, Opposite Fates",
+      "query": "venus planet",
+      "media_type": "image",
+      "narration": "Resting side by side in the inner solar system, Earth and Venus show how two nearly identical rocky planets can follow completely different paths across billions of years."
+    },
+    {
+      "chapter": "20. How Venus Lost Its Water",
+      "query": "sun solar flare",
+      "media_type": "video",
+      "narration": "Once Venus's ancient oceans began evaporating into steam, water vapor climbed high into the upper atmosphere, where fierce ultraviolet sunlight split water molecules apart. Lightweight hydrogen escaped permanently into space, leaving behind dry rock and thick carbon dioxide."
+    },
+    {
+      "chapter": "21. Why Venus Has No Magnetic Shield",
+      "query": "earth magnetosphere",
+      "media_type": "video",
+      "narration": "Because Venus spins so slowly, its molten iron core cannot generate a strong global magnetic field like Earth's. Without a magnetic shield, the solar wind blows directly against Venus's upper atmosphere, slowly stripping away lighter gases over billions of years."
+    },
+    {
+      "chapter": "22. Mapping Lava Flows Through Cloud",
+      "query": "volcano lava",
+      "media_type": "image",
+      "narration": "Upcoming radar orbiters will map Venus's surface at ten times sharper resolution than Magellan, spotting fresh lava flows, subtle fault lines, and ancient river-like channels carved billions of years ago."
+    },
+    {
+      "chapter": "23. Brightest Beacon After Dusk",
+      "query": "venus earth",
+      "media_type": "video",
+      "narration": "Next time you spot Venus shining steadily above the evening horizon, remember the dramatic story hidden beneath its calm white clouds."
+    },
+    {
+      "chapter": "24. Maxwell Montes: Venus's Highest Peak",
+      "query": "mountains clouds",
+      "media_type": "image",
+      "narration": "Rising eleven kilometers above Venus's average plains sits Maxwell Montes, the tallest mountain range on the planet—even higher than Mount Everest above sea level. Radar scans reveal strange bright metallic frost coating its high peaks, likely heavy metal compounds that vaporize in the hot lowlands and condense on the cooler mountain summits."
+    },
+    {
+      "chapter": "25. Why Venus Has No Moons",
+      "query": "venus space",
+      "media_type": "video",
+      "narration": "Unlike Earth with our large Moon or Mars with its two tiny captured asteroids, Venus orbits the Sun completely alone. Any ancient moon that once circled Venus may have been pulled inward and destroyed by tidal forces or flung away during an early giant impact."
+    },
+    {
+      "chapter": "26. Quiet Light in the Evening Sky",
+      "query": "earth venus space",
+      "media_type": "image",
+      "narration": "Though its surface is an extreme furnace, Venus shines peacefully at dusk—a brilliant reminder of how varied and dramatic our solar system's rocky worlds can be."
+    },
+    {
+      "chapter": "27. Why Venus Is Brighter Than Every Star",
+      "query": "venus planet",
+      "media_type": "image",
+      "narration": "Venus outshines every star and planet in Earth's night sky except the Moon for two simple reasons: it orbits closer to Earth than any other planet, and its unbroken shroud of sulfuric acid clouds reflects roughly seventy-six percent of incoming sunlight like a giant cosmic mirror."
+    },
+    {
+      "chapter": "28. How Radar Sees Through Perpetual Clouds",
+      "query": "earth radar satellite",
+      "media_type": "video",
+      "narration": "Ordinary visible-light cameras orbiting Venus see only smooth, featureless cream-colored clouds. To map the mountains, rift valleys, and vast lava plains underneath, spacecraft use synthetic aperture radar—bouncing long radio waves straight through the thick haze and timing every echo back to orbit."
+    },
+    {
+      "chapter": "29. Two Siblings Across the Twilight",
+      "query": "earth from space iss",
+      "media_type": "video",
+      "narration": "Looking across the inner solar system tonight, Earth and Venus remind us how thin the line can be between a lush ocean world and an eternal desert of cloud and fire."
+    }
+  ]
+}

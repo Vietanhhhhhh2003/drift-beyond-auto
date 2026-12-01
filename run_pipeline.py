@@ -1,0 +1,70 @@
+"""One-command pipeline: build 16:9 video + 9:16 Short + upload both to YouTube."""
+
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from build_video import build_episode
+from make_shorts import build_short
+from thumbnail_gen import generate_thumbnail
+
+
+def main() -> None:
+    base_dir = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(description="Build & upload long video + YouTube Short from an episode JSON.")
+    parser.add_argument("--episode", required=True, type=Path, help="Path to episode JSON script.")
+    parser.add_argument("--out", default=base_dir / "output", type=Path, help="Output folder.")
+    parser.add_argument("--privacy", choices=["private", "unlisted", "public"], default="public")
+    parser.add_argument("--shorts-count", type=int, default=2, help="Number of Shorts to cut per episode (0, 1, or 2).")
+    parser.add_argument("--playlist", default="Calm Space & Deep Sea Documentaries (Sleep & Study)")
+    parser.add_argument("--skip-upload", action="store_true", help="Only render videos without uploading.")
+    parser.add_argument("--skip-short", action="store_true", help="Skip generating 9:16 Shorts.")
+    args = parser.parse_args()
+
+    long_mp4 = build_episode(args.episode, args.out)
+    generate_thumbnail(args.episode, args.out)
+    short_mp4s: list[Path] = []
+    if not args.skip_short and args.shorts_count > 0:
+        for part_idx in range(1, args.shorts_count + 1):
+            short_mp4s.append(build_short(args.episode, args.out, part=part_idx))
+
+    if args.skip_upload:
+        return
+
+    py = sys.executable
+    uploader = Path(__file__).parent / "upload_youtube.py"
+
+    # Upload long-form video first and capture its YouTube Video ID
+    long_cmd = [py, "-u", str(uploader), "--video", str(long_mp4), "--privacy", args.privacy]
+    if args.playlist:
+        long_cmd.extend(["--add-to-playlist", args.playlist])
+    long_proc = subprocess.run(
+        long_cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    print(long_proc.stdout, end="")
+    if long_proc.returncode != 0:
+        raise SystemExit(f"Upload failed for {long_mp4}")
+
+    m = re.search(r"Uploaded!\s+Video ID:\s*([A-Za-z0-9_-]+)", long_proc.stdout)
+    long_url = f"https://youtu.be/{m.group(1)}" if m else None
+
+    for short_mp4 in short_mp4s:
+        cmd = [py, "-u", str(uploader), "--video", str(short_mp4), "--privacy", args.privacy]
+        if long_url:
+            cmd.extend(["--related-url", long_url])
+        short_proc = subprocess.run(cmd)
+        if short_proc.returncode != 0:
+            raise SystemExit(f"Upload failed for {short_mp4}")
+
+
+if __name__ == "__main__":
+    main()
