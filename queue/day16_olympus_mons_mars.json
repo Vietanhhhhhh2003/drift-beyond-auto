@@ -1,0 +1,217 @@
+{
+  "title": "Olympus Mons: Climbing a Volcano Three Times Taller Than Everest (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "olympus mons mars",
+  "thumbnail_subtitle": "A gentle slope stretching into the edge of Martian space",
+  "short_hook": "VOLCANO 3X TALLER THAN EVEREST",
+  "short_hook_2": "WHY MARS HAS GIANT VOLCANOES",
+  "description": "Explore Olympus Mons on Mars, the largest volcano in the solar system—wide as Arizona and nearly 22 kilometers high.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "olympus mons",
+    "mars",
+    "volcano",
+    "space documentary",
+    "sleep documentary",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. A Mountain Beyond Scale",
+      "query": "mars planet space",
+      "media_type": "video",
+      "narration": "Imagine standing at the foot of a mountain so vast that its summit rises completely above most of the planet's atmosphere. On Earth, Mount Everest reaches nearly nine kilometers above sea level. Yet on our neighboring planet Mars, a single ancient shield volcano named Olympus Mons towers almost twenty-two kilometers high—nearly three times the height of Everest."
+    },
+    {
+      "chapter": "1. A Mountain Beyond Scale",
+      "query": "olympus mons mars",
+      "media_type": "image",
+      "narration": "Not only is Olympus Mons astonishingly tall, its base stretches roughly six hundred kilometers across—wide enough to cover the entire state of Arizona or most of France. Seen from orbit by Mars satellites, it looks like a colossal pale shield resting quietly on the rust-colored plains."
+    },
+    {
+      "chapter": "2. Walking Up a Slope Without Knowing It",
+      "query": "mars surface rover",
+      "media_type": "video",
+      "narration": "If you decided to hike up Olympus Mons in a spacesuit, the climb would feel surprisingly gentle. Because it is a broad shield volcano built by slow, runny basaltic lava flows over millions of years, its average slope is only five degrees—about as gentle as a wheelchair ramp or a mild country hill."
+    },
+    {
+      "chapter": "2. Walking Up a Slope Without Knowing It",
+      "query": "mars landscape rocks",
+      "media_type": "image",
+      "narration": "In fact, because Mars curves more sharply than Earth and the volcano is so wide, a hiker standing halfway up the flank could not even see the summit—it would sit hidden beyond the Martian horizon."
+    },
+    {
+      "chapter": "3. The Cliffs at the Edge",
+      "query": "mars canyon",
+      "media_type": "video",
+      "narration": "The only truly steep part of Olympus Mons sits right around its outer rim. Surrounding the base is a dramatic ring of vertical cliffs rising up to eight kilometers high—nearly as tall as Mount Everest standing straight out of the surrounding plains, likely carved by ancient landslides and massive sheets of ice."
+    },
+    {
+      "chapter": "4. Why Can Mars Build Such Giant Volcanoes?",
+      "query": "volcano lava",
+      "media_type": "video",
+      "narration": "Why doesn't Earth have mountains twenty-two kilometers tall? The answer lies in plate tectonics. On Earth, the crust is broken into drifting plates that slide slowly over hot magma plumes in the mantle. As the Pacific plate moves over the Hawaiian hotspot, it builds a chain of separate islands before each volcano drifts away from its fuel source."
+    },
+    {
+      "chapter": "4. Why Can Mars Build Such Giant Volcanoes?",
+      "query": "mars globe",
+      "media_type": "image",
+      "narration": "Mars has no moving tectonic plates. Its thick, rigid crust stayed locked in place over the same magma hotspot for hundreds of millions of years. Lava kept pouring out in the exact same spot, layer after layer, piling higher and higher until Olympus Mons reached planetary limits."
+    },
+    {
+      "chapter": "5. Weak Gravity Helps Mountains Grow",
+      "query": "mars atmosphere",
+      "media_type": "video",
+      "narration": "Mars's weaker gravity also helped. With surface gravity only thirty-eight percent as strong as Earth's, rock weighs far less, allowing massive volcanic piles to grow much taller before collapsing under their own weight into the crust below."
+    },
+    {
+      "chapter": "6. Six Nested Craters at the Summit",
+      "query": "volcano crater",
+      "media_type": "image",
+      "narration": "At the very top of Olympus Mons lies a complex caldera—six overlapping collapse craters spanning eighty-five kilometers across, formed as underground magma chambers emptied and the roof sank peacefully inward after ancient eruptions."
+    },
+    {
+      "chapter": "7. When Did It Last Erupt?",
+      "query": "mars night sky",
+      "media_type": "video",
+      "narration": "Though Mars looks frozen and quiet today, impact crater counts on Olympus Mons's lava flows suggest some eruptions happened as recently as twenty-five million years ago—a blink of an eye in geological time, leaving scientists wondering if quiet pockets of magma still sleep deep beneath the mountain."
+    },
+    {
+      "chapter": "8. Thin Air at the Summit",
+      "query": "mars horizon",
+      "media_type": "image",
+      "narration": "Climbing to the peak of Olympus Mons would bring you into air so thin—less than one-tenth of a percent of Earth's sea-level pressure—that the sky overhead would look nearly pitch black even at midday, with faint stars gleaming above a silent red horizon."
+    },
+    {
+      "chapter": "9. Neighbors in the Tharsis Bulge",
+      "query": "mars volcanoes",
+      "media_type": "video",
+      "narration": "Olympus Mons is not alone. Nearby on the Tharsis volcanic plateau stand three other colossal shield volcanoes—Ascraeus Mons, Pavonis Mons, and Arsia Mons—lined up neatly in a row, each dwarfing every volcano on Earth."
+    },
+    {
+      "chapter": "10. Glaciers Hidden Under Martian Dust",
+      "query": "mars ice cap",
+      "media_type": "image",
+      "narration": "Orbital radar has even detected hints of ancient water-ice glaciers buried beneath protective blankets of dust around the western flanks of Olympus Mons—left over from eras when Mars's tilt shifted snow toward its equator."
+    },
+    {
+      "chapter": "11. The Aureole Landslides",
+      "query": "mars terrain",
+      "media_type": "video",
+      "narration": "Surrounding Olympus Mons for hundreds of kilometers is a strange apron of grooved terrain called the aureole. Geologists believe it formed when enormous flanks of the volcano collapsed outward in ancient mega-landslides, spreading rocky debris across the plains like frozen ripples."
+    },
+    {
+      "chapter": "12. How Satellites Measured Its Height",
+      "query": "mars reconnaissance orbiter",
+      "media_type": "image",
+      "narration": "Before spacecraft reached Mars, nineteenth-century astronomers noticed a bright white spot peeking through Martian dust storms and named it Nix Olympica—the Snows of Olympus. Decades later, laser altimeters aboard NASA's Mars Global Surveyor finally mapped its true twenty-two-kilometer profile."
+    },
+    {
+      "chapter": "13. Could Lava Tubes Shelter Future Explorers?",
+      "query": "mars cave",
+      "media_type": "video",
+      "narration": "On Earth, basaltic shield volcanoes like Hawaii's Kilauea leave behind long, hollow underground tunnels called lava tubes. Orbital cameras have spotted dark skylights on Martian volcanoes too—raising hopes that vast underground caves could one day shield astronauts from harsh cosmic radiation."
+    },
+    {
+      "chapter": "14. Sunset Over the Tharsis Plains",
+      "query": "mars sunset",
+      "media_type": "image",
+      "narration": "While sunsets on Earth glow warm red, sunsets on Mars glow a cool, dusty blue as fine iron-rich dust scatters light forward. Watching a quiet blue sunset from the rim of Olympus Mons would feel like standing on the edge of another world."
+    },
+    {
+      "chapter": "15. A Silent Monument in Red Dust",
+      "query": "mars planet",
+      "media_type": "video",
+      "narration": "Tonight, as Mars drifts peacefully along its orbit beyond Earth, Olympus Mons stands motionless against the stars—a timeless monument to a world where fire once built the tallest peak in the solar system."
+    },
+    {
+      "chapter": "16. Comparing Shield Volcanoes Across Worlds",
+      "query": "hawaii volcano space",
+      "media_type": "video",
+      "narration": "On Earth, Mauna Kea in Hawaii rises over ten kilometers from its deep ocean floor base, making it our tallest mountain from base to peak. Yet even Mauna Kea looks modest beside Olympus Mons. Because Earth's crust constantly shifts over mantle hotspots and rains erode peaks downward over millions of years, terrestrial volcanoes never grow to planetary proportions. Mars's dry, freezing climate and stationary crust preserved Olympus Mons almost intact for eons."
+    },
+    {
+      "chapter": "17. What Happens Inside the Caldera?",
+      "query": "mars surface",
+      "media_type": "image",
+      "narration": "Peering into the six nested craters at the summit of Olympus Mons reveals flat lava lakes frozen solid for millions of years, wrinkled with pressure ridges and dusty collapse faults. Each crater records a distinct chapter when molten basalt drained back underground, leaving behind terraced amphitheaters miles across in silence."
+    },
+    {
+      "chapter": "18. Dust Storms Wrapping the Giant Peak",
+      "query": "mars dust storm",
+      "media_type": "video",
+      "narration": "Every few Martian years, planet-wide dust storms swirl across Mars, blotting out valleys and canyons for months. Yet Olympus Mons rises so extraordinarily high—above ninety percent of Mars's thin atmosphere—that its twenty-two-kilometer summit pokes cleanly out above the rusty haze like a calm island floating in clear black space."
+    },
+    {
+      "chapter": "19. Why Future Astronauts May Visit Its Base",
+      "query": "astronaut mars",
+      "media_type": "image",
+      "narration": "Landing on top of Olympus Mons would be nearly impossible because the air is too thin to slow down parachutes. Instead, future explorers will likely land on the surrounding plains and drive pressurized rovers toward its lower lava tubes and buried ice deposits—studying ancient Martian geology up close."
+    },
+    {
+      "chapter": "20. Quiet Red Horizon Tonight",
+      "query": "mars night",
+      "media_type": "video",
+      "narration": "As Mars glides peacefully through our night sky, its colossal shield volcano rests untouched beneath the stars—a silent reminder of how different physics shapes rocky worlds across our solar system."
+    },
+    {
+      "chapter": "21. Comparing Earth and Mars Gravity",
+      "query": "mars landscape",
+      "media_type": "image",
+      "narration": "Because Mars has roughly one-third of Earth's surface gravity, lifting heavy boulders or volcanic ash takes far less energy. Ancient Martian eruptions threw volcanic debris much higher and spread basaltic lava flows across hundreds of kilometers, building broad, gentle slopes unlike steep terrestrial stratovolcanoes."
+    },
+    {
+      "chapter": "22. Ancient Rivers Near Tharsis",
+      "query": "mars canyon",
+      "media_type": "video",
+      "narration": "Orbiters have mapped dry outflow channels carving across the plains east of Olympus Mons—showing that volcanic heat once melted vast pockets of underground permafrost, unleashing brief, dramatic floods across the cold Martian surface billions of years ago."
+    },
+    {
+      "chapter": "23. Listening for Marsquakes",
+      "query": "mars lander",
+      "media_type": "image",
+      "narration": "NASA's InSight lander placed a sensitive seismometer directly on Martian soil, detecting hundreds of faint marsquakes—confirming that Mars's interior is not completely dead, and that subtle tectonic settling still echoes quietly beneath the crust."
+    },
+    {
+      "chapter": "Perspective: Scale of Cosmic Time",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
+    },
+    {
+      "chapter": "Perspective: How Telescopes & Probes Capture Data",
+      "query": "space telescope night",
+      "media_type": "image",
+      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
+    },
+    {
+      "chapter": "Perspective: Why Darkness Reveals More",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
+    },
+    {
+      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
+      "query": "galaxy spiral",
+      "media_type": "image",
+      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
+    },
+    {
+      "chapter": "Perspective: Water and Chemistry Beyond Earth",
+      "query": "europa jupiter",
+      "media_type": "video",
+      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
+    },
+    {
+      "chapter": "Perspective: Quiet Wonder Before Sleep",
+      "query": "earth from space iss",
+      "media_type": "image",
+      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
+    }
+  ]
+}

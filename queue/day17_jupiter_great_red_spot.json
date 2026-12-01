@@ -1,0 +1,241 @@
+{
+  "title": "Jupiter's Great Red Spot: A Storm Larger Than Earth (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "jupiter great red spot",
+  "thumbnail_subtitle": "A crimson hurricane spinning nonstop for over 300 years",
+  "short_hook": "STORM BIGGER THAN EARTH",
+  "short_hook_2": "WHY JUPITER'S RED SPOT IS SHRINKING",
+  "description": "Explore Jupiter's Great Red Spot—an anticyclonic storm wider than our entire planet, raging for centuries in a calm space documentary.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "jupiter",
+    "great red spot",
+    "gas giant",
+    "space documentary",
+    "sleep documentary",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. A Crimson Eye on a Giant World",
+      "query": "jupiter great red spot",
+      "media_type": "video",
+      "narration": "High in the southern hemisphere of Jupiter swirls the most famous storm in the solar system. Known as the Great Red Spot, this colossal crimson vortex has been watched by astronomers through telescopes for more than three hundred and fifty years—spinning silently amidst bands of cream, gold, and amber clouds."
+    },
+    {
+      "chapter": "1. A Crimson Eye on a Giant World",
+      "query": "jupiter planet",
+      "media_type": "image",
+      "narration": "At roughly sixteen thousand kilometers across, the Great Red Spot is wide enough to swallow our entire planet Earth with room to spare. If you placed Earth gently inside its swirling clouds, our continents and oceans would vanish beneath a single swirling hurricane."
+    },
+    {
+      "chapter": "2. Winds Faster Than Any Hurricane on Earth",
+      "query": "jupiter clouds",
+      "media_type": "video",
+      "narration": "Around the outer rim of the Great Red Spot, winds roar at more than four hundred and thirty kilometers per hour—far stronger than any Category Five hurricane ever recorded on Earth. Yet unlike Earthly storms that spin around a low-pressure eye, the Great Red Spot is an anticyclone, spinning counterclockwise around a high-pressure center."
+    },
+    {
+      "chapter": "3. Why Has It Lasted for Centuries?",
+      "query": "earth hurricane space",
+      "media_type": "video",
+      "narration": "On Earth, hurricanes lose strength within days as soon as they drift over cold ocean water or rough continents. Jupiter has no solid ground and no coastlines to create friction. Floating freely in a deep, fluid atmosphere of hydrogen and helium, a giant vortex can spin for centuries without ever hitting land."
+    },
+    {
+      "chapter": "4. Powered by Smaller Storms",
+      "query": "jupiter juno clouds",
+      "media_type": "image",
+      "narration": "NASA's Juno spacecraft, orbiting close above Jupiter's cloudtops, revealed another secret: the Great Red Spot stays alive by swallowing smaller passing storms. Whenever little white ovals drift into its path, the giant red vortex absorbs their energy like a cosmic whirlpool."
+    },
+    {
+      "chapter": "5. What Gives It Its Brick-Red Color?",
+      "query": "jupiter storm",
+      "media_type": "video",
+      "narration": "Strangely, scientists still debate why the storm is red. Jupiter's upper clouds are mostly pale ammonia ice. Laboratory experiments suggest that as powerful winds lift ammonium hydrosulfide and other trace chemicals high into the sunlight, ultraviolet rays break them apart—baking them into reddish-orange organic compounds like cosmic sunburn."
+    },
+    {
+      "chapter": "6. How Deep Does the Storm Go?",
+      "query": "jupiter interior",
+      "media_type": "image",
+      "narration": "Before Juno arrived, nobody knew whether the Great Red Spot was a thin surface swirl or a deep planetary column. Gravity measurements from Juno showed the vortex plunges roughly five hundred kilometers deep into Jupiter's atmosphere—far deeper than Earth's oceans."
+    },
+    {
+      "chapter": "7. Slowly Shrinking Over a Century",
+      "query": "jupiter hubble",
+      "media_type": "video",
+      "narration": "Even giants change with time. In the late eighteen hundreds, the Great Red Spot was an elongated oval nearly forty thousand kilometers wide—large enough to fit three Earths side by side. Today it has rounded into a tighter circle about sixteen thousand kilometers wide, shrinking steadily while growing taller."
+    },
+    {
+      "chapter": "8. Will It Ever Disappear?",
+      "query": "deep space stars",
+      "media_type": "image",
+      "narration": "Some astronomers wonder whether the Great Red Spot could eventually break apart over the coming centuries, though Juno scientists suspect the deep roots of the storm remain remarkably stable—capable of outliving many human generations."
+    },
+    {
+      "chapter": "9. Lightning and Ammonia Hailballs",
+      "query": "lightning storm",
+      "media_type": "video",
+      "narration": "Elsewhere in Jupiter's swirling clouds, Juno detected flashes of shallow lightning fueled by ammonia-water mushballs—slushy hailstones coated in ice that fall deep into the giant planet like an alien thunderstorm."
+    },
+    {
+      "chapter": "10. A Symphony of Swirling Bands",
+      "query": "jupiter moons",
+      "media_type": "image",
+      "narration": "Surrounding the Great Red Spot, alternating east-west jet streams paint Jupiter in crisp stripes, driven by internal heat rising steadily from the planet's compressed core."
+    },
+    {
+      "chapter": "11. Ten-Hour Days on a Giant",
+      "query": "jupiter rotation",
+      "media_type": "video",
+      "narration": "Despite being eleven times wider than Earth, Jupiter spins faster than any other planet in the solar system—completing a full rotation in just under ten hours. That rapid spin stretches clouds into razor-sharp belts and zones wrapping all the way around the globe."
+    },
+    {
+      "chapter": "12. Could a Spacecraft Fly Inside?",
+      "query": "spacecraft jupiter",
+      "media_type": "image",
+      "narration": "In nineteen ninety-five, the Galileo atmospheric probe parachuted directly into Jupiter's clouds, transmitting temperature and wind data for fifty-eight minutes as it sank more than one hundred and fifty kilometers before crushing pressure and heat ended its signal."
+    },
+    {
+      "chapter": "13. Jupiter's Polar Cyclones",
+      "query": "jupiter poles juno",
+      "media_type": "video",
+      "narration": "When Juno flew over Jupiter's north and south poles for the first time, cameras revealed breathtaking geometric clusters of cyclones—eight giant storms arranged in a neat octagon around a central polar cyclone, glowing in icy blue hues."
+    },
+    {
+      "chapter": "14. A Cosmic Shield for Earth",
+      "query": "asteroid belt space",
+      "media_type": "image",
+      "narration": "With more mass than all other planets in our solar system combined, Jupiter's immense gravity acts like a cosmic shepherd—deflecting many long-period comets away from the inner planets while guiding asteroids into stable belts."
+    },
+    {
+      "chapter": "15. Drifting Around the King of Planets",
+      "query": "jupiter space",
+      "media_type": "video",
+      "narration": "Five times farther from the Sun than Earth, Jupiter glides majestically through the dark, its ancient crimson storm turning quietly beneath the distant stars."
+    },
+    {
+      "chapter": "16. What Lies Beneath Jupiter's Clouds?",
+      "query": "jupiter interior",
+      "media_type": "image",
+      "narration": "Unlike rocky Earth, Jupiter has no solid crust to stand on. Dive below the Great Red Spot's swirling ammonia clouds and you pass into thicker, hotter layers of hydrogen gas. Roughly twenty thousand kilometers down, crushing pressure squeezes hydrogen gas into a vast, glowing ocean of liquid metallic hydrogen—an exotic fluid that conducts electricity like molten metal and powers Jupiter's giant magnetic field."
+    },
+    {
+      "chapter": "17. Why Jupiter Glows in Radio Waves",
+      "query": "radio telescope",
+      "media_type": "video",
+      "narration": "Because Jupiter spins every ten hours around a core of liquid metallic hydrogen, it acts like the largest electric dynamo in the solar system. Its magnetic field traps high-energy particles from volcanic moon Io, creating intense radiation belts and natural radio storms you can actually hear through a shortwave radio receiver on Earth."
+    },
+    {
+      "chapter": "18. Comparing Storms on Saturn, Uranus, and Neptune",
+      "query": "neptune dark spot",
+      "media_type": "image",
+      "narration": "Jupiter is not the only gas giant with giant storms. When Voyager Two flew past Neptune in nineteen eighty-nine, it spotted a Great Dark Spot nearly the size of Earth—yet unlike Jupiter's centuries-old Great Red Spot, Neptune's storm vanished within a few years, showing how unusually durable Jupiter's vortex truly is."
+    },
+    {
+      "chapter": "19. Watchers Through Backyard Telescopes",
+      "query": "telescope night sky",
+      "media_type": "video",
+      "narration": "For more than three centuries, generations of amateur and professional astronomers have sketched and photographed the Great Red Spot every time Jupiter turns it toward Earth. Few features anywhere off our planet feel as familiar and alive."
+    },
+    {
+      "chapter": "20. Peaceful Giant in the Outer Dark",
+      "query": "jupiter space",
+      "media_type": "image",
+      "narration": "Tonight, far beyond the asteroid belt, Jupiter's ancient crimson eye keeps turning silently through the cold outer dark—calm, steady, and timeless."
+    },
+    {
+      "chapter": "21. How Juno Peers Below the Clouds",
+      "query": "juno jupiter",
+      "media_type": "video",
+      "narration": "NASA's Juno spacecraft carries microwave radiometers that look hundreds of kilometers beneath Jupiter's opaque cloud decks, measuring deep ammonia distribution and revealing how giant storms connect to hidden weather layers far below."
+    },
+    {
+      "chapter": "22. Oval BA: Red Spot Junior",
+      "query": "jupiter clouds",
+      "media_type": "image",
+      "narration": "In the year two thousand, three smaller white storms collided and merged in Jupiter's southern hemisphere, forming a brand-new anticyclone nicknamed Oval BA—which later turned brick-red itself, giving astronomers a live look at how giant storms are born."
+    },
+    {
+      "chapter": "23. Auroras Brighter Than Earth's",
+      "query": "jupiter aurora",
+      "media_type": "video",
+      "narration": "Above Jupiter's north and south poles blaze permanent ultraviolet auroras hundreds of times more energetic than Earth's northern lights, fueled partly by volcanic sulfur and oxygen sprayed into space by Jupiter's restless moon Io."
+    },
+    {
+      "chapter": "Perspective: Scale of Cosmic Time",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
+    },
+    {
+      "chapter": "Perspective: How Telescopes & Probes Capture Data",
+      "query": "space telescope night",
+      "media_type": "image",
+      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
+    },
+    {
+      "chapter": "Perspective: Why Darkness Reveals More",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
+    },
+    {
+      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
+      "query": "galaxy spiral",
+      "media_type": "image",
+      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
+    },
+    {
+      "chapter": "Perspective: Water and Chemistry Beyond Earth",
+      "query": "europa jupiter",
+      "media_type": "video",
+      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
+    },
+    {
+      "chapter": "Perspective: Quiet Wonder Before Sleep",
+      "query": "earth from space iss",
+      "media_type": "image",
+      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
+    },
+    {
+      "chapter": "Perspective: Why Patience Drives Science",
+      "query": "observatory night",
+      "media_type": "image",
+      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
+    },
+    {
+      "chapter": "Perspective: Light Crossing Billions of Years",
+      "query": "hubble nebula",
+      "media_type": "video",
+      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
+    },
+    {
+      "chapter": "Perspective: Magnetic Shields and Atmospheres",
+      "query": "aurora borealis space",
+      "media_type": "image",
+      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
+    },
+    {
+      "chapter": "Perspective: Oceans Hidden in Plain Sight",
+      "query": "deep ocean blue",
+      "media_type": "video",
+      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
+    },
+    {
+      "chapter": "Perspective: Orbits in Delicate Balance",
+      "query": "solar system",
+      "media_type": "image",
+      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
+    },
+    {
+      "chapter": "Perspective: Sound and Silence Across Frontiers",
+      "query": "calm ocean night",
+      "media_type": "video",
+      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
+    }
+  ]
+}

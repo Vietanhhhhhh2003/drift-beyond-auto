@@ -1,0 +1,199 @@
+{
+  "title": "Beyond Neptune: The Frozen Mysteries of Pluto and the Kuiper Belt (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "pluto heart space",
+  "thumbnail_subtitle": "Glaciers of solid nitrogen and ancient icy worlds at the edge of our solar system",
+  "short_hook": "PLUTO'S FROZEN HEART",
+  "short_hook_2": "WHAT LIES IN THE KUIPER BELT?",
+  "description": "Travel past Neptune into the icy Kuiper Belt—exploring Pluto's nitrogen glaciers, Arrokoth, and the frozen leftovers of planet formation.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "pluto",
+    "kuiper belt",
+    "new horizons",
+    "dwarf planet",
+    "space documentary",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. A Vast Donut of Ice Beyond Neptune",
+      "query": "kuiper belt space",
+      "media_type": "video",
+      "narration": "Beyond the orbit of Neptune, thirty to fifty times farther from the Sun than Earth, lies a wide, quiet ring of ancient icy worlds known as the Kuiper Belt. Home to hundreds of thousands of frozen bodies—including dwarf planets Pluto, Eris, Haumea, and Makemake—it is the solar system's attic, preserving building blocks from four and a half billion years ago."
+    },
+    {
+      "chapter": "2. New Horizons Reveals Pluto's Heart",
+      "query": "pluto new horizons",
+      "media_type": "image",
+      "narration": "For eighty-five years after its discovery in nineteen thirty, Pluto appeared as little more than a blurry dot of pixels. Then in July twenty fifteen, NASA's New Horizons spacecraft swept just twelve thousand kilometers past Pluto, revealing towering water-ice mountains and a vast, bright glacier shaped unmistakably like a heart."
+    },
+    {
+      "chapter": "3. Sputnik Planitia: Glaciers of Nitrogen",
+      "query": "pluto surface",
+      "media_type": "image",
+      "narration": "That smooth left lobe of Pluto's heart—Sputnik Planitia—is a thousand-kilometer basin filled with soft, slowly churning glaciers of frozen nitrogen, methane, and carbon monoxide. Convection cells rise gently from warmer ice below, constantly erasing impact craters and keeping Pluto geologically alive."
+    },
+    {
+      "chapter": "4. Blue Skies Over an Icy World",
+      "query": "pluto haze",
+      "media_type": "video",
+      "narration": "As New Horizons looked back at Pluto against the Sun, cameras captured thin layers of soft blue atmospheric haze—created by sunlight breaking apart nitrogen and methane high above icy mountain peaks."
+    },
+    {
+      "chapter": "5. Pluto and Charon: A Double World",
+      "query": "pluto charon",
+      "media_type": "image",
+      "narration": "Pluto's largest moon, Charon, is half as wide as Pluto itself—so massive relative to its partner that they orbit a shared point in empty space between them, perpetually facing each other like two dancers locked in slow motion."
+    },
+    {
+      "chapter": "6. Arrokoth: The Ancient Snowman",
+      "query": "arrokoth kuiper belt",
+      "media_type": "video",
+      "narration": "Three and a half years after passing Pluto, New Horizons flew past a tiny, untouched Kuiper Belt object named Arrokoth—two reddish icy lobes gently fused together like a cosmic snowman, showing how ancient dust pebbles softly merged to build planets."
+    },
+    {
+      "chapter": "7. Haumea's Spinning Egg and Rings",
+      "query": "dwarf planet space",
+      "media_type": "image",
+      "narration": "Further out in the Kuiper Belt spins Haumea, a dwarf planet rotating so rapidly—once every four hours—that centrifugal force stretched it into the shape of a smooth icy egg surrounded by its own delicate ring."
+    },
+    {
+      "chapter": "8. Is Planet Nine Hiding Out There?",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "Some astronomers studying the clustered orbits of distant Kuiper Belt objects suspect an unseen giant planet—Planet Nine—might still be lurking quietly in the outer dark, waiting for future wide-field sky surveys to spot its faint reflected light."
+    },
+    {
+      "chapter": "9. Quiet Relics at the Edge of Sunlight",
+      "query": "solar system outer",
+      "media_type": "image",
+      "narration": "Nearly six billion kilometers from Earth, where the Sun looks like little more than a brilliant star, Pluto and its icy neighbors drift peacefully through the eternal winter of the outer solar system."
+    },
+    {
+      "chapter": "10. How Pluto Got Its Demotion and Comeback",
+      "query": "pluto heart",
+      "media_type": "image",
+      "narration": "In two thousand six, astronomers reclassified Pluto as a dwarf planet after discovering Eris and realizing Pluto shares the Kuiper Belt with thousands of icy siblings. Yet when New Horizons revealed Pluto's towering water-ice mountains, nitrogen glaciers, and hazy blue sky, Pluto won everyone's hearts all over again."
+    },
+    {
+      "chapter": "11. Cryovolcanoes on an Icy World",
+      "query": "pluto surface",
+      "media_type": "video",
+      "narration": "Near Sputnik Planitia rise massive mounded mountains like Wright Mons—likely ice volcanoes that erupted slushy mixtures of water and ammonia ice onto Pluto's frozen plains surprisingly recently in geological history."
+    },
+    {
+      "chapter": "12. Subsurface Ocean Beneath Pluto's Ice?",
+      "query": "ice ocean space",
+      "media_type": "image",
+      "narration": "Models of Pluto's interior suggest radioactive heat inside its rocky core may still keep a slushy, ammonia-rich liquid ocean hidden more than a hundred kilometers beneath its frozen nitrogen heart."
+    },
+    {
+      "chapter": "13. Out Beyond the Eighth Planet",
+      "query": "kuiper belt",
+      "media_type": "video",
+      "narration": "Past Neptune's deep blue orbit, the Kuiper Belt stretches silently outward—a frozen time capsule preserving the earliest icy chapters of our solar system."
+    },
+    {
+      "chapter": "14. Eris, Makemake, and Haumea",
+      "query": "dwarf planet",
+      "media_type": "image",
+      "narration": "Beyond Pluto orbit other fascinating dwarf planets—Eris, nearly identical in size to Pluto yet slightly denser; bright reddish Makemake; and fast-spinning Haumea—each revealing a rich, icy neighborhood."
+    },
+    {
+      "chapter": "15. Why Neptune Shapes the Kuiper Belt",
+      "query": "neptune space",
+      "media_type": "video",
+      "narration": "Just as Jupiter sculpts the asteroid belt, Neptune's gravity organizes the Kuiper Belt into stable orbital resonances—keeping Pluto locked in a safe two-to-three dance so the two worlds never collide."
+    },
+    {
+      "chapter": "16. New Horizons Still Flying Outward",
+      "query": "voyager spacecraft",
+      "media_type": "image",
+      "narration": "Even today, New Horizons continues gliding deeper into the outer Kuiper Belt, measuring faint dust and distant Kuiper Belt objects far beyond Pluto's orbit."
+    },
+    {
+      "chapter": "Perspective: Scale of Cosmic Time",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
+    },
+    {
+      "chapter": "Perspective: How Telescopes & Probes Capture Data",
+      "query": "space telescope night",
+      "media_type": "image",
+      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
+    },
+    {
+      "chapter": "Perspective: Why Darkness Reveals More",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
+    },
+    {
+      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
+      "query": "galaxy spiral",
+      "media_type": "image",
+      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
+    },
+    {
+      "chapter": "Perspective: Water and Chemistry Beyond Earth",
+      "query": "europa jupiter",
+      "media_type": "video",
+      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
+    },
+    {
+      "chapter": "Perspective: Quiet Wonder Before Sleep",
+      "query": "earth from space iss",
+      "media_type": "image",
+      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
+    },
+    {
+      "chapter": "Perspective: Why Patience Drives Science",
+      "query": "observatory night",
+      "media_type": "image",
+      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
+    },
+    {
+      "chapter": "Perspective: Light Crossing Billions of Years",
+      "query": "hubble nebula",
+      "media_type": "video",
+      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
+    },
+    {
+      "chapter": "Perspective: Magnetic Shields and Atmospheres",
+      "query": "aurora borealis space",
+      "media_type": "image",
+      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
+    },
+    {
+      "chapter": "Perspective: Oceans Hidden in Plain Sight",
+      "query": "deep ocean blue",
+      "media_type": "video",
+      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
+    },
+    {
+      "chapter": "Perspective: Orbits in Delicate Balance",
+      "query": "solar system",
+      "media_type": "image",
+      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
+    },
+    {
+      "chapter": "Perspective: Sound and Silence Across Frontiers",
+      "query": "calm ocean night",
+      "media_type": "video",
+      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
+    },
+    {
+      "chapter": "Perspective: Looking Up From Home",
+      "query": "stars night sky",
+      "media_type": "image",
+      "narration": "No matter how far our imagination travels across galaxies and ocean trenches, every journey begins and ends peacefully right here beneath our own quiet night sky."
+    }
+  ]
+}

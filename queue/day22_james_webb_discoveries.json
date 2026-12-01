@@ -1,0 +1,217 @@
+{
+  "title": "James Webb's Most Shocking Discoveries at the Edge of Time (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "james webb deep field",
+  "thumbnail_subtitle": "Peering 13.5 billion years back to the first galaxies",
+  "short_hook": "WHAT JAMES WEBB FOUND",
+  "short_hook_2": "GALAXIES THAT SHOULDN'T EXIST",
+  "description": "Explore the James Webb Space Telescope's breathtaking infrared discoveries—from ancient galaxies to alien exoplanet atmospheres.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "james webb",
+    "jwst",
+    "deep field",
+    "exoplanets",
+    "space documentary",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. A Golden Mirror a Million Miles Away",
+      "query": "james webb telescope",
+      "media_type": "video",
+      "narration": "Orbiting a quiet gravitational balance point one point five million kilometers from Earth sits the largest space telescope humanity has ever built. Unfolding eighteen hexagonal gold-coated mirrors like a giant cosmic flower, the James Webb Space Telescope sees the universe in deep infrared light—invisible to human eyes."
+    },
+    {
+      "chapter": "2. Why Infrared Unlocks the Early Universe",
+      "query": "james webb deep field",
+      "media_type": "image",
+      "narration": "As light travels across billions of light-years from the earliest galaxies, the expansion of space stretches its wavelengths from ultraviolet and visible colors into infrared. Older optical telescopes could barely see those faint, stretched signals. Webb's cold mirrors catch them clearly, acting like a time machine looking back over thirteen point five billion years."
+    },
+    {
+      "chapter": "3. Unexpectedly Bright Early Galaxies",
+      "query": "hubble deep field",
+      "media_type": "image",
+      "narration": "Almost immediately after beginning science operations, Webb stunned cosmologists by discovering mature, surprisingly bright galaxies—like JADES-GS-z14-0—shining just three hundred million years after the Big Bang, challenging textbooks on how fast the first stars assembled."
+    },
+    {
+      "chapter": "4. Little Red Dots in the Early Cosmos",
+      "query": "distant galaxies",
+      "media_type": "video",
+      "narration": "Scattered across Webb's deepest images were mysterious, compact pinpoints astronomers nicknamed Little Red Dots—possibly tiny infant galaxies hiding supermassive black holes growing far faster than anyone expected in the young universe."
+    },
+    {
+      "chapter": "5. Pillars of Creation in Crystal Clarity",
+      "query": "pillars of creation webb",
+      "media_type": "image",
+      "narration": "Turning its infrared eyes toward the Eagle Nebula, Webb peered straight through opaque clouds of dust inside the famous Pillars of Creation, revealing hundreds of newborn red stars sparkling inside cosmic nurseries."
+    },
+    {
+      "chapter": "6. Carina Nebula's Cosmic Cliffs",
+      "query": "carina nebula webb",
+      "media_type": "image",
+      "narration": "Along the edge of a giant stellar nursery in the Carina Nebula, Webb captured towering walls of gas seven light-years tall—sculpted quietly by fierce ultraviolet light from massive newborn stars just out of frame."
+    },
+    {
+      "chapter": "7. Sniffing the Air of Alien Worlds",
+      "query": "exoplanet space",
+      "media_type": "video",
+      "narration": "Beyond distant galaxies, Webb also studies planets orbiting nearby stars. As an exoplanet passes in front of its sun, a sliver of starlight filters through the planet's atmosphere—allowing Webb to detect water vapor, carbon dioxide, methane, and sulfur clouds across light-years of empty space."
+    },
+    {
+      "chapter": "8. The TRAPPIST-1 Rocky Worlds",
+      "query": "trappist exoplanets",
+      "media_type": "image",
+      "narration": "Astronomers aimed Webb closely at TRAPPIST-1, a compact system of seven Earth-sized rocky worlds circling a cool red dwarf star forty light-years away, testing whether rocky planets around red dwarfs can hold onto atmospheres at all."
+    },
+    {
+      "chapter": "9. Watching Jupiter, Saturn, and Uranus in Infrared",
+      "query": "jupiter webb",
+      "media_type": "video",
+      "narration": "Closer to home, Webb turned its golden mirrors toward our own outer solar system—capturing eerie glowing auroras over Jupiter's poles, faint rings around Neptune unseen since Voyager Two, and delicate dust halos around Uranus."
+    },
+    {
+      "chapter": "10. How Webb Stays Near Absolute Zero",
+      "query": "spacecraft thermal shield",
+      "media_type": "image",
+      "narration": "To keep its own warmth from blinding its infrared sensors, Webb hides behind a five-layer silver sunshield the size of a tennis court—blocking heat from the Sun, Earth, and Moon so its instruments stay near minus two hundred and thirty degrees Celsius."
+    },
+    {
+      "chapter": "11. A Quiet Golden Eye in the Dark",
+      "query": "deep space nebula",
+      "media_type": "video",
+      "narration": "Drifting silently at Lagrange Point Two, James Webb continues rewriting astronomy one deep exposure at a time—turning ancient starlight into clarity."
+    },
+    {
+      "chapter": "12. How Webb Reads Alien Skies With Spectroscopy",
+      "query": "prism light spectrum",
+      "media_type": "image",
+      "narration": "How can a telescope know what air smells like on a planet hundreds of light-years away without ever visiting? Every gas molecule—water, methane, carbon dioxide—absorbs exact, unique colors of infrared light like a chemical barcode. By splitting starlight filtered through an exoplanet's thin atmosphere into a rainbow spectrum, Webb reads those missing lines with surgical precision."
+    },
+    {
+      "chapter": "13. K2-18b and Hycean Ocean Worlds",
+      "query": "exoplanet ocean",
+      "media_type": "video",
+      "narration": "Webb's spectrographs turned toward intriguing sub-Neptune worlds like K2-18b, detecting clear signatures of methane and carbon dioxide in a hydrogen-rich sky—sparking lively scientific debate over whether warm, global ocean worlds called Hycean planets exist outside our solar system."
+    },
+    {
+      "chapter": "14. Peering Into Forming Solar Systems",
+      "query": "protoplanetary disk",
+      "media_type": "video",
+      "narration": "Aiming at young stars only a few million years old, Webb mapped swirling protoplanetary disks of ice and dust, spotting water vapor right inside the rocky inner zones where future Earth-like planets are actively assembling."
+    },
+    {
+      "chapter": "15. Supermassive Black Holes in the Infant Universe",
+      "query": "black hole",
+      "media_type": "image",
+      "narration": "Surprisingly, Webb found giant black holes weighing millions of suns already shining less than five hundred million years after the Big Bang—forcing astrophysicists to rethink whether black holes grew from collapsing giant gas clouds directly rather than waiting for stars to die first."
+    },
+    {
+      "chapter": "16. Twenty Years of Discovery Ahead",
+      "query": "james webb telescope",
+      "media_type": "video",
+      "narration": "Thanks to an ultra-precise Ariane 5 launch that saved precious maneuvering fuel, Webb carries enough propellant to keep exploring the infrared universe for over twenty years—promising decades more peaceful cosmic wonders."
+    },
+    {
+      "chapter": "17. Why Webb Needs Liquid-Helium Cooling",
+      "query": "james webb",
+      "media_type": "image",
+      "narration": "One instrument aboard Webb, MIRI, sees mid-infrared wavelengths so delicate that even minus two hundred and thirty degrees isn't cold enough. A dedicated cryocooler chills MIRI all the way down to minus two hundred and sixty-six degrees Celsius—just seven degrees above absolute zero."
+    },
+    {
+      "chapter": "18. Searching for Water on Distant Worlds",
+      "query": "exoplanet",
+      "media_type": "video",
+      "narration": "By watching starlight pass through exoplanet skies, Webb has detected clear water vapor signatures on hot gas giants and rocky worlds alike—mapping where cosmic water hides around other suns."
+    },
+    {
+      "chapter": "19. Deep Fields Full of Ancient Galaxies",
+      "query": "hubble deep field",
+      "media_type": "image",
+      "narration": "Every single tiny smudge in Webb's deep-field images is an entire galaxy containing billions of stars—captured in a patch of sky no larger than a grain of sand held at arm's length."
+    },
+    {
+      "chapter": "Perspective: Scale of Cosmic Time",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
+    },
+    {
+      "chapter": "Perspective: How Telescopes & Probes Capture Data",
+      "query": "space telescope night",
+      "media_type": "image",
+      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
+    },
+    {
+      "chapter": "Perspective: Why Darkness Reveals More",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
+    },
+    {
+      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
+      "query": "galaxy spiral",
+      "media_type": "image",
+      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
+    },
+    {
+      "chapter": "Perspective: Water and Chemistry Beyond Earth",
+      "query": "europa jupiter",
+      "media_type": "video",
+      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
+    },
+    {
+      "chapter": "Perspective: Quiet Wonder Before Sleep",
+      "query": "earth from space iss",
+      "media_type": "image",
+      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
+    },
+    {
+      "chapter": "Perspective: Why Patience Drives Science",
+      "query": "observatory night",
+      "media_type": "image",
+      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
+    },
+    {
+      "chapter": "Perspective: Light Crossing Billions of Years",
+      "query": "hubble nebula",
+      "media_type": "video",
+      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
+    },
+    {
+      "chapter": "Perspective: Magnetic Shields and Atmospheres",
+      "query": "aurora borealis space",
+      "media_type": "image",
+      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
+    },
+    {
+      "chapter": "Perspective: Oceans Hidden in Plain Sight",
+      "query": "deep ocean blue",
+      "media_type": "video",
+      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
+    },
+    {
+      "chapter": "Perspective: Orbits in Delicate Balance",
+      "query": "solar system",
+      "media_type": "image",
+      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
+    },
+    {
+      "chapter": "Perspective: Sound and Silence Across Frontiers",
+      "query": "calm ocean night",
+      "media_type": "video",
+      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
+    },
+    {
+      "chapter": "Perspective: Looking Up From Home",
+      "query": "stars night sky",
+      "media_type": "image",
+      "narration": "No matter how far our imagination travels across galaxies and ocean trenches, every journey begins and ends peacefully right here beneath our own quiet night sky."
+    }
+  ]
+}

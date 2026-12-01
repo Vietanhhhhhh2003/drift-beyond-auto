@@ -1,0 +1,199 @@
+{
+  "title": "The Oort Cloud: The Icy Shell Surrounding Our Solar System (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "comet space stars",
+  "thumbnail_subtitle": "Trillions of frozen comets drifting in a vast sphere up to 2 light-years wide",
+  "short_hook": "THE EDGE OF OUR SOLAR SYSTEM",
+  "short_hook_2": "WHERE COMETS ARE BORN",
+  "description": "Journey past the Kuiper Belt to the mysterious Oort Cloud—the giant spherical shell of icy comets wrapping our entire solar system.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "oort cloud",
+    "comets",
+    "solar system edge",
+    "space documentary",
+    "sleep documentary",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. Where Does Our Solar System Truly End?",
+      "query": "solar system orbit",
+      "media_type": "video",
+      "narration": "Most diagrams of the solar system end right after Neptune or Pluto. Yet our Sun's gravitational reach extends thousands of times farther—wrapping our entire planetary family inside a vast, spherical shell of trillions of icy bodies known as the Oort Cloud."
+    },
+    {
+      "chapter": "2. Named for Jan Oort's Clever Deduction",
+      "query": "comet tail night",
+      "media_type": "image",
+      "narration": "Nobody has ever photographed the Oort Cloud directly—its frozen boulders are far too small and faint at such enormous distances. Instead, Dutch astronomer Jan Oort predicted its existence in nineteen fifty by noticing that long-period comets arrive randomly from every direction in the sky, suggesting they fall inward from a distant spherical reservoir."
+    },
+    {
+      "chapter": "3. Imagine the Distance",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "While Earth sits one astronomical unit from the Sun and Pluto orbits at roughly forty, the inner edge of the Oort Cloud begins around two thousand astronomical units out—and its outer shell may stretch fifty thousand to one hundred thousand astronomical units away, nearly halfway to the nearest neighboring star, Proxima Centauri."
+    },
+    {
+      "chapter": "4. How Giant Planets Built the Cloud",
+      "query": "jupiter saturn orbit",
+      "media_type": "video",
+      "narration": "Early in our solar system's youth, Jupiter, Saturn, Uranus, and Neptune scattered billions of leftover icy planetesimals outward like gravitational slingshots. Passing stars and the gentle gravity of the Milky Way nudged those flung comets into distant, spherical orbits where they have slept peacefully for four and a half billion years."
+    },
+    {
+      "chapter": "5. When a Passing Star Stirs the Quiet",
+      "query": "milky way stars",
+      "media_type": "image",
+      "narration": "Every hundred thousand years or so, a neighboring star drifts within a few light-years of our solar system. Its gentle gravitational tug disturbs comets floating silently in the outer Oort Cloud—sending a few tumbling slowly inward toward the warm inner solar system."
+    },
+    {
+      "chapter": "6. How a Dirty Snowball Grows a Tail",
+      "query": "comet space",
+      "media_type": "video",
+      "narration": "As an Oort Cloud comet approaches the Sun after millions of years in deep freeze, solar warmth vaporizes its surface water, carbon dioxide, and dust—unfurling two luminous tails stretching millions of kilometers across our night sky."
+    },
+    {
+      "chapter": "7. Did Comets Bring Water to Young Earth?",
+      "query": "earth ocean space",
+      "media_type": "image",
+      "narration": "Because comets contain pure frozen water and simple organic molecules, planetary scientists still study whether ancient impacts from comets and icy asteroids helped deliver part of Earth's early oceans and chemical building blocks."
+    },
+    {
+      "chapter": "8. Voyager's Long Wait",
+      "query": "voyager spacecraft",
+      "media_type": "video",
+      "narration": "Even traveling at sixty-one thousand kilometers per hour, Voyager One will take roughly three hundred years just to reach the inner edge of the Oort Cloud—and thirty thousand more years to pass safely out the other side."
+    },
+    {
+      "chapter": "9. A Frozen Halo Around Home",
+      "query": "stars milky way night",
+      "media_type": "image",
+      "narration": "Encircling our Sun in total silence tonight, trillions of ancient icy comets drift softly through the dark—keeping the earliest memories of our solar system's birth safely frozen in space."
+    },
+    {
+      "chapter": "10. Halley's Comet vs. Oort Cloud Visitors",
+      "query": "comet tail",
+      "media_type": "video",
+      "narration": "Famous short-period comets like Halley's Comet return every seventy-six years from the scattered disk near Neptune. By contrast, long-period comets from the outer Oort Cloud—like Comet Hale-Bopp or Comet NEOWISE—take thousands or even millions of years to complete a single orbit around the Sun."
+    },
+    {
+      "chapter": "11. Interstellar Visitors Passing Through",
+      "query": "oumuamua space",
+      "media_type": "image",
+      "narration": "Occasionally, a comet from another star's Oort Cloud slips completely free and wanders through our solar system—like mysterious interstellar visitors Oumuamua and Comet Borisov, offering rare glimpses of icy debris forged around distant suns."
+    },
+    {
+      "chapter": "12. Why the Oort Cloud Is Shaped Like a Sphere",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "While the inner planets and Kuiper Belt orbit neatly in a flat disk, the outer Oort Cloud sits so far from the Sun that gentle gravitational tides from the Milky Way Galaxy slowly scramble comet orbits in every direction—weaving a giant spherical halo."
+    },
+    {
+      "chapter": "13. Silent Watchers on the Frontier",
+      "query": "milky way night sky",
+      "media_type": "image",
+      "narration": "Out in the vast quiet halfway to the nearest stars, trillions of ancient icy comets keep peaceful watch around the edges of our solar system."
+    },
+    {
+      "chapter": "14. Why Comets Glow Green Near the Sun",
+      "query": "comet tail",
+      "media_type": "image",
+      "narration": "Many comets glow an eerie emerald green around their heads as they near the Sun—caused by ultraviolet sunlight energizing diatomic carbon molecules boiling off their icy surfaces."
+    },
+    {
+      "chapter": "15. Comet Shoemaker-Levy and Jupiter",
+      "query": "jupiter planet",
+      "media_type": "video",
+      "narration": "In nineteen ninety-four, astronomers watched Comet Shoemaker-Levy 9—torn into a string of twenty-one icy fragments by Jupiter's gravity—plunge spectacularly into Jupiter's clouds, showing how giant planets shield the inner system."
+    },
+    {
+      "chapter": "16. Ancient Messengers in Deep Freeze",
+      "query": "deep space",
+      "media_type": "image",
+      "narration": "Every comet drifting silently in the Oort Cloud holds pristine ice untouched since the birth of our Sun four and a half billion years ago."
+    },
+    {
+      "chapter": "Perspective: Scale of Cosmic Time",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
+    },
+    {
+      "chapter": "Perspective: How Telescopes & Probes Capture Data",
+      "query": "space telescope night",
+      "media_type": "image",
+      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
+    },
+    {
+      "chapter": "Perspective: Why Darkness Reveals More",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
+    },
+    {
+      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
+      "query": "galaxy spiral",
+      "media_type": "image",
+      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
+    },
+    {
+      "chapter": "Perspective: Water and Chemistry Beyond Earth",
+      "query": "europa jupiter",
+      "media_type": "video",
+      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
+    },
+    {
+      "chapter": "Perspective: Quiet Wonder Before Sleep",
+      "query": "earth from space iss",
+      "media_type": "image",
+      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
+    },
+    {
+      "chapter": "Perspective: Why Patience Drives Science",
+      "query": "observatory night",
+      "media_type": "image",
+      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
+    },
+    {
+      "chapter": "Perspective: Light Crossing Billions of Years",
+      "query": "hubble nebula",
+      "media_type": "video",
+      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
+    },
+    {
+      "chapter": "Perspective: Magnetic Shields and Atmospheres",
+      "query": "aurora borealis space",
+      "media_type": "image",
+      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
+    },
+    {
+      "chapter": "Perspective: Oceans Hidden in Plain Sight",
+      "query": "deep ocean blue",
+      "media_type": "video",
+      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
+    },
+    {
+      "chapter": "Perspective: Orbits in Delicate Balance",
+      "query": "solar system",
+      "media_type": "image",
+      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
+    },
+    {
+      "chapter": "Perspective: Sound and Silence Across Frontiers",
+      "query": "calm ocean night",
+      "media_type": "video",
+      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
+    },
+    {
+      "chapter": "Perspective: Looking Up From Home",
+      "query": "stars night sky",
+      "media_type": "image",
+      "narration": "No matter how far our imagination travels across galaxies and ocean trenches, every journey begins and ends peacefully right here beneath our own quiet night sky."
+    }
+  ]
+}

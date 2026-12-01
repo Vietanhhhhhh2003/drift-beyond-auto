@@ -1,0 +1,229 @@
+{
+  "title": "Voyager 1: Humanity's Farthest Messenger in Interstellar Space (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "voyager spacecraft space",
+  "thumbnail_subtitle": "Over 24 billion kilometers from home, carrying Earth's voice into the dark",
+  "short_hook": "FARTHEST HUMAN OBJECT IN SPACE",
+  "short_hook_2": "WHAT IS ON THE GOLDEN RECORD?",
+  "description": "Follow Voyager 1 across 24 billion kilometers into interstellar space, carrying the Golden Record into the eternal quiet between stars.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "voyager 1",
+    "golden record",
+    "interstellar space",
+    "nasa",
+    "space documentary",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. Launched for a Rare Planetary Alignment",
+      "query": "voyager launch nasa",
+      "media_type": "video",
+      "narration": "In the summer of nineteen seventy-seven, NASA launched two twin spacecraft—Voyager One and Voyager Two—to catch a rare cosmic alignment of Jupiter, Saturn, Uranus, and Neptune that happens only once every one hundred and seventy-six years. Almost fifty years later, Voyager One is still whispering home from interstellar space."
+    },
+    {
+      "chapter": "1. A Rare Alignment",
+      "query": "solar system orbit",
+      "media_type": "image",
+      "narration": "At more than twenty-four billion kilometers from Earth, Voyager One is the farthest human-made object in existence. Even traveling at the speed of light, a radio message from Earth takes over twenty-two hours just to reach its dish antenna—and another twenty-two hours for a reply to come back."
+    },
+    {
+      "chapter": "2. What Is Interstellar Space?",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "In twenty twelve, Voyager One crossed a boundary astronomers call the heliopause—leaving behind the warm protective bubble of solar wind blown out by our Sun. Today it glides through true interstellar space, surrounded by cold plasma left over from ancient exploded stars."
+    },
+    {
+      "chapter": "3. The Pale Blue Dot Photograph",
+      "query": "pale blue dot earth",
+      "media_type": "image",
+      "narration": "In nineteen ninety, before turning off its cameras forever to save power, Voyager One looked back across six billion kilometers and snapped one last family portrait of the solar system. In that frame, Earth appeared as a tiny speck smaller than a single pixel—suspended in a sunbeam, inspiring Carl Sagan's famous reflection on our shared home."
+    },
+    {
+      "chapter": "4. The Golden Record: A Time Capsule",
+      "query": "voyager golden record",
+      "media_type": "image",
+      "narration": "Bolted onto the side of each Voyager spacecraft is a twelve-inch gold-plated copper phonograph disc known as the Golden Record. Curated by a committee chaired by Carl Sagan, it was designed as a message in a bottle for any intelligent civilization that might someday find Voyager drifting past a distant star."
+    },
+    {
+      "chapter": "5. Sounds and Music of Planet Earth",
+      "query": "earth nature ocean",
+      "media_type": "video",
+      "narration": "The Golden Record carries spoken greetings in fifty-five languages, recordings of whale songs, thunder, surf, a human heartbeat, and ninety minutes of music ranging from Bach and Beethoven to Chuck Berry, Senegalese percussion, and traditional Chinese guqin."
+    },
+    {
+      "chapter": "6. How Does Voyager Still Have Power?",
+      "query": "spacecraft deep space",
+      "media_type": "video",
+      "narration": "Out where sunlight is thousands of times too faint for solar panels, Voyager One runs on three plutonium radioisotope generators. Slowly decaying over decades, those warm batteries lose a few watts of power every year—forcing engineers to carefully shut down heaters and instruments one by one to keep the main radio alive into the twenty thirties."
+    },
+    {
+      "chapter": "7. Fixing a Computer 24 Billion Kilometers Away",
+      "query": "deep space network",
+      "media_type": "image",
+      "narration": "When a memory chip aboard Voyager One malfunctioned recently, sending back garbled data, NASA engineers wrote a clever software patch and beamed it across twenty-four billion kilometers of empty space—successfully reviving the forty-seven-year-old spacecraft from afar."
+    },
+    {
+      "chapter": "8. Listening With Giant Dish Antennas",
+      "query": "radio telescope dish",
+      "media_type": "video",
+      "narration": "Voyager One's radio transmitter radiates only about twenty watts of power—roughly the strength of a refrigerator lightbulb. By the time that faint signal crosses twenty-four billion kilometers to Earth, it arrives at less than a billionth of a billionth of a watt, requiring massive seventy-meter Deep Space Network antennas in California, Spain, and Australia to catch it."
+    },
+    {
+      "chapter": "9. What Voyager Discovered at Jupiter and Saturn",
+      "query": "jupiter saturn",
+      "media_type": "image",
+      "narration": "Long before leaving the solar system, Voyager One transformed planetary science. It discovered active sulfur volcanoes erupting on Jupiter's moon Io, revealed the complex braided rings of Saturn, and peered at the thick golden haze of Titan."
+    },
+    {
+      "chapter": "10. Voyager 2's Grand Tour of Uranus and Neptune",
+      "query": "neptune uranus space",
+      "media_type": "video",
+      "narration": "Meanwhile, its twin Voyager Two swung past all four giant planets, becoming the only spacecraft in history to visit ice giants Uranus and Neptune—revealing Neptune's supersonic winds and icy geysers erupting on its moon Triton."
+    },
+    {
+      "chapter": "11. Pictures Encoded in Sound",
+      "query": "sound wave audio",
+      "media_type": "image",
+      "narration": "Besides music and greetings, the Golden Record also stores one hundred and fifteen analog photographs encoded as audio tones—depicting human anatomy, DNA, snow-capped mountains, bustling cities, and a diagram showing our Sun's position relative to fourteen cosmic pulsars."
+    },
+    {
+      "chapter": "12. Why Space Is So Empty Around Voyager",
+      "query": "stars milky way",
+      "media_type": "video",
+      "narration": "Cruising at sixty-one thousand kilometers per hour, Voyager One glides through an almost unimaginable vacuum. Even in interstellar space, there is less than one atom per cubic centimeter—so clean and empty that Voyager's gold disc will remain unweathered for hundreds of millions of years."
+    },
+    {
+      "chapter": "13. Where Will Voyager Go Next?",
+      "query": "milky way stars",
+      "media_type": "video",
+      "narration": "In roughly forty thousand years, long after its nuclear battery falls silent, Voyager One will drift within one point six light-years of a faint red dwarf star named Gliese four four five, continuing its quiet orbit around the center of the Milky Way for billions of years."
+    },
+    {
+      "chapter": "14. A Silent Ambassador in the Dark",
+      "query": "deep space galaxy",
+      "media_type": "image",
+      "narration": "Out in the peaceful cold between the stars, long after our own lifetimes, Voyager's golden disc will keep gliding onward—carrying the music and voices of a small blue planet into eternity."
+    },
+    {
+      "chapter": "15. How NASA Designed the Spacecraft to Last",
+      "query": "voyager spacecraft",
+      "media_type": "image",
+      "narration": "Engineers in the nineteen seventies built Voyager with remarkable simplicity and redundancy. Every critical system—from flight computers to radio transmitters—had a backup twin, and its memory held only sixty-nine kilobytes of space, far less than a single smartphone photo today. Yet that lean, rugged design outlasted every expectation by nearly half a century."
+    },
+    {
+      "chapter": "16. The Plasma Wave Sounds of Interstellar Space",
+      "query": "sound wave cosmos",
+      "media_type": "video",
+      "narration": "Although space is a vacuum with no air to carry ordinary sound, Voyager One carries plasma wave antennas that measure subtle vibrations in charged interstellar gas. When NASA converts those electrical oscillations into audio, interstellar space produces an eerie, gentle hum—the literal whisper of gas between the stars."
+    },
+    {
+      "chapter": "17. What Carl Sagan Hoped the Record Would Say",
+      "query": "earth globe blue",
+      "media_type": "image",
+      "narration": "When Carl Sagan and Ann Druyan assembled the Golden Record, they included Bach's Brandenburg Concerto, Chuck Berry's Johnny B. Goode, and even the recorded brainwaves of a human thinking about love and Earth's history. Even if no alien civilization ever recovers the disc, the project forced humanity to ask what is best about our species."
+    },
+    {
+      "chapter": "18. Voyager 2's Different Path South",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "While Voyager One angled northward above the plane of the planets after visiting Saturn, Voyager Two dipped southward past Uranus and Neptune—so today the twin spacecraft are racing outward in opposite directions, sampling two different corners of the interstellar frontier."
+    },
+    {
+      "chapter": "19. Fading Gently Into Silence",
+      "query": "milky way night sky",
+      "media_type": "image",
+      "narration": "Sometime in the twenty thirties, Voyager's nuclear batteries will finally drop too low to power its radio transmitter, and humanity's farthest voice will fall silent—yet the spacecraft itself will keep gliding peacefully among the stars forever."
+    },
+    {
+      "chapter": "20. How Spacecraft Navigate Without GPS",
+      "query": "stars space",
+      "media_type": "image",
+      "narration": "Far beyond Earth's GPS constellation, Voyager navigates using star trackers—optical sensors locked onto bright guide stars like Canopus and the Sun, keeping its dish antenna pointed within a fraction of a degree toward Earth across twenty-four billion kilometers."
+    },
+    {
+      "chapter": "21. What Does the Cosmic Ray Subsystem Measure?",
+      "query": "deep space",
+      "media_type": "video",
+      "narration": "Even in its late forties, Voyager's cosmic ray instruments still count high-energy particles arriving from distant supernovae across the Milky Way—data impossible to gather inside the protective bubble of our Sun's heliosphere."
+    },
+    {
+      "chapter": "22. A Message Outliving Continents",
+      "query": "earth globe",
+      "media_type": "image",
+      "narration": "Long after mountains erode and continents rearrange on Earth over hundreds of millions of years, Voyager's gold-anodized cover will remain virtually unchanged—an enduring time capsule of human curiosity."
+    },
+    {
+      "chapter": "Perspective: Scale of Cosmic Time",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
+    },
+    {
+      "chapter": "Perspective: How Telescopes & Probes Capture Data",
+      "query": "space telescope night",
+      "media_type": "image",
+      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
+    },
+    {
+      "chapter": "Perspective: Why Darkness Reveals More",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
+    },
+    {
+      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
+      "query": "galaxy spiral",
+      "media_type": "image",
+      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
+    },
+    {
+      "chapter": "Perspective: Water and Chemistry Beyond Earth",
+      "query": "europa jupiter",
+      "media_type": "video",
+      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
+    },
+    {
+      "chapter": "Perspective: Quiet Wonder Before Sleep",
+      "query": "earth from space iss",
+      "media_type": "image",
+      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
+    },
+    {
+      "chapter": "Perspective: Why Patience Drives Science",
+      "query": "observatory night",
+      "media_type": "image",
+      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
+    },
+    {
+      "chapter": "Perspective: Light Crossing Billions of Years",
+      "query": "hubble nebula",
+      "media_type": "video",
+      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
+    },
+    {
+      "chapter": "Perspective: Magnetic Shields and Atmospheres",
+      "query": "aurora borealis space",
+      "media_type": "image",
+      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
+    },
+    {
+      "chapter": "Perspective: Oceans Hidden in Plain Sight",
+      "query": "deep ocean blue",
+      "media_type": "video",
+      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
+    },
+    {
+      "chapter": "Perspective: Orbits in Delicate Balance",
+      "query": "solar system",
+      "media_type": "image",
+      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
+    }
+  ]
+}

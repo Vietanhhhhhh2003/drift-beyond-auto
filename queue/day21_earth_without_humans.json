@@ -1,0 +1,222 @@
+{
+  "title": "What Would Earth Look Like 1,000 Years After Humans Vanish? (Calm Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "earth nature forest",
+  "thumbnail_subtitle": "From silent cities to thriving forests—Earth's slow return to wild",
+  "short_hook": "EARTH 1000 YEARS WITHOUT US",
+  "short_hook_2": "WHAT SURVIVES THE LONGEST?",
+  "description": "Take a calm, visual journey through Earth's timeline—from hours to 1,000 years—if humanity suddenly vanished overnight.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "earth without humans",
+    "nature documentary",
+    "timeline",
+    "sleep documentary",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. The First Quiet Hours",
+      "query": "city night lights",
+      "media_type": "video",
+      "narration": "Imagine a quiet thought experiment: what would happen to our planet if every human being vanished peacefully overnight? Within the first few hours, power plants lacking automated fuel would begin shutting down one by one. Across every continent, city skylines and highways would gently go dark, returning the night sky to the Milky Way."
+    },
+    {
+      "chapter": "2. Days and Weeks: Water Reclaims the Underground",
+      "query": "ocean waves night",
+      "media_type": "video",
+      "narration": "Without electric pumps running continuously, rainwater and groundwater would steadily flood subway tunnels and underground basements beneath London, New York, and Tokyo within days. Domestic dogs and cats would wander out into silent streets, adapting quickly to a quieter world."
+    },
+    {
+      "chapter": "3. One Year: Green Shoots Through Asphalt",
+      "query": "forest trees green",
+      "media_type": "video",
+      "narration": "After a single spring and summer without street sweepers or lawnmowers, moss and weeds would sprout through cracks in sidewalks and parking lots. Freezing winter ice would widen those cracks, allowing tree roots to anchor deep beneath abandoned highways."
+    },
+    {
+      "chapter": "4. Five Years: Return of the Wild",
+      "query": "wildlife forest",
+      "media_type": "video",
+      "narration": "Within five years, climbing vines like ivy and kudzu would drape entire neighborhoods in green. Clear night skies would return above every former metropolis as satellites slowly drifted off course and atmospheric haze settled back to Earth."
+    },
+    {
+      "chapter": "5. Twenty-Five Years: Urban Forests",
+      "query": "jungle nature green",
+      "media_type": "image",
+      "narration": "A quarter-century later, glass windows in skyscrapers would shatter from wind and temperature swings, letting birds nest inside sunlit office towers. Wolves, deer, bears, and foxes would roam freely through overgrown boulevards turned into lush river valleys."
+    },
+    {
+      "chapter": "6. Fifty Years: Silent Concrete and Rust",
+      "query": "abandoned bridge river",
+      "media_type": "video",
+      "narration": "Without paint to hold back rust, steel bridges and radio towers would weaken along their joints and slowly collapse into rivers. Wooden houses would decay completely back into rich forest soil, leaving only concrete foundations wrapped in ivy."
+    },
+    {
+      "chapter": "7. One Hundred Years: Dams and Rivers Break Free",
+      "query": "waterfall river forest",
+      "media_type": "image",
+      "narration": "After a century of spring floods without maintenance, earthen and concrete dams along major rivers would gradually overflow and breach, restoring ancient natural wetlands and meandering riverbanks across continents."
+    },
+    {
+      "chapter": "8. Three Hundred Years: Cooling the Sky",
+      "query": "earth atmosphere clouds",
+      "media_type": "video",
+      "narration": "With industrial emissions halted and vast new forests absorbing carbon across former farmlands and suburbs, atmospheric carbon dioxide would gradually begin its long, slow descent back toward pre-industrial balance."
+    },
+    {
+      "chapter": "9. Five Hundred Years: Seas Recover",
+      "query": "coral reef ocean",
+      "media_type": "video",
+      "narration": "Out in the oceans, free from fishing trawlers and shipping noise, whale populations, coral reefs, and giant schools of fish would rebound dramatically—filling coastal bays with vibrant marine life unseen for centuries."
+    },
+    {
+      "chapter": "10. One Thousand Years: Stone and Orbit Remain",
+      "query": "earth from space iss",
+      "media_type": "image",
+      "narration": "A full millennium after humans vanished, almost every modern skyscraper would have crumbled into forested hills. Only massive stone monuments like the Pyramids of Giza, Mount Rushmore, and silent satellites orbiting high above the atmosphere would remain as quiet proof we were ever here."
+    },
+    {
+      "chapter": "11. Ten Thousand Years: Deep Geological Footprints",
+      "query": "earth geology canyon",
+      "media_type": "video",
+      "narration": "Even ten thousand years later, future geologists digging into seafloor sediment would still spot a thin global layer containing stainless steel alloys, ceramic fragments, and traces of plastics—a quiet signature of our brief age on Earth."
+    },
+    {
+      "chapter": "12. A Gentle Reminder Tonight",
+      "query": "earth globe blue",
+      "media_type": "video",
+      "narration": "Our planet is remarkably resilient—always ready to heal, grow green, and turn calmly beneath the stars."
+    },
+    {
+      "chapter": "13. What Happens to Nuclear Power Plants?",
+      "query": "energy power",
+      "media_type": "image",
+      "narration": "Within days of humans vanishing, backup diesel generators at nuclear reactors would run out of fuel, triggering automatic safety shutdowns. While most modern reactors would cool peacefully, a few spent-fuel pools without active cooling water could overheat and release localized radiation—yet within decades, wildlife like the wolves and wild horses thriving today in Chernobyl's exclusion zone would reclaim those areas too."
+    },
+    {
+      "chapter": "14. Satellites Falling Like Quiet Shooting Stars",
+      "query": "satellite orbit earth",
+      "media_type": "video",
+      "narration": "High above Earth, thousands of communication and weather satellites would continue circling silently for years. Low-Earth satellites dragged down by tenuous upper atmosphere would burn up cleanly like brief shooting stars within decades, while high geostationary satellites thirty-six thousand kilometers up would orbit peacefully for millennia."
+    },
+    {
+      "chapter": "15. How Rivers Reshape Coastlines",
+      "query": "river delta earth",
+      "media_type": "image",
+      "narration": "Freed from concrete levees and shipping canals, great rivers like the Mississippi, Nile, and Mekong would spill naturally across floodplains every spring—rebuilding rich coastal marshes that protect shorelines and nurture fish nurseries."
+    },
+    {
+      "chapter": "16. The Quiet Return of Ice Ages",
+      "query": "glacier ice earth",
+      "media_type": "video",
+      "narration": "Over tens of thousands of years, subtle wobbles in Earth's orbit—known as Milankovitch cycles—would guide our planet gently back into natural glacial cycles, carving fresh valleys and lakes across northern continents."
+    },
+    {
+      "chapter": "17. Earth Turns Peacefully Onward",
+      "query": "earth night lights space",
+      "media_type": "image",
+      "narration": "Long after every highway fades beneath forest moss, Earth keeps spinning quietly beneath the Moon and stars—timeless, resilient, and forever renewing itself."
+    },
+    {
+      "chapter": "18. How Plastic Slowly Breaks Down",
+      "query": "ocean surface",
+      "media_type": "video",
+      "narration": "While paper and wood vanish in years, modern plastics break into microscopic fragments under sunlight and ocean waves, lingering in sediments for centuries before specialized fungi and bacteria gradually digest their carbon chains."
+    },
+    {
+      "chapter": "19. Wildflowers and Pollinators Rebound",
+      "query": "forest nature",
+      "media_type": "image",
+      "narration": "Without pesticides or manicured lawns, native wildflowers would sweep across former suburbs within three summers—supporting booming populations of bees, butterflies, and songbirds."
+    },
+    {
+      "chapter": "20. Quiet Nights Over Every Continent",
+      "query": "earth night",
+      "media_type": "video",
+      "narration": "Within a single week of power plants shutting down, light pollution would fade completely—restoring the dazzling river of the Milky Way above every silent city on Earth."
+    },
+    {
+      "chapter": "Perspective: Scale of Cosmic Time",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
+    },
+    {
+      "chapter": "Perspective: How Telescopes & Probes Capture Data",
+      "query": "space telescope night",
+      "media_type": "image",
+      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
+    },
+    {
+      "chapter": "Perspective: Why Darkness Reveals More",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
+    },
+    {
+      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
+      "query": "galaxy spiral",
+      "media_type": "image",
+      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
+    },
+    {
+      "chapter": "Perspective: Water and Chemistry Beyond Earth",
+      "query": "europa jupiter",
+      "media_type": "video",
+      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
+    },
+    {
+      "chapter": "Perspective: Quiet Wonder Before Sleep",
+      "query": "earth from space iss",
+      "media_type": "image",
+      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
+    },
+    {
+      "chapter": "Perspective: Why Patience Drives Science",
+      "query": "observatory night",
+      "media_type": "image",
+      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
+    },
+    {
+      "chapter": "Perspective: Light Crossing Billions of Years",
+      "query": "hubble nebula",
+      "media_type": "video",
+      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
+    },
+    {
+      "chapter": "Perspective: Magnetic Shields and Atmospheres",
+      "query": "aurora borealis space",
+      "media_type": "image",
+      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
+    },
+    {
+      "chapter": "Perspective: Oceans Hidden in Plain Sight",
+      "query": "deep ocean blue",
+      "media_type": "video",
+      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
+    },
+    {
+      "chapter": "Perspective: Orbits in Delicate Balance",
+      "query": "solar system",
+      "media_type": "image",
+      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
+    },
+    {
+      "chapter": "Perspective: Sound and Silence Across Frontiers",
+      "query": "calm ocean night",
+      "media_type": "video",
+      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
+    },
+    {
+      "chapter": "Perspective: Looking Up From Home",
+      "query": "stars night sky",
+      "media_type": "image",
+      "narration": "No matter how far our imagination travels across galaxies and ocean trenches, every journey begins and ends peacefully right here beneath our own quiet night sky."
+    }
+  ]
+}

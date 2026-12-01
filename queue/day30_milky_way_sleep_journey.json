@@ -1,0 +1,205 @@
+{
+  "title": "A Quiet Journey Across the Milky Way (Calm Space Sleep Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "milky way galaxy core",
+  "thumbnail_subtitle": "Drifting 100,000 light-years from Earth's neighborhood to the galactic core",
+  "short_hook": "JOURNEY ACROSS THE MILKY WAY",
+  "short_hook_2": "THE MONSTER AT OUR GALAXY'S CORE",
+  "description": "Close your eyes and drift across 100,000 light-years of starlight, nebulae, and spiral arms in this calm Milky Way documentary.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "milky way",
+    "galaxy",
+    "sleep documentary",
+    "space documentary",
+    "sagittarius a",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. Our Island of Stars",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "On a clear night far from city lights, a faint river of silver light arches silently across the sky. That luminous band is our home galaxy—the Milky Way—seen edge-on from inside one of its quiet spiral arms, containing between one hundred and four hundred billion stars."
+    },
+    {
+      "chapter": "2. Leaving the Orion Spur",
+      "query": "earth from space iss",
+      "media_type": "video",
+      "narration": "Our journey begins at a modest yellow star orbiting peacefully in a minor spiral branch called the Orion Spur, roughly twenty-six thousand light-years from the galactic center. At our Sun's orbital speed of eight hundred and twenty-eight thousand kilometers per hour, one full lap around the Milky Way takes two hundred and thirty million years—one cosmic year."
+    },
+    {
+      "chapter": "3. Drifting Past Nearby Stellar Nurseries",
+      "query": "orion nebula hubble",
+      "media_type": "image",
+      "narration": "Flying inward just fifteen hundred light-years from Earth, we pass the Orion Nebula—a glowing cradle of hydrogen gas and dust where thousands of young stars are igniting right now, illuminating wispy curtains of violet and gold."
+    },
+    {
+      "chapter": "4. Entering the Sagittarius Arm",
+      "query": "nebula cloud space",
+      "media_type": "video",
+      "narration": "Crossing deeper into the brighter Sagittarius Arm, starlight grows richer. Here sit iconic pillars of gas, open star clusters sparkling like diamonds, and expanding supernova shells returning heavy elements into space."
+    },
+    {
+      "chapter": "5. The Galactic Bar and Bulge",
+      "query": "galaxy bulge stars",
+      "media_type": "image",
+      "narration": "As we approach the inner regions of the Milky Way, the flat spiral disk thickens into a golden, oval bulge of ancient red and orange stars—billions of old suns crowded so tightly together that any night sky on a planet there would glow brighter than a full moon on Earth."
+    },
+    {
+      "chapter": "6. Sagittarius A*: The Quiet Heart of the Galaxy",
+      "query": "black hole sagittarius",
+      "media_type": "image",
+      "narration": "At the exact center of the Milky Way sits Sagittarius A-star—a supermassive black hole weighing four million times more than our Sun. In twenty twenty-two, the Event Horizon Telescope captured its first direct shadow image, revealing a glowing ring of superheated gas swirling calmly around the dark center."
+    },
+    {
+      "chapter": "7. Stars Dancing Around the Core",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "Through infrared telescopes piercing thick galactic dust, astronomers have watched individual stars—like star S2—whipping around Sagittarius A-star at several percent the speed of light, proving how precisely Einstein's gravity rules the galactic heart."
+    },
+    {
+      "chapter": "8. The Invisible Halo of Dark Matter",
+      "query": "galaxy halo space",
+      "media_type": "image",
+      "narration": "Zooming far outside the bright spiral disk, the Milky Way is wrapped in a vast spherical halo of invisible dark matter—providing the extra gravitational glue that holds fast-spinning outer spiral arms from flying apart into space."
+    },
+    {
+      "chapter": "9. Our Distant Future With Andromeda",
+      "query": "andromeda galaxy",
+      "media_type": "video",
+      "narration": "Two and a half million light-years away, our giant neighbor Andromeda is drifting steadily toward us. In roughly four and a half billion years, the two spirals will slowly merge in a graceful, silent dance—passing right through each other with almost zero direct star collisions."
+    },
+    {
+      "chapter": "10. Resting Beneath the Silver River",
+      "query": "milky way stars",
+      "media_type": "video",
+      "narration": "Returning peacefully home to our small blue planet tonight, remember that every atom of iron in your blood and calcium in your bones was forged inside ancient stars of this very galaxy—a quiet reminder that we truly belong to the cosmos."
+    },
+    {
+      "chapter": "11. Globular Clusters: Ancient Cities of Stars",
+      "query": "globular cluster hubble",
+      "media_type": "image",
+      "narration": "Orbiting above and below the Milky Way's flat disk are roughly one hundred and fifty globular clusters—tightly packed spherical cities of up to a million ancient stars, some nearly as old as the universe itself, glowing softly like scattered jewels in the galactic halo."
+    },
+    {
+      "chapter": "12. How We Mapped Our Own Galaxy From Inside",
+      "query": "milky way galaxy",
+      "media_type": "video",
+      "narration": "Mapping the Milky Way from inside is like trying to draw a floor plan of a house while standing in one bedroom. Using Europe's Gaia space observatory, astronomers measured the exact distances and motions of nearly two billion stars—revealing subtle ripples, ancient galactic collisions, and the true spiral shape of our home."
+    },
+    {
+      "chapter": "13. The Local Bubble Around Our Sun",
+      "query": "nebula stars",
+      "media_type": "image",
+      "narration": "Our solar system currently glides inside a thousand-light-year-wide cavity of thin hot gas called the Local Bubble—carved out millions of years ago by a series of ancient supernova explosions whose shockwaves also triggered the birth of nearby star clusters."
+    },
+    {
+      "chapter": "14. Peace Under the Silver Arch",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "As our journey across a hundred thousand light-years gently comes to rest back on Earth, let the quiet beauty of our galaxy carry you calmly into sleep tonight."
+    },
+    {
+      "chapter": "15. How Many Earth-Like Worlds Orbit Our Galaxy?",
+      "query": "exoplanet",
+      "media_type": "video",
+      "narration": "Statistical surveys from the Kepler space telescope suggest our Milky Way may hold tens of billions of rocky planets sitting in temperate orbits around sun-like and red-dwarf stars."
+    },
+    {
+      "chapter": "16. Supermassive Black Holes in Every Galaxy",
+      "query": "black hole",
+      "media_type": "image",
+      "narration": "Nearly every large galaxy in the universe—not just our Milky Way—harbors a supermassive black hole at its center, quietly anchoring the orbits of inner stars."
+    },
+    {
+      "chapter": "17. Looking Up From a Quiet Planet",
+      "query": "stars milky way",
+      "media_type": "video",
+      "narration": "From Earth's peaceful surface tonight, the silver arch of the Milky Way reminds us we are drifting gently through one of nature's grandest islands of light."
+    },
+    {
+      "chapter": "Perspective: Scale of Cosmic Time",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
+    },
+    {
+      "chapter": "Perspective: How Telescopes & Probes Capture Data",
+      "query": "space telescope night",
+      "media_type": "image",
+      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
+    },
+    {
+      "chapter": "Perspective: Why Darkness Reveals More",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
+    },
+    {
+      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
+      "query": "galaxy spiral",
+      "media_type": "image",
+      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
+    },
+    {
+      "chapter": "Perspective: Water and Chemistry Beyond Earth",
+      "query": "europa jupiter",
+      "media_type": "video",
+      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
+    },
+    {
+      "chapter": "Perspective: Quiet Wonder Before Sleep",
+      "query": "earth from space iss",
+      "media_type": "image",
+      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
+    },
+    {
+      "chapter": "Perspective: Why Patience Drives Science",
+      "query": "observatory night",
+      "media_type": "image",
+      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
+    },
+    {
+      "chapter": "Perspective: Light Crossing Billions of Years",
+      "query": "hubble nebula",
+      "media_type": "video",
+      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
+    },
+    {
+      "chapter": "Perspective: Magnetic Shields and Atmospheres",
+      "query": "aurora borealis space",
+      "media_type": "image",
+      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
+    },
+    {
+      "chapter": "Perspective: Oceans Hidden in Plain Sight",
+      "query": "deep ocean blue",
+      "media_type": "video",
+      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
+    },
+    {
+      "chapter": "Perspective: Orbits in Delicate Balance",
+      "query": "solar system",
+      "media_type": "image",
+      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
+    },
+    {
+      "chapter": "Perspective: Sound and Silence Across Frontiers",
+      "query": "calm ocean night",
+      "media_type": "video",
+      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
+    },
+    {
+      "chapter": "Perspective: Looking Up From Home",
+      "query": "stars night sky",
+      "media_type": "image",
+      "narration": "No matter how far our imagination travels across galaxies and ocean trenches, every journey begins and ends peacefully right here beneath our own quiet night sky."
+    }
+  ]
+}
