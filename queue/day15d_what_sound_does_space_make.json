@@ -1,0 +1,85 @@
+{
+  "title": "What Sound Does Space Actually Make? (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "deep space nebula",
+  "thumbnail_subtitle": "In a vacuum nobody can hear you scream—yet space is full of hidden vibrations",
+  "short_hook": "WHAT DOES SPACE SOUND LIKE?",
+  "short_hook_2": "THE SOUND OF A BLACK HOLE",
+  "description": "Space is a vacuum, yet NASA turns radio waves, plasma vibrations, and gravity ripples into haunting audio. Discover what the cosmos really sounds like.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "sound of space",
+    "nasa space sounds",
+    "black hole sound",
+    "space documentary",
+    "sleep documentary",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. Why Space Is Silent to Human Ears",
+      "query": "deep space stars",
+      "media_type": "video",
+      "narration": "On Earth, every sound you hear—music, rain, distant thunder—travels as pressure waves bumping air molecules from one to another until they vibrate your eardrum. Because outer space is an almost perfect vacuum with too few molecules to carry sound waves, human ears floating in space would hear complete, unbroken silence."
+    },
+    {
+      "chapter": "2. How NASA Hears the Unhearable",
+      "query": "voyager spacecraft",
+      "media_type": "image",
+      "narration": "Yet space is far from inactive. Spacecraft carry sensitive antennas that detect invisible electromagnetic radio waves, magnetic ripples, and charged plasma vibrations. By translating those frequencies into audible pitches—a technique called sonification—NASA lets us listen to phenomena our ears could never catch."
+    },
+    {
+      "chapter": "3. The Haunting Hum of Interstellar Space",
+      "query": "milky way galaxy",
+      "media_type": "video",
+      "narration": "When Voyager One crossed into interstellar space, its plasma wave instrument recorded a steady, eerie whistle around three kilohertz—the subtle vibration of thin ionized gas left behind by ancient exploded stars."
+    },
+    {
+      "chapter": "4. Jupiter's Roaring Radio Storms",
+      "query": "jupiter aurora",
+      "media_type": "video",
+      "narration": "Aiming radio antennas at Jupiter reveals crackles, chirps, and sweeping whistles created as electrons spiral wildly along Jupiter's giant magnetic field lines—sounding remarkably like ocean surf crashing against a distant shore."
+    },
+    {
+      "chapter": "5. The Deepest Note in the Universe",
+      "query": "black hole perseus",
+      "media_type": "image",
+      "narration": "In two thousand three, NASA's Chandra X-ray Observatory discovered actual pressure waves rippling through hot gas inside the Perseus galaxy cluster—driven by a supermassive black hole pulsing like a cosmic bass drum. Its note sits fifty-seven octaves below middle C, far too low for human ears until NASA shifted it upward into a deep, ghostly hum."
+    },
+    {
+      "chapter": "6. Saturn's Eerie Radio Whistles",
+      "query": "saturn rings",
+      "media_type": "video",
+      "narration": "As NASA's Cassini spacecraft orbited Saturn, it recorded strange rising and falling radio whistling tones rising from Saturn's shimmering auroras—resembling an alien choir singing across a billion miles of space."
+    },
+    {
+      "chapter": "7. Listening to Gravitational Waves",
+      "query": "gravitational waves",
+      "media_type": "image",
+      "narration": "In twenty fifteen, LIGO detectors heard two colliding black holes ripple space-time itself. As the black holes spiraled faster together before merging, the signal rose cleanly in pitch—producing a brief, iconic cosmic chirp."
+    },
+    {
+      "chapter": "8. Where Sound Actually Exists Off Earth",
+      "query": "titan saturn",
+      "media_type": "video",
+      "narration": "On worlds with thick air—like Venus, Mars, and Saturn's moon Titan—real sound waves actually travel. NASA's Perseverance rover even carried microphones to Mars, recording the soft, thin whisper of Martian wind and the quiet crunch of rover wheels on red gravel."
+    },
+    {
+      "chapter": "9. Why Mars Sounds Quiet and Muffled",
+      "query": "mars surface",
+      "media_type": "image",
+      "narration": "Because Martian air is one hundred times thinner than Earth's and mostly carbon dioxide, sounds on Mars travel slightly slower and fade quickly—making high-pitched voices sound strangely muffled across short distances."
+    },
+    {
+      "chapter": "10. Listening Peacefully to the Cosmos",
+      "query": "nebula cloud space",
+      "media_type": "video",
+      "narration": "Whether through radio whistles, gravitational chirps, or Martian wind, modern astronomy has given us ears to hear a universe that once seemed completely mute."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "title": "Why Is Space Freezing Cold If the Sun Is Boiling Hot? (Calm Space Documentary)",
+  "channel_name": "Drift Beyond",
+  "thumbnail_query": "sun space earth",
+  "thumbnail_subtitle": "If the Sun heats Earth from 150 million km away, why is space -270°C?",
+  "short_hook": "WHY IS SPACE SO COLD?",
+  "short_hook_2": "HOW HEAT TRAVELS IN A VACUUM",
+  "description": "One of the most common questions in astronomy: if the Sun is 5,500°C and warms Earth across 150 million kilometers, why is outer space freezing cold?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-13%",
+  "ambient_volume": 0.14,
+  "burn_subtitles": true,
+  "burn_short_subtitles": false,
+  "mascot": true,
+  "tags": [
+    "why is space cold",
+    "space temperature",
+    "astronomy",
+    "space documentary",
+    "sleep documentary",
+    "drift beyond"
+  ],
+  "scenes": [
+    {
+      "chapter": "1. The Everyday Puzzle",
+      "query": "sun solar flare",
+      "media_type": "video",
+      "narration": "Every day on Earth, stepping into bright afternoon sunlight warms your skin instantly. Yet just a few hundred kilometers overhead, astronauts floating outside the International Space Station face an empty vacuum where deep space sits at minus two hundred and seventy degrees Celsius. How can space be freezing cold while the Sun burns fiercely right through it?"
+    },
+    {
+      "chapter": "2. Heat Needs Matter to Feel Warm",
+      "query": "deep space stars",
+      "media_type": "image",
+      "narration": "The secret lies in what temperature actually measures. Temperature is not energy floating by itself—it is the average speed of jiggling atoms and molecules. On Earth, trillions of nitrogen and oxygen molecules bump into your skin every second, transferring warmth through conduction and convection."
+    },
+    {
+      "chapter": "3. Space Is Almost Completely Empty",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "Outer space is a near-total vacuum, containing only a handful of stray hydrogen atoms per cubic meter. Because there is almost no matter between the Sun and Earth, solar radiation passes straight through empty space without anything to warm up along the way."
+    },
+    {
+      "chapter": "4. Radiation: The Only Way Heat Moves in Space",
+      "query": "earth from space iss",
+      "media_type": "video",
+      "narration": "In a vacuum, heat can travel in only one way: electromagnetic radiation, mostly infrared and visible light. When sunlight strikes a solid object—like Earth's continents, the Moon's gray dust, or an astronaut's white spacesuit—its atoms absorb those photons and instantly grow warm."
+    },
+    {
+      "chapter": "5. Burning Hot in Sunlight, Freezing in Shadow",
+      "query": "moon surface space",
+      "media_type": "image",
+      "narration": "Look at our Moon, which has no air to spread warmth around. On the sunlit lunar equator, dusty rock bakes at one hundred and twenty degrees Celsius—hotter than boiling water. Step just a few meters into the crisp black shadow of a boulder, and temperatures plunge to minus one hundred and thirty degrees."
+    },
+    {
+      "chapter": "6. What Is the Cosmic Background Temperature?",
+      "query": "cosmic microwave background",
+      "media_type": "image",
+      "narration": "Even far away from every star in the darkest cosmic void, space never drops all the way to absolute zero. The faint microwave afterglow of the Big Bang warms the entire universe uniformly to two point seven kelvin—about minus two hundred and seventy point four five degrees Celsius."
+    },
+    {
+      "chapter": "7. Why Spacesuits Are Bright White",
+      "query": "astronaut spacewalk",
+      "media_type": "video",
+      "narration": "Notice that astronauts wear bulky bright white spacesuits during spacewalks. White fabric reflects most harsh sunlight so astronauts don't overheat, while circulating cool water tubes inside the suit carry away body heat into radiator backpacks."
+    },
+    {
+      "chapter": "8. Why Spacecraft Struggle to Cool Down",
+      "query": "james webb telescope",
+      "media_type": "image",
+      "narration": "In fact, engineers spend more effort keeping spacecraft cool than keeping them warm. Inside a satellite, electronics generate steady heat—and without surrounding air to carry it away, satellites rely on large shiny radiator panels glowing infrared heat away into the dark."
+    },
+    {
+      "chapter": "9. How Earth's Blanket Protects Us",
+      "query": "earth atmosphere clouds",
+      "media_type": "video",
+      "narration": "Down here on Earth, our thin blue atmosphere acts like a gentle thermal blanket—circulating equatorial warmth toward the poles through winds and ocean currents while keeping nights mild long after sunset."
+    },
+    {
+      "chapter": "10. Quiet Sunlight Crossing the Void",
+      "query": "stars cosmos",
+      "media_type": "video",
+      "narration": "Every ray of warmth touching Earth today crossed one hundred and fifty million kilometers of silent, freezing emptiness—carrying energy peacefully from our Sun straight to our living world."
+    }
+  ]
+}

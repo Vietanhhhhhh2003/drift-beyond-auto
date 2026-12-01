@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from pathlib import Path
 
@@ -96,7 +97,32 @@ def main() -> None:
         title, description, tags = args.video.stem.replace("_", " ").title(), "", []
 
     if args.related_url:
-        description = f"▶ Watch the full documentary: {args.related_url}\n\n{description}".strip()[:4900]
+        description = f"▶ Watch the full documentary: {args.related_url}\n\n{description}".strip()
+
+    monetization_path = Path(__file__).resolve().parent / "monetization.json"
+    if monetization_path.is_file():
+        try:
+            mdata = json.loads(monetization_path.read_text(encoding="utf-8-sig"))
+            extra_lines: list[str] = []
+            donate_url = str(mdata.get("donate_url", "")).strip()
+            if donate_url:
+                extra_lines.append(f"☕ {mdata.get('donate_label', 'Support the channel')}: {donate_url}")
+            affs = [a for a in mdata.get("affiliate_links", []) if str(a.get("url", "")).strip()]
+            if affs:
+                extra_lines.append(mdata.get("affiliate_header", "Recommended Gear:"))
+                for item in affs:
+                    extra_lines.append(f"• {item['name']}: {item['url'].strip()}")
+            if extra_lines:
+                block = "\n".join(extra_lines)
+                if "SCRIPT / TRANSCRIPT:" in description:
+                    head, tail = description.split("SCRIPT / TRANSCRIPT:", 1)
+                    description = f"{head.strip()}\n\n{block}\n\nSCRIPT / TRANSCRIPT:{tail}"
+                else:
+                    description = f"{description}\n\n{block}".strip()
+        except Exception:
+            pass
+
+    description = description[:4900]
 
     status_body: dict[str, object] = {
         "privacyStatus": "private" if args.publish_at else args.privacy,
