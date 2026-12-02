@@ -23,6 +23,8 @@ WIDTH = 1920
 HEIGHT = 1080
 FPS = 30
 SCENE_PAUSE_SEC = 0.7
+CHAPTER_PAUSE_SEC = 1.5
+XFADE_SEC = 0.55
 XFADE_SEC = 0.5
 
 
@@ -198,6 +200,68 @@ def create_chapter_overlay(chapter_title: str, out_png: Path) -> Path:
     return out_png
 
 
+_CALLOUT_RE = re.compile(
+    r"\b((?:minus\s+)?\d[\d,]*(?:\.\d+)?(?:\s+(?:hundred|thousand|million|billion|trillion))?\s+"
+    r"(?:meters?|kilometers?|km|miles?|feet|light-years?|years?|days?|hours?|minutes?|seconds?|"
+    r"degrees?(?:\s+(?:Fahrenheit|Celsius))?|Kelvin|percent|times|octaves|tons?|atmospheres?|bars?))\b",
+    re.IGNORECASE,
+)
+
+
+def extract_data_callout(narration: str) -> str | None:
+    """Extract a concise scientific stat/number phrase for a mid-scene documentary callout."""
+    m = _CALLOUT_RE.search(narration)
+    if not m:
+        return None
+    stat = " ".join(m.group(1).split())
+    return stat.upper() if len(stat) <= 34 else None
+
+
+def create_callout_overlay(callout_text: str, out_png: Path) -> Path:
+    """Create a sleek lower-left translucent scientific data callout badge."""
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    font_lbl = ImageFont.load_default()
+    font_val = ImageFont.load_default()
+    for font_candidate in (
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "C:/Windows/Fonts/arialbd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    ):
+        if Path(font_candidate).is_file():
+            font_lbl = ImageFont.truetype(font_candidate, 18)
+            font_val = ImageFont.truetype(font_candidate, 30)
+            break
+
+    lbl = "KEY METRIC"
+    bb1 = draw.textbbox((0, 0), lbl, font=font_lbl)
+    bb2 = draw.textbbox((0, 0), callout_text, font=font_val)
+    bw = max(bb1[2] - bb1[0], bb2[2] - bb2[0])
+    bh = (bb1[3] - bb1[1]) + (bb2[3] - bb2[1]) + 8
+
+    x0, y0 = 72, HEIGHT - 220
+    pad_x, pad_y = 20, 12
+    draw.rounded_rectangle(
+        [x0, y0, x0 + bw + pad_x * 2 + 10, y0 + bh + pad_y * 2],
+        radius=10,
+        fill=(10, 18, 34, 195),
+        outline=(255, 205, 80, 165),
+        width=2,
+    )
+    draw.rounded_rectangle(
+        [x0 + 6, y0 + 8, x0 + 11, y0 + bh + pad_y * 2 - 8],
+        radius=3,
+        fill=(255, 205, 80, 240),
+    )
+    draw.text((x0 + pad_x + 6, y0 + pad_y - 2), lbl, font=font_lbl, fill=(160, 210, 255, 230))
+    draw.text((x0 + pad_x + 6, y0 + pad_y + (bb1[3] - bb1[1]) + 4), callout_text, font=font_val, fill=(255, 225, 130, 255))
+    img.save(out_png, "PNG")
+    return out_png
+
+
 def create_watermark_overlay(channel_name: str, out_png: Path) -> Path:
     """Create a subtle top-right transparent channel watermark PNG."""
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -366,16 +430,27 @@ def ensure_stardust_overlay(ffmpeg_exe: str, cache_dir: Path) -> Path:
 
 
 def _camera_expr(motion_idx: int, frames: int) -> str:
-    """Return varied smooth Ken Burns zoompan filter expressions."""
-    mode = motion_idx % 4
+    """Return varied smooth Ken Burns zoompan filter expressions across 6 directions."""
+    mode = motion_idx % 6
     if mode == 0:  # Slow zoom in
         return f"zoompan=z='min(zoom+0.0007,1.22)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
     if mode == 1:  # Slow zoom out
         return f"zoompan=z='max(1.22-on*0.0007,1.02)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
-    if mode == 2:  # Pan left to right with gentle zoom
+    if mode == 2:  # Pan left to right
         return f"zoompan=z='1.15':x='(iw-iw/zoom)*on/{frames}':y='ih/2-(ih/zoom/2)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
-    # Pan right to left with gentle zoom
-    return f"zoompan=z='1.15':x='(iw-iw/zoom)*(1-on/{frames})':y='ih/2-(ih/zoom/2)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
+    if mode == 3:  # Pan right to left
+        return f"zoompan=z='1.15':x='(iw-iw/zoom)*(1-on/{frames})':y='ih/2-(ih/zoom/2)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
+    if mode == 4:  # Diagonal drift top-left to bottom-right
+        return f"zoompan=z='1.16':x='(iw-iw/zoom)*on/{frames}':y='(ih-ih/zoom)*on/{frames}':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
+    # Slow upward drift
+    return f"zoompan=z='1.14':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*(1-on/{frames})':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
+
+
+def _theme_grade_filter(theme: str) -> str:
+    """Subtle documentary color grading per niche ('ocean' vs 'space')."""
+    if theme == "ocean":
+        return "eq=contrast=1.06:saturation=1.10,colorbalance=bs=0.05:gs=0.02:rs=-0.03"
+    return "eq=contrast=1.07:saturation=1.08,colorbalance=bs=0.03:rs=0.01"
 
 
 def render_scene_clip(
@@ -387,21 +462,33 @@ def render_scene_clip(
     mascot_mov: Path | None,
     watermark_png: Path | None,
     cta_png: Path | None,
+    callout_png: Path | None,
     duration: float,
     motion_idx: int,
     overlay_png: Path | None,
     out_mp4: Path,
+    theme: str = "space",
+    mascot_mode: str = "intro",
+    pause_sec: float = SCENE_PAUSE_SEC,
+    is_first: bool = False,
+    is_last: bool = False,
 ) -> None:
-    """Render a 1920x1080 scene MP4 with animated camera/video, drifting particles, mascot & audio."""
+    """Render a 1920x1080 scene MP4 with varied camera motion, grading, timed mascot, callout & audio."""
     frames = max(1, int(round(duration * FPS)))
-    fade_out_start = max(0.0, duration - 0.5)
+    fade_out_start = max(0.0, duration - 0.6)
+    grade = _theme_grade_filter(theme)
+    edge_fades = []
+    if is_first:
+        edge_fades.append("fade=t=in:st=0:d=0.6")
+    if is_last:
+        edge_fades.append(f"fade=t=out:st={fade_out_start:.2f}:d=0.6")
+    edge_suffix = ("," + ",".join(edge_fades)) if edge_fades else ""
 
     if media_type == "video":
         video_chain = (
             f"[0:v]setpts=PTS-STARTPTS,scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
             f"crop={WIDTH}:{HEIGHT},fps={FPS},"
-            f"vignette=PI/6,"
-            f"fade=t=in:st=0:d=0.35,fade=t=out:st={fade_out_start:.2f}:d=0.35[vbg]"
+            f"{grade},vignette=PI/6{edge_suffix}[vbg]"
         )
         input_args = ["-stream_loop", "-1", "-i", str(media_path)]
     else:
@@ -409,26 +496,41 @@ def render_scene_clip(
         video_chain = (
             f"[0:v]scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,"
             f"{zp},"
-            f"vignette=PI/6,"
-            f"fade=t=in:st=0:d=0.35,fade=t=out:st={fade_out_start:.2f}:d=0.35[vbg]"
+            f"{grade},vignette=PI/6{edge_suffix}[vbg]"
         )
         input_args = ["-loop", "1", "-i", str(media_path)]
 
     cmd = [ffmpeg_exe, "-y", *input_args, "-i", str(audio_path), "-stream_loop", "-1", "-i", str(stardust_mp4)]
 
-    # Add only luma (c0) from stardust so U/V chroma stays 100% natural (no purple tint)
-    chains = [video_chain, "[vbg][2:v]blend=c0_mode=addition:c0_opacity=0.35:c1_expr='A':c2_expr='A'[vstar]"]
+    # Add only luma (c0) from stardust so U/V chroma stays 100% natural
+    chains = [video_chain, "[vbg][2:v]blend=c0_mode=addition:c0_opacity=0.28:c1_expr='A':c2_expr='A'[vstar]"]
     current_v = "[vstar]"
     next_idx = 3
 
-    # Live voice-reactive waveform bar in lower-right under mascot
-    chains.append(f"[1:a]showwaves=s=210x38:mode=cline:colors=0x78D2FF@0.80:rate={FPS}[wave]")
-    chains.append(f"{current_v}[wave]overlay=W-w-60:H-h-14:shortest=1[vwave]")
-    current_v = "[vwave]"
+    # Show mascot + live waveform only on chapter openings (first ~10s) or Outro, not constantly 100%
+    show_mascot_here = mascot_mov is not None and mascot_mode in ("intro", "always")
+    if show_mascot_here:
+        wave_chain = f"[1:a]showwaves=s=210x38:mode=cline:colors=0x78D2FF@0.80:rate={FPS}"
+        if mascot_mode == "intro" and duration > 11.0:
+            wave_chain += ",fade=t=in:st=0.2:d=0.4:alpha=1,fade=t=out:st=9.6:d=0.8:alpha=1"
+            wave_enable = ":enable='between(t,0.1,10.5)'"
+        else:
+            wave_enable = ""
+        chains.append(f"{wave_chain}[wave]")
+        chains.append(f"{current_v}[wave]overlay=W-w-60:H-h-14:shortest=1{wave_enable}[vwave]")
+        current_v = "[vwave]"
 
-    if mascot_mov is not None:
         cmd.extend(["-stream_loop", "-1", "-i", str(mascot_mov)])
-        chains.append(f"{current_v}[{next_idx}:v]overlay=x='W-w-16+8*sin(t*0.7)':y='H-h-34+6*cos(t*0.9)':shortest=1[vmas]")
+        if mascot_mode == "intro" and duration > 11.0:
+            chains.append(f"[{next_idx}:v]fade=t=in:st=0.2:d=0.5:alpha=1,fade=t=out:st=9.6:d=0.8:alpha=1[mas]")
+            mas_src = "[mas]"
+            mas_enable = ":enable='between(t,0.1,10.5)'"
+        else:
+            mas_src = f"[{next_idx}:v]"
+            mas_enable = ""
+        chains.append(
+            f"{current_v}{mas_src}overlay=x='W-w-16+8*sin(t*0.7)':y='H-h-34+6*cos(t*0.9)':shortest=1{mas_enable}[vmas]"
+        )
         current_v = "[vmas]"
         next_idx += 1
 
@@ -436,6 +538,13 @@ def render_scene_clip(
         cmd.extend(["-loop", "1", "-i", str(watermark_png)])
         chains.append(f"{current_v}[{next_idx}:v]overlay=0:0:shortest=1[vwm]")
         current_v = "[vwm]"
+        next_idx += 1
+
+    if callout_png is not None and duration > 7.2:
+        cmd.extend(["-loop", "1", "-i", str(callout_png)])
+        chains.append(f"[{next_idx}:v]fade=t=in:st=2.2:d=0.4:alpha=1,fade=t=out:st=6.4:d=0.5:alpha=1[cal]")
+        chains.append(f"{current_v}[cal]overlay=0:0:enable='between(t,2.1,7.0)'[vcal]")
+        current_v = "[vcal]"
         next_idx += 1
 
     if cta_png is not None:
@@ -447,11 +556,11 @@ def render_scene_clip(
 
     if overlay_png is not None:
         cmd.extend(["-loop", "1", "-i", str(overlay_png)])
-        chains.append(f"[{next_idx}:v]fade=t=in:st=0.2:d=0.4:alpha=1,fade=t=out:st=3.2:d=0.5:alpha=1[ov]")
-        chains.append(f"{current_v}[ov]overlay=0:0:enable='between(t,0.1,3.8)'[vout]")
+        chains.append(f"[{next_idx}:v]fade=t=in:st=0.2:d=0.4:alpha=1,fade=t=out:st=3.4:d=0.5:alpha=1[ov]")
+        chains.append(f"{current_v}[ov]overlay=0:0:enable='between(t,0.1,4.0)'[vout]")
         current_v = "[vout]"
 
-    chains.append(f"[1:a]apad=pad_dur={SCENE_PAUSE_SEC}[aout]")
+    chains.append(f"[1:a]apad=pad_dur={pause_sec}[aout]")
     filter_complex = ";".join(chains)
 
     cmd.extend([
@@ -469,6 +578,67 @@ def render_scene_clip(
         str(out_mp4),
     ])
     run_cmd(cmd)
+
+
+def merge_clips_with_xfade(
+    ffmpeg_exe: str,
+    clips: list[Path],
+    durations: list[float],
+    work_dir: Path,
+    out_mp4: Path,
+    fade_sec: float = XFADE_SEC,
+) -> None:
+    """Merge scene clips with smooth cross-dissolves in memory-safe batches."""
+    if len(clips) == 1:
+        shutil.copyfile(clips[0], out_mp4)
+        return
+
+    def _merge_batch(batch_clips: list[Path], batch_durs: list[float], dest: Path) -> float:
+        if len(batch_clips) == 1:
+            shutil.copyfile(batch_clips[0], dest)
+            return batch_durs[0]
+        cmd = [ffmpeg_exe, "-y"]
+        for c in batch_clips:
+            cmd.extend(["-i", str(c)])
+        v_chains: list[str] = []
+        a_chains: list[str] = []
+        cur_v = "[0:v]"
+        cur_a = "[0:a]"
+        running_dur = batch_durs[0]
+        for i in range(1, len(batch_clips)):
+            offset = max(0.05, running_dur - fade_sec)
+            out_v = f"[vx{i}]" if i < len(batch_clips) - 1 else "[vout]"
+            out_a = f"[ax{i}]" if i < len(batch_clips) - 1 else "[aout]"
+            v_chains.append(f"{cur_v}[{i}:v]xfade=transition=fade:duration={fade_sec:.2f}:offset={offset:.3f}{out_v}")
+            a_chains.append(f"{cur_a}[{i}:a]acrossfade=d={fade_sec:.2f}:c1=tri:c2=tri{out_a}")
+            cur_v = out_v
+            cur_a = out_a
+            running_dur = offset + batch_durs[i]
+        run_cmd([
+            *cmd,
+            "-filter_complex", ";".join(v_chains + a_chains),
+            "-map", "[vout]", "-map", "[aout]",
+            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k",
+            str(dest),
+        ])
+        return running_dur
+
+    chunk_size = 8
+    if len(clips) <= chunk_size:
+        _merge_batch(clips, durations, out_mp4)
+        return
+
+    chunk_paths: list[Path] = []
+    chunk_durs: list[float] = []
+    for c_idx in range(0, len(clips), chunk_size):
+        sub_clips = clips[c_idx : c_idx + chunk_size]
+        sub_durs = durations[c_idx : c_idx + chunk_size]
+        c_path = work_dir / f"chunk_{c_idx // chunk_size:02d}.mp4"
+        c_dur = _merge_batch(sub_clips, sub_durs, c_path)
+        chunk_paths.append(c_path)
+        chunk_durs.append(c_dur)
+    _merge_batch(chunk_paths, chunk_durs, out_mp4)
 
 
 def format_yt_timestamp(seconds: float) -> str:
@@ -534,10 +704,13 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
 
         chapter = scene.get("chapter")
         overlay_png = None
-        if chapter and chapter != last_chapter:
+        is_chapter_start = bool(chapter and chapter != last_chapter)
+        if is_chapter_start:
             chapters_meta.append(f"{format_yt_timestamp(current_offset)} {chapter}")
             overlay_png = create_chapter_overlay(chapter, work_dir / f"overlay_{idx:02d}.png")
             last_chapter = chapter
+
+        pause_sec = CHAPTER_PAUSE_SEC if (is_chapter_start and idx > 1) else SCENE_PAUSE_SEC
 
         if resume and clip_path.is_file() and clip_path.stat().st_size > 10_000 and srt_path.is_file() and mp3_path.is_file():
             scene_dur = get_media_duration(ffmpeg_exe, clip_path)
@@ -545,7 +718,7 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
         else:
             asyncio.run(synthesize_tts(scene["narration"], voice, rate, mp3_path, srt_path))
             speech_dur = get_media_duration(ffmpeg_exe, mp3_path)
-            scene_dur = speech_dur + SCENE_PAUSE_SEC
+            scene_dur = speech_dur + pause_sec
 
             media_path, resolved_type = fetch_nasa_media(
                 scene["query"],
@@ -561,6 +734,13 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
                 if scene.get("is_outro")
                 else None
             )
+            callout_txt = None if scene.get("is_outro") else extract_data_callout(scene["narration"])
+            callout_png = (
+                create_callout_overlay(callout_txt, work_dir / f"callout_{idx:02d}.png")
+                if callout_txt
+                else None
+            )
+            mascot_mode = "always" if (idx == 1 or scene.get("is_outro")) else ("intro" if is_chapter_start else "none")
 
             render_scene_clip(
                 ffmpeg_exe=ffmpeg_exe,
@@ -571,10 +751,16 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
                 mascot_mov=mascot_mov,
                 watermark_png=watermark_png,
                 cta_png=cta_png,
+                callout_png=callout_png,
                 duration=scene_dur,
                 motion_idx=idx - 1,
                 overlay_png=overlay_png,
                 out_mp4=clip_path,
+                theme=mascot_theme,
+                mascot_mode=mascot_mode,
+                pause_sec=pause_sec,
+                is_first=(idx == 1),
+                is_last=(idx == len(scenes)),
             )
         scene_clips.append(clip_path)
         scene_durations.append(scene_dur)
@@ -583,12 +769,10 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
             srt_path.read_text(encoding="utf-8"), current_offset, srt_idx, prev_end=srt_last_end
         )
         all_srt_blocks.extend(blocks)
-        current_offset += scene_dur
+        current_offset += scene_dur - (XFADE_SEC if idx < len(scenes) else 0.0)
 
-    concat_list = work_dir / "concat.txt"
-    concat_list.write_text("\n".join(f"file '{p.name}'" for p in scene_clips), encoding="utf-8")
     merged_mp4 = work_dir / "merged.mp4"
-    run_cmd([ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(merged_mp4)])
+    merge_clips_with_xfade(ffmpeg_exe, scene_clips, scene_durations, work_dir, merged_mp4, fade_sec=XFADE_SEC)
 
     final_srt = out_dir / f"{slug}.srt"
     final_srt.write_text("\n\n".join(all_srt_blocks) + "\n", encoding="utf-8")
