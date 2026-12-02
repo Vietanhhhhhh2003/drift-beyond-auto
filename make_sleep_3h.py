@@ -6,10 +6,11 @@ import argparse
 import asyncio
 import json
 import subprocess
+from datetime import datetime, timezone
 from pathlib import Path
 
 import imageio_ffmpeg
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 from ambient_gen import generate_space_ambient
 from build_video import get_media_duration, run_cmd, synthesize_tts
@@ -96,13 +97,33 @@ def main() -> None:
         str(args.out),
     ])
 
+    week_tag = datetime.now(timezone.utc).strftime("%Y-W%W")
     meta = args.out.with_name(f"{args.out.stem}_youtube_meta.txt")
     meta.write_text(
-        f"TITLE:\n{int(args.hours)} Hours of Calm Space Documentaries for Deep Sleep (Black Screen)\n\n"
-        "DESCRIPTION:\nDrift into deep sleep with 3 hours of calm, ad-gentle space and deep-sea documentaries on a dim black screen.\n\n"
-        "TAGS:\nsleep documentary, black screen space documentary, space for sleep, astronomy sleep, drift beyond\n",
+        f"TITLE:\n{int(args.hours)} Hours of Calm Space & Deep Sea Documentaries for Deep Sleep (Black Screen • {week_tag})\n\n"
+        "DESCRIPTION:\nDrift into deep sleep with 3 hours of calm, ad-gentle space and deep-sea documentaries on a dim black screen designed for dark bedrooms.\n\n"
+        "TAGS:\nsleep documentary, black screen space documentary, space for sleep, deep sea sleep, astronomy sleep, drift beyond\n",
         encoding="utf-8",
     )
+
+    thumb = args.out.with_name(f"{args.out.stem}_thumbnail.jpg")
+    timg = Image.open(bg_png).convert("RGB")
+    tdraw = ImageDraw.Draw(timg)
+    font_big = ImageFont.load_default()
+    font_sub = ImageFont.load_default()
+    for fp in (
+        "C:/Windows/Fonts/impact.ttf",
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ):
+        if Path(fp).is_file():
+            font_big = ImageFont.truetype(fp, 72)
+            font_sub = ImageFont.truetype(fp, 32)
+            break
+    tdraw.text((80, 210), f"{int(args.hours)} HOURS", font=font_big, fill=(255, 208, 70))
+    tdraw.text((80, 295), "BLACK SCREEN SLEEP", font=font_big, fill=(245, 248, 255))
+    tdraw.text((80, 395), "Calm Space & Deep Sea Documentaries • Eye-Friendly Dark Screen", font=font_sub, fill=(165, 210, 255))
+    timg.save(thumb, "JPEG", quality=92)
     print(f"Created {args.hours}h Black Screen Sleep Video -> {args.out}")
 
 

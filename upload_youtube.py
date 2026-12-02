@@ -185,6 +185,7 @@ def main() -> None:
         except Exception as exc:
             print(f"Thumbnail upload skipped (verify phone number in YouTube Studio if needed): {exc}")
 
+    pl_id: str | None = None
     if args.add_to_playlist:
         pl_title = args.add_to_playlist.strip()
         pls = youtube.playlists().list(part="snippet", mine=True, maxResults=25).execute().get("items", [])
@@ -209,13 +210,16 @@ def main() -> None:
         print(f"Added {video_id} to playlist '{pl_title}'")
 
     if args.auto_comment:
+        comment_text = args.auto_comment.strip()
+        if pl_id:
+            comment_text = f"{comment_text}\n\n💤 Full Sleep & Study Playlist: https://www.youtube.com/playlist?list={pl_id}"
         try:
             youtube.commentThreads().insert(
                 part="snippet",
                 body={
                     "snippet": {
                         "videoId": video_id,
-                        "topLevelComment": {"snippet": {"textOriginal": args.auto_comment}},
+                        "topLevelComment": {"snippet": {"textOriginal": comment_text}},
                     }
                 },
             ).execute()

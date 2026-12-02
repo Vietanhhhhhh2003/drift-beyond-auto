@@ -1,0 +1,53 @@
+name: Drift Beyond Weekly 3h Black Screen Sleep
+
+on:
+  schedule:
+    # Every Sunday at 01:23 UTC = 08:23 AM Vietnam Time / 20:23 EST (Saturday/Sunday night)
+    - cron: '23 1 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-upload-3h-sleep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Restore YouTube OAuth credentials from Secrets
+        env:
+          YOUTUBE_CLIENT_SECRETS: ${{ secrets.YOUTUBE_CLIENT_SECRETS }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+        run: |
+          if [ -z "$YOUTUBE_CLIENT_SECRETS" ] || [ -z "$YOUTUBE_TOKEN" ]; then
+            echo "Missing YOUTUBE_CLIENT_SECRETS or YOUTUBE_TOKEN in GitHub Secrets!"
+            exit 1
+          fi
+          printf '%s' "$YOUTUBE_CLIENT_SECRETS" > client_secrets.json
+          printf '%s' "$YOUTUBE_TOKEN" > youtube_token.json
+
+      - name: Build & upload 3-hour Black Screen Sleep video
+        run: |
+          python -u make_sleep_3h.py --hours 3.0 --out output/sleep_3h_weekly.mp4
+          python -u upload_youtube.py --video output/sleep_3h_weekly.mp4 --privacy public --add-to-playlist "3+ Hour Black Screen Sleep Documentaries" --auto-comment "💤 Poll: Did this 3-hour Black Screen video help you sleep tonight? Reply A (Fell asleep fast!), B (Still drifting!), or C (More Ocean sleep next week!) 👇"
+
+      - name: Cleanup credentials & temporary files
+        if: always()
+        run: |
+          rm -f client_secrets.json youtube_token.json
+          rm -rf output/sleep_3h_weekly* work/sleep_3h

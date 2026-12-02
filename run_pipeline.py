@@ -45,7 +45,7 @@ def main() -> None:
         "--privacy", args.privacy,
         "--localize",
         "--auto-comment",
-        "Which part of tonight's journey fascinated you most? Let us know below! 🌌\n\n💤 Full Sleep & Study Playlist: https://www.youtube.com/playlist?list=PLFwQqhGuAcqA",
+        "📊 Poll: Where should Drift Beyond take you next?\nA) Deep Space & Black Holes 🌌\nB) The Midnight Ocean & Sea Monsters 🌊\nC) 3-Hour Black Screen Sleep 😴\nReply A, B, or C below!\n\n☕ Support Drift Beyond: https://ko-fi.com/driftbeyond",
     ]
     if args.playlist:
         long_cmd.extend(["--add-to-playlist", args.playlist])
