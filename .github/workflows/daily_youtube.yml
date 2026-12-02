@@ -42,6 +42,9 @@ jobs:
           printf '%s' "$YOUTUBE_TOKEN" > youtube_token.json
 
       - name: Run daily pipeline (Long video + Thumbnail + 2 Shorts + Upload + Cleanup)
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           python -u auto_daily.py --queue queue --out output --count 1 --privacy public
 

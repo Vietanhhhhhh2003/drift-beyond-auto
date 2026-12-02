@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from PIL import Image, ImageDraw
 
 NASA_SEARCH_URL = "https://images-api.nasa.gov/search"
 WIKIMEDIA_API_URL = "https://commons.wikimedia.org/w/api.php"
+OPENVERSE_API_URL = "https://api.openverse.org/v1/images/"
 
 OCEAN_KEYWORDS = (
     "ocean", "sea", "deep sea", "marine", "anglerfish", "jellyfish",
@@ -248,6 +250,211 @@ def _fetch_nasa_only(
     return None
 
 
+def _download_and_register(
+    session: requests.Session,
+    url: str,
+    out_file: Path,
+    asset_id: str,
+    resolved_type: str,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    min_bytes: int = 15_000,
+) -> tuple[Path, str] | None:
+    if not (out_file.is_file() and out_file.stat().st_size > min_bytes):
+        with session.get(url, stream=True, timeout=60) as dl:
+            if dl.status_code != 200:
+                return None
+            with out_file.open("wb") as f:
+                for chunk in dl.iter_content(chunk_size=65536):
+                    if chunk:
+                        f.write(chunk)
+    if out_file.is_file() and out_file.stat().st_size > min_bytes:
+        if record_usage:
+            used_ids.add(asset_id)
+            save_used_nasa_ids(registry_path, used_ids)
+        return out_file, resolved_type
+    return None
+
+
+def _fetch_openverse_media(
+    query: str,
+    cache_dir: Path,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    session: requests.Session,
+) -> tuple[Path, str] | None:
+    """Search Openverse (Flickr CC, Smithsonian, NASA, StockSnap, Rawpixel) without API key."""
+    words = [w for w in query.split() if len(w) > 2]
+    search_queries = [query]
+    if len(words) > 2:
+        search_queries.append(" ".join(words[:3]))
+
+    for q in search_queries:
+        try:
+            resp = session.get(
+                OPENVERSE_API_URL,
+                params={
+                    "q": q,
+                    "license_type": "commercial",
+                    "aspect_ratio": "wide",
+                    "page_size": 20,
+                },
+                timeout=20,
+            )
+            if resp.status_code != 200:
+                continue
+            for item in resp.json().get("results", []):
+                ov_raw_id = str(item.get("id", ""))
+                if not ov_raw_id:
+                    continue
+                ov_id = f"ov_{_slug_hash(ov_raw_id)}"
+                if ov_id in used_ids:
+                    continue
+                w = item.get("width") or 0
+                h = item.get("height") or 0
+                if w < 900 or h < 480:
+                    continue
+                url = item.get("url")
+                if not url:
+                    continue
+                ext = ".png" if url.lower().endswith(".png") else ".jpg"
+                out_file = cache_dir / f"{ov_id}{ext}"
+                res = _download_and_register(
+                    session, url, out_file, ov_id, "image", used_ids, registry_path, record_usage
+                )
+                if res is not None:
+                    return res
+        except Exception:
+            continue
+    return None
+
+
+def _fetch_pexels_media(
+    query: str,
+    media_type: str,
+    cache_dir: Path,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    session: requests.Session,
+) -> tuple[Path, str] | None:
+    """Optional Pexels API source (videos & photos) when PEXELS_API_KEY is set."""
+    api_key = os.getenv("PEXELS_API_KEY", "").strip()
+    if not api_key:
+        return None
+    headers = {"Authorization": api_key, "User-Agent": "yt-space-auto/1.0"}
+    try:
+        if media_type == "video":
+            resp = session.get(
+                "https://api.pexels.com/videos/search",
+                params={"query": query, "orientation": "landscape", "per_page": 15},
+                headers=headers,
+                timeout=20,
+            )
+            if resp.status_code == 200:
+                for vid in resp.json().get("videos", []):
+                    pid = f"pexels_v_{vid.get('id')}"
+                    if pid in used_ids:
+                        continue
+                    files = [
+                        f for f in vid.get("video_files", [])
+                        if f.get("width", 0) >= 1280 and f.get("file_type") == "video/mp4"
+                    ]
+                    files.sort(key=lambda x: x.get("width", 0))
+                    if not files:
+                        continue
+                    out_file = cache_dir / f"{pid}.mp4"
+                    res = _download_and_register(
+                        session, files[0]["link"], out_file, pid, "video", used_ids, registry_path, record_usage
+                    )
+                    if res is not None:
+                        return res
+        resp = session.get(
+            "https://api.pexels.com/v1/search",
+            params={"query": query, "orientation": "landscape", "per_page": 15},
+            headers=headers,
+            timeout=20,
+        )
+        if resp.status_code == 200:
+            for photo in resp.json().get("photos", []):
+                pid = f"pexels_i_{photo.get('id')}"
+                if pid in used_ids:
+                    continue
+                url = photo.get("src", {}).get("large2x") or photo.get("src", {}).get("original")
+                if not url:
+                    continue
+                out_file = cache_dir / f"{pid}.jpg"
+                res = _download_and_register(
+                    session, url, out_file, pid, "image", used_ids, registry_path, record_usage
+                )
+                if res is not None:
+                    return res
+    except Exception:
+        pass
+    return None
+
+
+def _fetch_pixabay_media(
+    query: str,
+    media_type: str,
+    cache_dir: Path,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    session: requests.Session,
+) -> tuple[Path, str] | None:
+    """Optional Pixabay API source (videos & photos) when PIXABAY_API_KEY is set."""
+    api_key = os.getenv("PIXABAY_API_KEY", "").strip()
+    if not api_key:
+        return None
+    try:
+        if media_type == "video":
+            resp = session.get(
+                "https://pixabay.com/api/videos/",
+                params={"key": api_key, "q": query, "per_page": 15},
+                timeout=20,
+            )
+            if resp.status_code == 200:
+                for hit in resp.json().get("hits", []):
+                    pid = f"pixabay_v_{hit.get('id')}"
+                    if pid in used_ids:
+                        continue
+                    vids = hit.get("videos", {})
+                    url = (vids.get("large") or vids.get("medium") or {}).get("url")
+                    if not url:
+                        continue
+                    out_file = cache_dir / f"{pid}.mp4"
+                    res = _download_and_register(
+                        session, url, out_file, pid, "video", used_ids, registry_path, record_usage
+                    )
+                    if res is not None:
+                        return res
+        resp = session.get(
+            "https://pixabay.com/api/",
+            params={"key": api_key, "q": query, "image_type": "photo", "orientation": "horizontal", "per_page": 15},
+            timeout=20,
+        )
+        if resp.status_code == 200:
+            for hit in resp.json().get("hits", []):
+                pid = f"pixabay_i_{hit.get('id')}"
+                if pid in used_ids:
+                    continue
+                url = hit.get("largeImageURL")
+                if not url:
+                    continue
+                out_file = cache_dir / f"{pid}.jpg"
+                res = _download_and_register(
+                    session, url, out_file, pid, "image", used_ids, registry_path, record_usage
+                )
+                if res is not None:
+                    return res
+    except Exception:
+        pass
+    return None
+
+
 def fetch_nasa_media(
     query: str,
     media_type: str,
@@ -256,8 +463,8 @@ def fetch_nasa_media(
     record_usage: bool = True,
 ) -> tuple[Path, str]:
     """
-    Download a Public Domain video or image matching `query`, skipping any asset ID in `used_ids`.
-    Uses Wikimedia Commons first for Ocean/Deep-Sea queries, and NASA Images API first for Space queries.
+    Download a Public Domain / CC video or image matching `query`, skipping any asset ID in `used_ids`.
+    Combines NASA Images API, Wikimedia Commons, Openverse, and optional Pexels/Pixabay keys.
     Returns (local_path, resolved_media_type) where resolved_media_type is 'video' or 'image'.
     """
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -269,21 +476,31 @@ def fetch_nasa_media(
     session.headers.update({"User-Agent": "yt-space-auto/1.0"})
 
     if _is_ocean_query(query):
-        res = _fetch_wikimedia_media(query, cache_dir, used_ids, registry_path, record_usage, session)
-        if res is not None:
-            return res
-        res = _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session)
-        if res is not None:
-            return res
+        providers = [
+            lambda: _fetch_pexels_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: _fetch_pixabay_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: _fetch_wikimedia_media(query, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: _fetch_openverse_media(query, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        ]
+        for fetch_fn in providers:
+            res = fetch_fn()
+            if res is not None:
+                return res
         fallback = cache_dir / f"{_slug_hash(f'{query}:{len(used_ids)}')}_abyss_fallback.png"
         return create_abyss_fallback(fallback, f"{query}:{len(used_ids)}"), "image"
 
-    res = _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session)
-    if res is not None:
-        return res
-    res = _fetch_wikimedia_media(query, cache_dir, used_ids, registry_path, record_usage, session)
-    if res is not None:
-        return res
+    providers = [
+        lambda: _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: _fetch_pexels_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: _fetch_pixabay_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: _fetch_openverse_media(query, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: _fetch_wikimedia_media(query, cache_dir, used_ids, registry_path, record_usage, session),
+    ]
+    for fetch_fn in providers:
+        res = fetch_fn()
+        if res is not None:
+            return res
 
     fallback = cache_dir / f"{_slug_hash(f'{query}:{len(used_ids)}')}_fallback.png"
     return create_starfield_fallback(fallback, f"{query}:{len(used_ids)}"), "image"
