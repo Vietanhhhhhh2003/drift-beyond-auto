@@ -11,6 +11,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from check_queue_duplicates import check_episode_uniqueness
+
 
 def load_published_titles(history_path: Path) -> set[str]:
     if not history_path.is_file():
@@ -68,6 +70,16 @@ def main() -> None:
             ep_title = ""
         if ep_title and ep_title in published_titles:
             print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] Skipping duplicate episode '{ep_title}' ({p.name})")
+            shutil.move(str(p), str(done_dir / f"dup_{p.name}"))
+            continue
+        dup_issues = [
+            iss for iss in check_episode_uniqueness(p, args.queue)
+            if "queue\\done\\" in iss or "done/" in iss or "SIMILAR_TOPIC" in iss or "REPEATED_NARRATION" in iss
+        ]
+        # Skip if it duplicates an already-done episode in queue/done/
+        done_dups = [iss for iss in dup_issues if any(d.name in iss for d in done_dir.glob("*.json"))]
+        if done_dups:
+            print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] Skipping similar/repeated content ({p.name}): {done_dups[0]}")
             shutil.move(str(p), str(done_dir / f"dup_{p.name}"))
             continue
         filtered.append(p)
