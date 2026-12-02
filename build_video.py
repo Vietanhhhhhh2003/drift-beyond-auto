@@ -807,18 +807,6 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
             str(final_mp4),
         ])
 
-    transcript_lines: list[str] = []
-    seen_ch = None
-    for sc in scenes:
-        if sc.get("is_outro"):
-            continue
-        ch = sc.get("chapter")
-        if ch and ch != seen_ch:
-            transcript_lines.append(f"\n[{ch}]")
-            seen_ch = ch
-        transcript_lines.append(sc["narration"].strip())
-
-    transcript_block = "\n".join(transcript_lines).strip()
     base_desc = data.get("description", "").strip()
     hashtags = (
         "#DeepSea #OceanDocumentary #SleepDocumentary #DriftBeyond"
@@ -827,12 +815,9 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
     )
     learner_note = (
         "🎧 Put on headphones, dim your screen, or turn on CC (Captions) to relax, sleep, or practice English listening.\n"
-        f"{hashtags}\n\n"
-        "SCRIPT / TRANSCRIPT:\n" + transcript_block
+        f"{hashtags}"
     )
     combined_desc = f"{base_desc}\n\n{learner_note}".strip()
-    if len(combined_desc) > 4200:
-        combined_desc = combined_desc[:4150].rsplit(" ", 1)[0] + "...\n[Turn on CC captions for full transcript]"
 
     meta_txt = out_dir / f"{slug}_youtube_meta.txt"
     meta_txt.write_text(
