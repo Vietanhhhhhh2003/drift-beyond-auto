@@ -37,9 +37,11 @@ def parse_meta_file(meta_path: Path) -> tuple[str, str, list[str]]:
 
     full_desc = desc
     if chapters:
-        full_desc = f"Chapters:\n{chapters}\n\n{desc}".strip()
-    if len(full_desc) > 4900:
-        full_desc = full_desc[:4850].rsplit(" ", 1)[0] + "..."
+        if "SCRIPT / TRANSCRIPT:" in desc:
+            head, tail = desc.split("SCRIPT / TRANSCRIPT:", 1)
+            full_desc = f"{head.strip()}\n\nChapters:\n{chapters}\n\nSCRIPT / TRANSCRIPT:{tail}".strip()
+        else:
+            full_desc = f"{desc}\n\nChapters:\n{chapters}".strip()
 
     tags = [t.strip() for t in tags_raw.split(",") if t.strip()]
     return title, full_desc, tags
@@ -114,7 +116,10 @@ def main() -> None:
                     extra_lines.append(f"• {item['name']}: {item['url'].strip()}")
             if extra_lines:
                 block = "\n".join(extra_lines)
-                if "SCRIPT / TRANSCRIPT:" in description:
+                if "Chapters:" in description:
+                    head, tail = description.split("Chapters:", 1)
+                    description = f"{head.strip()}\n\n{block}\n\nChapters:{tail}"
+                elif "SCRIPT / TRANSCRIPT:" in description:
                     head, tail = description.split("SCRIPT / TRANSCRIPT:", 1)
                     description = f"{head.strip()}\n\n{block}\n\nSCRIPT / TRANSCRIPT:{tail}"
                 else:
@@ -122,7 +127,8 @@ def main() -> None:
         except Exception:
             pass
 
-    description = description[:4900]
+    if len(description) > 4900:
+        description = description[:4840].rsplit(" ", 1)[0] + "...\n[Turn on CC captions for full transcript]"
 
     status_body: dict[str, object] = {
         "privacyStatus": "private" if args.publish_at else args.privacy,
