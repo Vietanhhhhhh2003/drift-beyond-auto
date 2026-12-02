@@ -2,9 +2,15 @@ name: Drift Beyond Daily YouTube Auto
 
 on:
   schedule:
-    # 23:37 UTC = 18:37 US Eastern Time / 06:37 AM Vietnam Time (lands ~19:00 EST / 07:00 VN after render)
+    # Primary: 23:37 UTC = 18:37 EST / 06:37 AM Vietnam Time
     - cron: '37 23 * * *'
+    # Backup: 01:47 UTC = 20:47 EST / 08:47 AM Vietnam Time (auto-recovers if primary cron is dropped)
+    - cron: '47 1 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: daily-youtube-publish
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -41,7 +47,42 @@ jobs:
           printf '%s' "$YOUTUBE_CLIENT_SECRETS" > client_secrets.json
           printf '%s' "$YOUTUBE_TOKEN" > youtube_token.json
 
+      - name: Check if today's episode was already published
+        id: check_dup
+        if: github.event_name == 'schedule'
+        run: |
+          python - <<'EOF'
+          import os, re
+          from datetime import datetime, timezone, timedelta
+          from google.oauth2.credentials import Credentials
+          from googleapiclient.discovery import build
+
+          skip = "false"
+          try:
+              creds = Credentials.from_authorized_user_file("youtube_token.json")
+              yt = build("youtube", "v3", credentials=creds)
+              upl = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+              items = yt.playlistItems().list(part="snippet", playlistId=upl, maxResults=6).execute().get("items", [])
+              vids = [i["snippet"]["resourceId"]["videoId"] for i in items]
+              if vids:
+                  cutoff = datetime.now(timezone.utc) - timedelta(hours=14)
+                  for v in yt.videos().list(part="snippet,contentDetails", id=",".join(vids)).execute().get("items", []):
+                      pub = datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
+                      dur = v["contentDetails"]["duration"]
+                      m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", dur)
+                      secs = (int(m.group(1) or 0)*3600 + int(m.group(2) or 0)*60 + int(m.group(3) or 0)) if m else 0
+                      if pub >= cutoff and secs >= 180:
+                          print(f"Already published today: {v['id']} ({v['snippet']['title']}) at {pub.isoformat()}")
+                          skip = "true"
+                          break
+          except Exception as exc:
+              print("Duplicate check warning (continuing):", exc)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"skip={skip}\n")
+          EOF
+
       - name: Run daily pipeline (Long video + Thumbnail + 2 Shorts + Upload + Cleanup)
+        if: steps.check_dup.outputs.skip != 'true'
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
