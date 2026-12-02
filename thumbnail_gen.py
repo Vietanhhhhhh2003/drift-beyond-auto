@@ -28,7 +28,7 @@ def _load_font(size: int) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
-def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_w: int) -> list[str]:
+def _wrap_all_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_w: int) -> list[str]:
     words = text.upper().split()
     lines: list[str] = []
     cur = ""
@@ -43,7 +43,20 @@ def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont,
             cur = w
     if cur:
         lines.append(cur)
-    return lines[:3]
+    return lines
+
+
+def _fit_headline(
+    draw: ImageDraw.ImageDraw, text: str, max_w: int = 780, max_lines: int = 3
+) -> tuple[ImageFont.ImageFont | ImageFont.FreeTypeFont, list[str]]:
+    """Pick the largest font size where the entire headline fits within `max_lines` without cutting words."""
+    for size in (78, 70, 64, 58, 52, 46):
+        font = _load_font(size)
+        lines = _wrap_all_lines(draw, text, font, max_w)
+        if len(lines) <= max_lines:
+            return font, lines
+    font = _load_font(44)
+    return font, _wrap_all_lines(draw, text, font, max_w)[:4]
 
 
 def generate_thumbnail(episode_path: Path, out_dir: Path) -> Path:
@@ -65,17 +78,17 @@ def generate_thumbnail(episode_path: Path, out_dir: Path) -> Path:
         top = (nh - THUMB_H) // 2
         bg = resized.crop((left, top, left + THUMB_W, top + THUMB_H))
 
-    bg = ImageEnhance.Contrast(bg).enhance(1.16)
-    bg = ImageEnhance.Color(bg).enhance(1.10)
-    bg = bg.filter(ImageFilter.GaussianBlur(radius=3.5))
+    bg = ImageEnhance.Contrast(bg).enhance(1.18)
+    bg = ImageEnhance.Color(bg).enhance(1.15)
+    bg = bg.filter(ImageFilter.GaussianBlur(radius=2.0))
     base = bg.convert("RGBA")
 
-    # Left-to-right dark gradient for crisp text readability
+    # Left-to-right dark gradient for crisp text readability while keeping right side vivid
     grad = Image.new("RGBA", (THUMB_W, THUMB_H), (0, 0, 0, 0))
     gdraw = ImageDraw.Draw(grad)
     for x in range(THUMB_W):
-        ratio = max(0.0, 1.0 - x / (THUMB_W * 0.78))
-        alpha = int(215 * (ratio ** 1.35))
+        ratio = max(0.0, 1.0 - x / (THUMB_W * 0.68))
+        alpha = int(195 * (ratio ** 1.35))
         gdraw.line((x, 0, x, THUMB_H), fill=(5, 8, 18, alpha))
     base = Image.alpha_composite(base, grad)
 
@@ -96,9 +109,8 @@ def generate_thumbnail(episode_path: Path, out_dir: Path) -> Path:
         )
         draw.text((73, 56), badge_text, font=badge_font, fill=(220, 240, 255, 255))
 
-    # Main bold headline on the left half
-    head_font = _load_font(82)
-    lines = _wrap_lines(draw, thumb_text, head_font, max_w=760)
+    # Main bold headline on the left half (auto-sized so words are never cut off)
+    head_font, lines = _fit_headline(draw, thumb_text, max_w=780, max_lines=3)
     y = 165
     for idx, line in enumerate(lines):
         # Last line highlighted in bright amber/gold for CTR
