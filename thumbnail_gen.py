@@ -28,8 +28,10 @@ def _load_font(size: int) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
-def _wrap_all_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_w: int) -> list[str]:
-    words = text.upper().split()
+def _wrap_all_lines(
+    draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_w: int, uppercase: bool = True
+) -> list[str]:
+    words = (text.upper() if uppercase else text).split()
     lines: list[str] = []
     cur = ""
     for w in words:
@@ -120,23 +122,16 @@ def generate_thumbnail(episode_path: Path, out_dir: Path) -> Path:
         bb = draw.textbbox((0, 0), line, font=head_font)
         y += (bb[3] - bb[1]) + 20
 
-    # Short descriptive subtitle below headline
+    # Short descriptive subtitle below headline (auto-sized so it fits cleanly in 2 lines)
     sub_text = data.get("thumbnail_subtitle") or data.get("description", "").split(".")[0].strip()
     if sub_text:
         sub_font = _load_font(30)
-        sub_words = sub_text.split()
         sub_lines: list[str] = []
-        cur = ""
-        for w in sub_words:
-            test = f"{cur} {w}".strip()
-            if draw.textbbox((0, 0), test, font=sub_font)[2] <= 720:
-                cur = test
-            else:
-                if cur:
-                    sub_lines.append(cur)
-                cur = w
-        if cur:
-            sub_lines.append(cur)
+        for s_size in (30, 26, 23, 20):
+            sub_font = _load_font(s_size)
+            sub_lines = _wrap_all_lines(draw, sub_text, sub_font, max_w=740, uppercase=False)
+            if len(sub_lines) <= 2:
+                break
         y += 14
         for sline in sub_lines[:2]:
             draw.text((58, y + 2), sline, font=sub_font, fill=(0, 0, 0, 210))
