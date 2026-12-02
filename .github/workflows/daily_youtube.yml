@@ -2,8 +2,8 @@ name: Drift Beyond Daily YouTube Auto
 
 on:
   schedule:
-    # 00:05 UTC = 19:05 US Eastern Time (prime evening) / 07:05 AM Vietnam Time
-    - cron: '5 0 * * *'
+    # 23:37 UTC = 18:37 US Eastern Time / 06:37 AM Vietnam Time (lands ~19:00 EST / 07:00 VN after render)
+    - cron: '37 23 * * *'
   workflow_dispatch:
 
 permissions:
