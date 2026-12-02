@@ -21,7 +21,7 @@ from build_video import (
     shift_srt_entries,
     synthesize_tts,
 )
-from mascot_gen import ensure_space_mascot
+from mascot_gen import detect_mascot_theme, ensure_space_mascot
 from nasa_fetcher import fetch_nasa_media, load_used_nasa_ids
 
 SHORT_W = 1080
@@ -190,7 +190,7 @@ def build_short(
     work_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    mascot_mov = ensure_space_mascot(ffmpeg_exe, cache_dir) if use_mascot else None
+    mascot_mov = ensure_space_mascot(ffmpeg_exe, cache_dir, theme=detect_mascot_theme(data)) if use_mascot else None
     hook_png = create_short_hook_overlay(hook_title, channel_name, work_dir / "hook_overlay.png")
     used_nasa_ids = load_used_nasa_ids(cache_dir / "used_nasa_ids.json")
 

@@ -16,7 +16,7 @@ import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont
 
 from ambient_gen import generate_space_ambient
-from mascot_gen import ensure_space_mascot
+from mascot_gen import detect_mascot_theme, ensure_space_mascot
 from nasa_fetcher import fetch_nasa_media, load_used_nasa_ids
 
 WIDTH = 1920
@@ -428,7 +428,7 @@ def render_scene_clip(
 
     if mascot_mov is not None:
         cmd.extend(["-stream_loop", "-1", "-i", str(mascot_mov)])
-        chains.append(f"{current_v}[{next_idx}:v]overlay=W-w-36:H-h-48:shortest=1[vmas]")
+        chains.append(f"{current_v}[{next_idx}:v]overlay=x='W-w-16+8*sin(t*0.7)':y='H-h-34+6*cos(t*0.9)':shortest=1[vmas]")
         current_v = "[vmas]"
         next_idx += 1
 
@@ -513,7 +513,8 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
     out_dir.mkdir(parents=True, exist_ok=True)
 
     stardust_mp4 = ensure_stardust_overlay(ffmpeg_exe, cache_dir)
-    mascot_mov = ensure_space_mascot(ffmpeg_exe, cache_dir) if use_mascot else None
+    mascot_theme = detect_mascot_theme(data)
+    mascot_mov = ensure_space_mascot(ffmpeg_exe, cache_dir, theme=mascot_theme) if use_mascot else None
     watermark_png = create_watermark_overlay(channel_name, work_dir / "watermark.png") if channel_name else None
     used_nasa_ids = load_used_nasa_ids(cache_dir / "used_nasa_ids.json")
 
