@@ -69,7 +69,7 @@ def main() -> None:
         if long_url:
             cmd.extend([
                 "--related-url", long_url,
-                "--auto-comment", f"▶ Full 10-minute documentary here: {long_url}\nWhat topic should Drift Beyond explore next? 👇",
+                "--auto-comment", "🌊 Want the full calm documentary to unwind or sleep to? Tap the related video linked above the title! What mystery should we explore next? 👇",
             ])
         short_proc = subprocess.run(cmd)
         if short_proc.returncode != 0:
