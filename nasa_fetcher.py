@@ -11,6 +11,21 @@ import requests
 from PIL import Image, ImageDraw
 
 NASA_SEARCH_URL = "https://images-api.nasa.gov/search"
+WIKIMEDIA_API_URL = "https://commons.wikimedia.org/w/api.php"
+
+OCEAN_KEYWORDS = (
+    "ocean", "sea", "deep sea", "marine", "anglerfish", "jellyfish",
+    "bioluminescen", "squid", "whale", "hydrothermal", "coral", "shark",
+    "mariana", "trench", "submarine", "plankton", "abyss", "underwater",
+    "eel", "octopus", "crustacean", "nautilus", "nemo", "pacific",
+    "bathypelagic", "midnight zone", "gulper", "lanternfish", "tube worm",
+    "seafloor", "seabed", "shipwreck", "brine pool", "comb jelly",
+)
+
+
+def _is_ocean_query(query: str) -> bool:
+    q = query.lower()
+    return any(kw in q for kw in OCEAN_KEYWORDS)
 
 
 def _slug_hash(text: str) -> str:
@@ -56,6 +71,32 @@ def create_starfield_fallback(out_path: Path, seed_text: str, width: int = 1920,
     return out_path
 
 
+def create_abyss_fallback(out_path: Path, seed_text: str, width: int = 1920, height: int = 1080) -> Path:
+    """Generate a deep-ocean abyssal gradient with soft marine snow if downloads fail."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(seed_text)
+    img = Image.new("RGB", (width, height), (2, 10, 24))
+    draw = ImageDraw.Draw(img)
+
+    for y in range(height):
+        ratio = y / max(1, height - 1)
+        r = int(4 * (1 - ratio) + 1)
+        g = int(24 * (1 - ratio) + 5)
+        b = int(52 * (1 - ratio) + 14)
+        draw.line([(0, y), (width, y)], fill=(r, g, b))
+
+    for _ in range(280):
+        x = rng.randint(0, width - 1)
+        y = rng.randint(0, height - 1)
+        brightness = rng.randint(80, 190)
+        tint = (brightness // 2, int(brightness * 0.85), brightness)
+        rad = 1 if rng.random() < 0.78 else 2
+        draw.ellipse((x - rad, y - rad, x + rad, y + rad), fill=tint)
+
+    img.save(out_path, "PNG")
+    return out_path
+
+
 def _pick_asset_url(nasa_id: str, media_type: str, session: requests.Session) -> str | None:
     resp = session.get(f"https://images-api.nasa.gov/asset/{nasa_id}", timeout=20)
     if resp.status_code != 200:
@@ -76,25 +117,91 @@ def _pick_asset_url(nasa_id: str, media_type: str, session: requests.Session) ->
     return None
 
 
-def fetch_nasa_media(
+def _fetch_wikimedia_media(
+    query: str,
+    cache_dir: Path,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    session: requests.Session,
+) -> tuple[Path, str] | None:
+    """Search Wikimedia Commons for high-res Public Domain/CC bitmap images (great for Deep Sea/Ocean)."""
+    search_queries = [query]
+    words = [w for w in query.split() if len(w) > 2]
+    if len(words) > 2:
+        search_queries.append(" ".join(words[:2]))
+    if _is_ocean_query(query):
+        search_queries.append("deep sea ocean NOAA")
+
+    for q in search_queries:
+        try:
+            resp = session.get(
+                WIKIMEDIA_API_URL,
+                params={
+                    "action": "query",
+                    "generator": "search",
+                    "gsrsearch": f"{q} filetype:bitmap",
+                    "gsrnamespace": 6,
+                    "gsrlimit": 20,
+                    "prop": "imageinfo",
+                    "iiprop": "url|size|mime",
+                    "iiurlwidth": 1920,
+                    "format": "json",
+                },
+                timeout=20,
+            )
+            if resp.status_code != 200:
+                continue
+            pages = resp.json().get("query", {}).get("pages", {})
+            if not pages:
+                continue
+            for page_id, page in pages.items():
+                wiki_id = f"wiki_{page_id}"
+                if wiki_id in used_ids:
+                    continue
+                infos = page.get("imageinfo", [])
+                if not infos:
+                    continue
+                info = infos[0]
+                mime = info.get("mime", "")
+                if mime not in ("image/jpeg", "image/png"):
+                    continue
+                w = info.get("width", 0)
+                h = info.get("height", 0)
+                if w < 900 or h < 500 or (w < h * 0.85):
+                    continue
+                url = info.get("thumburl") or info.get("url")
+                if not url:
+                    continue
+                ext = ".png" if mime == "image/png" else ".jpg"
+                out_file = cache_dir / f"wiki_{page_id}{ext}"
+                if not (out_file.is_file() and out_file.stat().st_size > 15_000):
+                    with session.get(url, stream=True, timeout=60) as dl:
+                        if dl.status_code != 200:
+                            continue
+                        with out_file.open("wb") as f:
+                            for chunk in dl.iter_content(chunk_size=65536):
+                                if chunk:
+                                    f.write(chunk)
+                if out_file.is_file() and out_file.stat().st_size > 15_000:
+                    if record_usage:
+                        used_ids.add(wiki_id)
+                        save_used_nasa_ids(registry_path, used_ids)
+                    return out_file, "image"
+        except Exception:
+            continue
+    return None
+
+
+def _fetch_nasa_only(
     query: str,
     media_type: str,
     cache_dir: Path,
-    used_ids: set[str] | None = None,
-    record_usage: bool = True,
-) -> tuple[Path, str]:
-    """
-    Download a NASA Public Domain video or image matching `query`, skipping any `nasa_id` in `used_ids`.
-    Returns (local_path, resolved_media_type) where resolved_media_type is 'video' or 'image'.
-    """
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    registry_path = cache_dir / "used_nasa_ids.json"
-    if used_ids is None:
-        used_ids = load_used_nasa_ids(registry_path)
-
-    session = requests.Session()
-    session.headers.update({"User-Agent": "yt-space-auto/1.0"})
-
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    session: requests.Session,
+) -> tuple[Path, str] | None:
     search_order = [media_type] if media_type == "image" else ["video", "image"]
 
     for current_type in search_order:
@@ -138,6 +245,45 @@ def fetch_nasa_media(
                         return out_file, current_type
             except Exception:
                 continue
+    return None
+
+
+def fetch_nasa_media(
+    query: str,
+    media_type: str,
+    cache_dir: Path,
+    used_ids: set[str] | None = None,
+    record_usage: bool = True,
+) -> tuple[Path, str]:
+    """
+    Download a Public Domain video or image matching `query`, skipping any asset ID in `used_ids`.
+    Uses Wikimedia Commons first for Ocean/Deep-Sea queries, and NASA Images API first for Space queries.
+    Returns (local_path, resolved_media_type) where resolved_media_type is 'video' or 'image'.
+    """
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    registry_path = cache_dir / "used_nasa_ids.json"
+    if used_ids is None:
+        used_ids = load_used_nasa_ids(registry_path)
+
+    session = requests.Session()
+    session.headers.update({"User-Agent": "yt-space-auto/1.0"})
+
+    if _is_ocean_query(query):
+        res = _fetch_wikimedia_media(query, cache_dir, used_ids, registry_path, record_usage, session)
+        if res is not None:
+            return res
+        res = _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session)
+        if res is not None:
+            return res
+        fallback = cache_dir / f"{_slug_hash(f'{query}:{len(used_ids)}')}_abyss_fallback.png"
+        return create_abyss_fallback(fallback, f"{query}:{len(used_ids)}"), "image"
+
+    res = _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session)
+    if res is not None:
+        return res
+    res = _fetch_wikimedia_media(query, cache_dir, used_ids, registry_path, record_usage, session)
+    if res is not None:
+        return res
 
     fallback = cache_dir / f"{_slug_hash(f'{query}:{len(used_ids)}')}_fallback.png"
     return create_starfield_fallback(fallback, f"{query}:{len(used_ids)}"), "image"
