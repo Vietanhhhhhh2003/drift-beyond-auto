@@ -57,7 +57,10 @@ def main() -> None:
     history_path = args.queue / "published_history.json"
     published_titles = load_published_titles(history_path)
 
-    pending = sorted(p for p in args.queue.iterdir() if p.is_file() and p.suffix.lower() == ".json")
+    pending = sorted(
+        p for p in args.queue.iterdir()
+        if p.is_file() and p.suffix.lower() == ".json" and p.name != "published_history.json"
+    )
     if not pending:
         print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] No pending .json episodes in {args.queue}")
         return

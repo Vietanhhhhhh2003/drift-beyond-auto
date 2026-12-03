@@ -40,9 +40,12 @@ def check_episode_uniqueness(candidate_path: Path, queue_dir: Path) -> list[str]
     """Return list of duplication warnings/violations for `candidate_path` vs done & pending episodes."""
     issues: list[str] = []
     cand = json.loads(candidate_path.read_text(encoding="utf-8-sig"))
+    if not isinstance(cand, dict):
+        return issues
     cand_title = str(cand.get("title", "")).strip()
     cand_kw = _keywords(cand_title)
     cand_sents = _sentences(cand)
+    is_compilation = "compilation" in candidate_path.name.lower()
 
     compare_files = sorted(queue_dir.glob("*.json")) + sorted((queue_dir / "done").glob("*.json"))
     for other_path in compare_files:
@@ -60,9 +63,10 @@ def check_episode_uniqueness(candidate_path: Path, queue_dir: Path) -> list[str]
         if sim >= 0.65:
             issues.append(f"SIMILAR_TOPIC ({sim:.0%}) vs {other_path.name}: '{other_title}'")
 
-        shared_sents = cand_sents & _sentences(other)
-        if len(shared_sents) >= 2:
-            issues.append(f"REPEATED_NARRATION ({len(shared_sents)} sentences) vs {other_path.name}")
+        if not is_compilation:
+            shared_sents = cand_sents & _sentences(other)
+            if len(shared_sents) >= 2:
+                issues.append(f"REPEATED_NARRATION ({len(shared_sents)} sentences) vs {other_path.name}")
     return issues
 
 
