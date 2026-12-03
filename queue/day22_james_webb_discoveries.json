@@ -208,6 +208,48 @@
       "narration": "Every time Webb opens its golden eye in the dark, it gathers photons that began traveling before Earth even existed. Let that quiet sense of cosmic continuity ease your mind into peaceful sleep tonight."
     },
     {
+      "chapter": "Why Webb Carries a Microshutter Array of 250,000 Tiny Doors",
+      "query": "space telescope stars",
+      "media_type": "image",
+      "narration": "Inside Webb's Near-Infrared Spectrograph sits a silicon grid containing a quarter-million microscopic shutters, each narrower than a human hair. Astronomers command hundreds of tiny doors to snap open simultaneously onto specific distant galaxies while blocking brighter foreground stars—gathering spectra from a hundred galaxies in a single snapshot."
+    },
+    {
+      "chapter": "Spotting Supermassive Black Holes Too Big Too Soon",
+      "query": "black hole quasar space",
+      "media_type": "image",
+      "narration": "One of Webb's biggest surprises is finding giant black holes weighing millions of Suns already shining just five hundred million years after the Big Bang—suggesting the first black holes may have collapsed directly from huge primordial gas clouds rather than waiting for stars to die first."
+    },
+    {
+      "chapter": "The Ring Nebula's Intricate Fiery Petals",
+      "query": "ring nebula webb hubble",
+      "media_type": "image",
+      "narration": "Aimed at the famous Ring Nebula two thousand five hundred light-years away, Webb revealed delicate concentric ripples and twenty thousand dense hydrogen knots carved by a dying Sun-like star—showing us a quiet preview of our own solar system's distant future five billion years from now."
+    },
+    {
+      "chapter": "Discovering Water Vapor Around Rocky Exoplanets",
+      "query": "exoplanet ocean space",
+      "media_type": "image",
+      "narration": "Webb is pushing atmospheric science down from giant gas planets to Earth-sized rocky worlds orbiting nearby red dwarfs like TRAPPIST-one—testing whether tight cosmic neighbors can hold onto protective atmospheres under stellar flares."
+    },
+    {
+      "chapter": "How Webb Works With Hubble Instead of Replacing It",
+      "query": "hubble space telescope",
+      "media_type": "image",
+      "narration": "While Webb rules the deep infrared, Hubble continues observing ultraviolet and visible light from low Earth orbit. Combining Hubble's sharp blue eyes with Webb's deep red infrared vision creates composite cosmic portraits richer than either telescope could capture alone."
+    },
+    {
+      "chapter": "Cooling Instruments Down to Seven Kelvin",
+      "query": "ice frost dark blue",
+      "media_type": "video",
+      "narration": "Webb's Mid-Infrared Instrument must stay colder than the rest of the observatory—just seven degrees above absolute zero—using a quiet pulse-tube cryocooler so the telescope's own warm metal never blinds its ultra-sensitive infrared cameras."
+    },
+    {
+      "chapter": "Listening to Ancient Starlight Before Sleep",
+      "query": "milky way night sky",
+      "media_type": "video",
+      "narration": "Tonight, a million miles from Earth, Webb rests peacefully in deep shadow, collecting faint light from the dawn of time. Breathe slowly and drift effortlessly into sleep."
+    },
+    {
       "chapter": "19. Deep Fields Full of Ancient Galaxies",
       "query": "hubble deep field",
       "media_type": "image",

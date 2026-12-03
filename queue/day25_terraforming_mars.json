@@ -196,6 +196,36 @@
       "narration": "Tonight, you don't need domes, spacesuits, or terraforming mirrors—just a quiet pillow and breathable night air. Let yourself sink easily into deep rest."
     },
     {
+      "chapter": "How Dust Devils Clean Solar Panels on Mars",
+      "query": "desert dust whirlwind",
+      "media_type": "video",
+      "narration": "On Mars, swirling afternoon dust devils regularly sweep across plains like Jezero and Gale craters—sometimes blowing red dust cleanly off rover solar panels and unexpectedly extending NASA missions by years."
+    },
+    {
+      "chapter": "Growing Food Under Pink Skies With Hydroponics",
+      "query": "greenhouse plants indoor light",
+      "media_type": "video",
+      "narration": "Because Martian regolith lacks natural nitrogen and humus, the first Martian farms will grow lettuce, potatoes, and dwarf wheat inside glowing pink-lit hydroponic greenhouses recycled from closed-loop water systems."
+    },
+    {
+      "chapter": "Why Water Ice Lies Just Below the Surface at Mid-Latitudes",
+      "query": "ice frost rock closeup",
+      "media_type": "image",
+      "narration": "Orbital radar has revealed vast, pure glaciers of water ice buried beneath just a few feet of dusty soil across Mars's middle latitudes—providing future explorers with built-in drinking water, breathable oxygen, and rocket fuel."
+    },
+    {
+      "chapter": "Comparing Mars's Valles Marineris to Earth's Canyons",
+      "query": "grand canyon aerial",
+      "media_type": "video",
+      "narration": "Drop the Grand Canyon into Mars's Valles Marineris and it would look like a minor side gully—Mars's canyon stretches over four thousand kilometers long, deep enough that morning fog pools inside its shadowed floor."
+    },
+    {
+      "chapter": "Returning Home to Breathable Night Air",
+      "query": "earth clouds night stars",
+      "media_type": "video",
+      "narration": "No red desert sky can compare to Earth's soft, breathable night air. Take a slow, grateful breath and drift smoothly into sleep."
+    },
+    {
       "chapter": "18. Ancient Lakes in Jezero Crater",
       "query": "mars crater",
       "media_type": "video",
