@@ -130,88 +130,52 @@
       "narration": "Physicists still do not know for certain whether protons last forever or slowly decay over more than ten to the thirty-four years—a tiny detail that decides whether dead stars crumble into radiation or turn into iron spheres."
     },
     {
+      "chapter": "The Second Law of Thermodynamics and Cosmic Time",
+      "query": "entropy dust particles space",
+      "media_type": "video",
+      "narration": "Every process in nature—from a warm mug of tea cooling on a nightstand to a giant star burning hydrogen in its core—follows the Second Law of Thermodynamics. Energy always spreads outward from concentrated pockets into cooler surroundings. Across trillions of years, this gentle, irreversible smoothing out of temperature differences defines the arrow of time itself."
+    },
+    {
+      "chapter": "The Stelliferous Era: Our Bright Window of Stars",
+      "query": "milky way stars cluster",
+      "media_type": "video",
+      "narration": "Right now, at thirteen point eight billion years after the Big Bang, we live in the Stelliferous Era—a bustling, luminous spring when galaxies still hold fresh hydrogen gas to ignite new stars. Yet star formation peaked billions of years ago and has been slowly tapering off ever since as gas reservoirs thin out."
+    },
+    {
+      "chapter": "When the Last Red Dwarfs Gently Fade",
+      "query": "red dwarf star space",
+      "media_type": "image",
+      "narration": "Massive blue stars burn through their fuel in a few million years, while modest yellow suns like ours shine steadily for ten billion. Tiny red dwarfs, however, sip their hydrogen so thriftily that they can glow calmly for up to ten trillion years—becoming the final warm hearths of a darkening cosmos."
+    },
+    {
+      "chapter": "The Degenerate Era of Cold White Dwarfs",
+      "query": "white dwarf star nebula",
+      "media_type": "image",
+      "narration": "Once the last red dwarf dims roughly one hundred trillion years from now, the universe will enter the Degenerate Era. Galaxies will be quiet collections of cooling white dwarfs, dense neutron stars, and silent black holes, drifting through cold blackness where planets slowly detach from dead stars."
+    },
+    {
+      "chapter": "Hawking Radiation: How Even Black Holes Evaporate",
+      "query": "black hole accretion disk",
+      "media_type": "video",
+      "narration": "In the nineteen seventies, Stephen Hawking showed that black holes are not completely eternal. Quantum fluctuations near an event horizon allow tiny trickles of thermal energy to escape. A stellar black hole takes far longer than the current age of the universe to shrink, and supermassive black holes endure for roughly a googol years before dissolving in a final whisper of light."
+    },
+    {
+      "chapter": "Maximum Entropy: A Universe in Perfect Stillness",
+      "query": "deep space black stars",
+      "media_type": "video",
+      "narration": "When the last black hole evaporates and subatomic particles settle into uniform cold equilibrium, nothing remains to disturb the dark. No clocks tick, no storms gather, and time itself loses meaning—leaving an ocean of quiet stillness without end."
+    },
+    {
+      "chapter": "Why Tonight Is Still Full of Warmth and Light",
+      "query": "night sky earth stars",
+      "media_type": "video",
+      "narration": "Yet we do not live at the end of time—we live right in the golden morning of the cosmos, surrounded by warm oceans, starlit skies, and quiet bedrooms. Take a slow breath and enjoy tonight's peaceful rest."
+    },
+    {
       "chapter": "19. Information and Black Holes",
       "query": "black hole",
       "media_type": "video",
       "narration": "Even as black holes evaporate over googols of years, theoretical physicists debate how quantum information about everything that fell inside is subtly encoded back into outgoing Hawking radiation."
-    },
-    {
-      "chapter": "Perspective: Scale of Cosmic Time",
-      "query": "deep space stars",
-      "media_type": "video",
-      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
-    },
-    {
-      "chapter": "Perspective: How Telescopes & Probes Capture Data",
-      "query": "space telescope night",
-      "media_type": "image",
-      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
-    },
-    {
-      "chapter": "Perspective: Why Darkness Reveals More",
-      "query": "milky way night sky",
-      "media_type": "video",
-      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
-    },
-    {
-      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
-      "query": "galaxy spiral",
-      "media_type": "image",
-      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
-    },
-    {
-      "chapter": "Perspective: Water and Chemistry Beyond Earth",
-      "query": "europa jupiter",
-      "media_type": "video",
-      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
-    },
-    {
-      "chapter": "Perspective: Quiet Wonder Before Sleep",
-      "query": "earth from space iss",
-      "media_type": "image",
-      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
-    },
-    {
-      "chapter": "Perspective: Why Patience Drives Science",
-      "query": "observatory night",
-      "media_type": "image",
-      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
-    },
-    {
-      "chapter": "Perspective: Light Crossing Billions of Years",
-      "query": "hubble nebula",
-      "media_type": "video",
-      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
-    },
-    {
-      "chapter": "Perspective: Magnetic Shields and Atmospheres",
-      "query": "aurora borealis space",
-      "media_type": "image",
-      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
-    },
-    {
-      "chapter": "Perspective: Oceans Hidden in Plain Sight",
-      "query": "deep ocean blue",
-      "media_type": "video",
-      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
-    },
-    {
-      "chapter": "Perspective: Orbits in Delicate Balance",
-      "query": "solar system",
-      "media_type": "image",
-      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
-    },
-    {
-      "chapter": "Perspective: Sound and Silence Across Frontiers",
-      "query": "calm ocean night",
-      "media_type": "video",
-      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
-    },
-    {
-      "chapter": "Perspective: Looking Up From Home",
-      "query": "stars night sky",
-      "media_type": "image",
-      "narration": "No matter how far our imagination travels across galaxies and ocean trenches, every journey begins and ends peacefully right here beneath our own quiet night sky."
     }
   ]
 }

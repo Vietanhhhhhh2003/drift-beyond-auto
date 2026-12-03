@@ -130,88 +130,52 @@
       "narration": "By watching starlight pass through exoplanet skies, Webb has detected clear water vapor signatures on hot gas giants and rocky worlds alike—mapping where cosmic water hides around other suns."
     },
     {
+      "chapter": "Why Webb Sees Infrared Instead of Visible Light",
+      "query": "james webb telescope mirror",
+      "media_type": "image",
+      "narration": "As light travels across billions of light-years from the earliest galaxies, the expansion of space itself stretches those light waves like ripples on a pulled rubber sheet—shifting ultraviolet and visible starlight into invisible infrared. By equipping Webb with a six-and-a-half-meter gold-coated mirror chilled in deep space, astronomers finally unlocked that hidden infrared universe."
+    },
+    {
+      "chapter": "Galaxies Born Shockingly Early After the Big Bang",
+      "query": "hubble webb deep field",
+      "media_type": "image",
+      "narration": "Within weeks of releasing its first deep-field images, Webb stunned cosmologists by spotting bright, surprisingly well-organized galaxies shining just three hundred to four hundred million years after the Big Bang. Earlier models expected tiny, dim clumps of gas at that early hour—forcing theorists to rethink how rapidly the first stars and black holes assembled."
+    },
+    {
+      "chapter": "The Cosmic Cliffs of the Carina Nebula",
+      "query": "carina nebula webb",
+      "media_type": "image",
+      "narration": "Pointed toward the Carina Nebula seven thousand six hundred light-years away, Webb's infrared eyes pierced thick brown dust curtains to reveal hundreds of newborn stars hiding inside glowing amber valleys and seven-light-year-tall pillars of gas—showing star birth in sharper clarity than humanity had ever glimpsed."
+    },
+    {
+      "chapter": "Sniffing Alien Skies for Carbon Dioxide and Methane",
+      "query": "exoplanet space horizon",
+      "media_type": "image",
+      "narration": "When a distant exoplanet passes in front of its host star, a tiny sliver of starlight filters through the planet's thin atmosphere. Webb's spectrographs split that light into a rainbow barcode, detecting water vapor, carbon dioxide, sulfur dioxide, and methane on alien worlds hundreds of light-years from Earth."
+    },
+    {
+      "chapter": "The Pillars of Creation Glowing Like Translucent Glass",
+      "query": "pillars of creation nebula",
+      "media_type": "image",
+      "narration": "Hubble's nineteen ninety-five portrait of the Eagle Nebula's Pillars of Creation became one of the most iconic photos in history. Webb's revisit turned those opaque dark columns into shimmering, semi-transparent fingers filled with ruby-red knots where infant stars ignite quietly inside cosmic dust."
+    },
+    {
+      "chapter": "Peering Back Over Thirteen Billion Years",
+      "query": "deep space galaxies stars",
+      "media_type": "video",
+      "narration": "Every photon hitting Webb's golden honeycomb left its home galaxy before Earth, the Sun, or our Milky Way's spiral arms even finished forming. Looking through Webb is literally reading the universe's baby album in slow, gentle infrared light."
+    },
+    {
+      "chapter": "Drifting Through Ancient Starlight Tonight",
+      "query": "night sky nebula calm",
+      "media_type": "video",
+      "narration": "Tonight, a million miles past the Moon, Webb hovers silently at the L2 Lagrange point, gathering faint ancient starlight in total stillness. Let your breathing slow and drift peacefully into sleep."
+    },
+    {
       "chapter": "19. Deep Fields Full of Ancient Galaxies",
       "query": "hubble deep field",
       "media_type": "image",
       "narration": "Every single tiny smudge in Webb's deep-field images is an entire galaxy containing billions of stars—captured in a patch of sky no larger than a grain of sand held at arm's length."
-    },
-    {
-      "chapter": "Perspective: Scale of Cosmic Time",
-      "query": "deep space stars",
-      "media_type": "video",
-      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
-    },
-    {
-      "chapter": "Perspective: How Telescopes & Probes Capture Data",
-      "query": "space telescope night",
-      "media_type": "image",
-      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
-    },
-    {
-      "chapter": "Perspective: Why Darkness Reveals More",
-      "query": "milky way night sky",
-      "media_type": "video",
-      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
-    },
-    {
-      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
-      "query": "galaxy spiral",
-      "media_type": "image",
-      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
-    },
-    {
-      "chapter": "Perspective: Water and Chemistry Beyond Earth",
-      "query": "europa jupiter",
-      "media_type": "video",
-      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
-    },
-    {
-      "chapter": "Perspective: Quiet Wonder Before Sleep",
-      "query": "earth from space iss",
-      "media_type": "image",
-      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
-    },
-    {
-      "chapter": "Perspective: Why Patience Drives Science",
-      "query": "observatory night",
-      "media_type": "image",
-      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
-    },
-    {
-      "chapter": "Perspective: Light Crossing Billions of Years",
-      "query": "hubble nebula",
-      "media_type": "video",
-      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
-    },
-    {
-      "chapter": "Perspective: Magnetic Shields and Atmospheres",
-      "query": "aurora borealis space",
-      "media_type": "image",
-      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
-    },
-    {
-      "chapter": "Perspective: Oceans Hidden in Plain Sight",
-      "query": "deep ocean blue",
-      "media_type": "video",
-      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
-    },
-    {
-      "chapter": "Perspective: Orbits in Delicate Balance",
-      "query": "solar system",
-      "media_type": "image",
-      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
-    },
-    {
-      "chapter": "Perspective: Sound and Silence Across Frontiers",
-      "query": "calm ocean night",
-      "media_type": "video",
-      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
-    },
-    {
-      "chapter": "Perspective: Looking Up From Home",
-      "query": "stars night sky",
-      "media_type": "image",
-      "narration": "No matter how far our imagination travels across galaxies and ocean trenches, every journey begins and ends peacefully right here beneath our own quiet night sky."
     }
   ]
 }

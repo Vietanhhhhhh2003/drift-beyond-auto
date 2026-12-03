@@ -135,88 +135,52 @@
       "narration": "Without pesticides or manicured lawns, native wildflowers would sweep across former suburbs within three summers—supporting booming populations of bees, butterflies, and songbirds."
     },
     {
+      "chapter": "The First 48 Hours: Lights Out Across Continents",
+      "query": "earth night city lights",
+      "media_type": "video",
+      "narration": "Within two days of humanity vanishing, automated coal and gas power plants run out of fuel, nuclear reactors safely scram into automatic shutdown, and Earth's night side—once glittering like a spiderweb of gold—quietly goes dark. Only hydroelectric dams and wind turbines keep humming briefly until grid imbalances trip their breakers, returning the night sky to pure starlight."
+    },
+    {
+      "chapter": "One Week Later: Subways Flood and Silence Returns",
+      "query": "subway tunnel dark water",
+      "media_type": "video",
+      "narration": "Beneath major cities like New York and London, thousands of electric pumps work around the clock every day to keep groundwater out of subway tunnels. Within thirty-six to seventy-two hours without power, dark subterranean tunnels begin filling quietly with rainwater and groundwater, turning underground transit lines into silent subterranean rivers."
+    },
+    {
+      "chapter": "Ten Years: Ivy, Frost, and Cracked Asphalt",
+      "query": "abandoned building ivy nature",
+      "media_type": "video",
+      "narration": "Without road crews, winter frost expands inside hairline cracks in highways and parking lots while spring seeds take root inside soil-filled crevices. Within a single decade, dandelions, birches, and climbing ivy split asphalt apart, softening sharp concrete skylines into green vertical cliffs where hawks and owls nest undisturbed."
+    },
+    {
+      "chapter": "One Hundred Years: Steel Bridges Yield to Rust",
+      "query": "old bridge forest mist",
+      "media_type": "video",
+      "narration": "Modern suspension bridges and skyscrapers rely on constant coats of paint and inspections to hold back rain and oxygen. After a century of unwashed winters, salt air and moisture eat through exposed steel cables and bolts. One by one, great steel spans sigh and settle gently into rivers, forming artificial reefs teeming with fish."
+    },
+    {
+      "chapter": "Five Hundred Years: Forests Reclaim the Skylines",
+      "query": "ancient forest mist trees",
+      "media_type": "video",
+      "narration": "Five centuries on, great temperate forests stretch unbroken from coast to coast once again. Towering oaks and redwoods rise above crumbled brick foundations, wolf packs and herds of bison roam freely across forgotten suburbs, and ocean fisheries rebound to abundances unseen for a thousand years."
+    },
+    {
+      "chapter": "Ten Thousand Years: Only Stone and Bronze Endure",
+      "query": "stone ruins desert stars",
+      "media_type": "video",
+      "narration": "After ten millennia, almost every trace of glass, wood, and steel has dissolved back into soil. Only monumental stone structures—the Egyptian pyramids, Mount Rushmore, and thick granite dams—alongside durable bronze statues and deep plastic layers remain as quiet geological fossils of our brief, bustling era."
+    },
+    {
+      "chapter": "Resting Calmly Inside a Living Planet",
+      "query": "calm forest lake twilight",
+      "media_type": "video",
+      "narration": "Knowing how resilient and patient Earth's forests and oceans are brings a quiet sense of peace. Tonight, let nature's slow, restorative rhythm calm your thoughts as you drift gently into sleep."
+    },
+    {
       "chapter": "20. Quiet Nights Over Every Continent",
       "query": "earth night",
       "media_type": "video",
       "narration": "Within a single week of power plants shutting down, light pollution would fade completely—restoring the dazzling river of the Milky Way above every silent city on Earth."
-    },
-    {
-      "chapter": "Perspective: Scale of Cosmic Time",
-      "query": "deep space stars",
-      "media_type": "video",
-      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
-    },
-    {
-      "chapter": "Perspective: How Telescopes & Probes Capture Data",
-      "query": "space telescope night",
-      "media_type": "image",
-      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
-    },
-    {
-      "chapter": "Perspective: Why Darkness Reveals More",
-      "query": "milky way night sky",
-      "media_type": "video",
-      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
-    },
-    {
-      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
-      "query": "galaxy spiral",
-      "media_type": "image",
-      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
-    },
-    {
-      "chapter": "Perspective: Water and Chemistry Beyond Earth",
-      "query": "europa jupiter",
-      "media_type": "video",
-      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
-    },
-    {
-      "chapter": "Perspective: Quiet Wonder Before Sleep",
-      "query": "earth from space iss",
-      "media_type": "image",
-      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
-    },
-    {
-      "chapter": "Perspective: Why Patience Drives Science",
-      "query": "observatory night",
-      "media_type": "image",
-      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
-    },
-    {
-      "chapter": "Perspective: Light Crossing Billions of Years",
-      "query": "hubble nebula",
-      "media_type": "video",
-      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
-    },
-    {
-      "chapter": "Perspective: Magnetic Shields and Atmospheres",
-      "query": "aurora borealis space",
-      "media_type": "image",
-      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
-    },
-    {
-      "chapter": "Perspective: Oceans Hidden in Plain Sight",
-      "query": "deep ocean blue",
-      "media_type": "video",
-      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
-    },
-    {
-      "chapter": "Perspective: Orbits in Delicate Balance",
-      "query": "solar system",
-      "media_type": "image",
-      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
-    },
-    {
-      "chapter": "Perspective: Sound and Silence Across Frontiers",
-      "query": "calm ocean night",
-      "media_type": "video",
-      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
-    },
-    {
-      "chapter": "Perspective: Looking Up From Home",
-      "query": "stars night sky",
-      "media_type": "image",
-      "narration": "No matter how far our imagination travels across galaxies and ocean trenches, every journey begins and ends peacefully right here beneath our own quiet night sky."
     }
   ]
 }

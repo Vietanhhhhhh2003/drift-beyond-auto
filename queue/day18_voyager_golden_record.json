@@ -154,76 +154,112 @@
       "narration": "Even in its late forties, Voyager's cosmic ray instruments still count high-energy particles arriving from distant supernovae across the Milky Way—data impossible to gather inside the protective bubble of our Sun's heliosphere."
     },
     {
+      "chapter": "A Phonograph Record Bound for the Stars",
+      "query": "voyager golden record nasa",
+      "media_type": "image",
+      "narration": "Bolted to the side of both Voyager one and Voyager two is a twelve-inch gold-plated copper phonograph disk designed to outlast Earth's continents by a billion years. Created by a small committee chaired by astronomer Carl Sagan in nineteen seventy-seven, the Golden Record carries music, greetings, natural sounds, and photographs meant as a friendly message in a bottle cast into the cosmic ocean."
+    },
+    {
+      "chapter": "Fifty-Five Languages Saying Hello to the Galaxy",
+      "query": "earth night lights space",
+      "media_type": "video",
+      "narration": "Turn the virtual needle onto the Golden Record and you hear humanity speaking in fifty-five languages—from ancient Sumerian and Akkadian to Mandarin, Hindi, Arabic, Spanish, French, and English—followed by a warm message from a six-year-old boy, Nick Sagan, saying simply: 'Hello from the children of planet Earth.'"
+    },
+    {
+      "chapter": "Bach, Chuck Berry, and Blind Willie Johnson",
+      "query": "vinyl record player warm",
+      "media_type": "video",
+      "narration": "Alongside spoken greetings, the record carries ninety minutes of Earth's musical diversity: Johann Sebastian Bach's Brandenburg Concerto, Beethoven's Fifth Symphony, Chuck Berry's 'Johnny B. Goode,' Javanese gamelan, Navajo night chants, and Blind Willie Johnson's haunting 'Dark Was the Night, Cold Was the Ground'—a wordless blues humming about human loneliness in the dark."
+    },
+    {
+      "chapter": "The Sounds of Rain, Heartbeats, and Whale Songs",
+      "query": "ocean waves rain calm",
+      "media_type": "video",
+      "narration": "A twelve-minute audio essay on the disk captures the everyday pulse of life on Earth: footsteps, laughter, a mother's kiss, wind and surf, crickets chirping at dusk, a dog barking, a Saturn Five rocket roaring skyward, and humpback whales singing across the deep Pacific—all encoded alongside the delicate brainwaves of Ann Druyan thinking of love and human history."
+    },
+    {
+      "chapter": "How Binary Instructions Explain How to Play It",
+      "query": "pulsar map voyager gold",
+      "media_type": "image",
+      "narration": "Any alien civilization finding Voyager will probably not own a nineteen-seventies turntable. So etched directly onto the aluminum protective cover are minimalist diagrams using binary numbers tied to the natural tick of a hydrogen atom—showing exactly how to spin the record, how to trace its grooves with the included stylus, and how to decode one hundred and fifteen analog photographs."
+    },
+    {
+      "chapter": "The Pale Blue Dot Looking Back at Home",
+      "query": "pale blue dot earth space",
+      "media_type": "image",
+      "narration": "On February fourteenth, nineteen ninety, at Carl Sagan's urging, NASA commanded Voyager one to turn its camera back toward the inner solar system from six billion kilometers away before shutting its eyes forever. In that grainy frame, Earth appeared as a single pinpoint less than one pixel wide—suspended in a tiny sunbeam."
+    },
+    {
+      "chapter": "Crossing the Heliopause Into Interstellar Space",
+      "query": "interstellar space stars nebula",
+      "media_type": "video",
+      "narration": "In August twenty twelve, Voyager one crossed a historic invisible shore—the heliopause, where the Sun's protective bubble of solar wind finally yields to the cold, dense plasma drifting between stars. For the first time, a human-built machine was sailing directly through interstellar space."
+    },
+    {
+      "chapter": "Powered by Plutonium Decay Since 1977",
+      "query": "nuclear glow space probe",
+      "media_type": "image",
+      "narration": "Out past fifteen billion miles from the Sun, sunlight is more than five hundred times dimmer than on Earth, making solar panels useless. Instead, Voyager one draws electricity from three radioisotope thermoelectric generators converting heat from decaying plutonium into a trickle of power—now down to barely half of what it produced at launch."
+    },
+    {
+      "chapter": "Waiting Twenty-Two Hours for a Single Radio Whisper",
+      "query": "radio telescope dish night",
+      "media_type": "video",
+      "narration": "Today, Voyager one's twenty-watt transmitter—about as powerful as a refrigerator lightbulb—beams data home across twenty-four billion kilometers. Even traveling at the speed of light, every radio command sent from NASA's Deep Space Network takes over twenty-two hours to reach the spacecraft, and another twenty-two hours for a faint reply to whisper back."
+    },
+    {
+      "chapter": "How Engineers Keep a 49-Year-Old Computer Alive",
+      "query": "vintage computer circuit board",
+      "media_type": "image",
+      "narration": "Voyager's onboard computers carry less memory than a modern car key fob, yet a dedicated team of engineers still coaxes them through software patches and thruster cleanings across interstellar distance—recently reviving backup thrusters that had sat dormant for nearly twenty years to keep the dish pointed accurately toward Earth."
+    },
+    {
+      "chapter": "Forty Thousand Years Until the Next Star",
+      "query": "stars milky way night sky",
+      "media_type": "video",
+      "narration": "Long after Voyager's plutonium cools and its radio falls silent around the twenty thirties, the spacecraft will continue coasting at thirty-eight thousand miles per hour through the Milky Way. In roughly forty thousand years, Voyager one will pass within one point six light-years of a red dwarf star called Gliese four-four-five—gliding silently onward for billions of years."
+    },
+    {
+      "chapter": "A Quiet Envoy Drifting in Starlight",
+      "query": "deep space calm stars",
+      "media_type": "video",
+      "narration": "Tonight, fifteen billion miles from your bedroom window, Voyager one coasts calmly through the dark between stars, carrying Earth's songs and greetings etched in gold. Let that quiet sense of wonder carry you gently into peaceful sleep."
+    },
+    {
+      "chapter": "Why Two Voyagers Took Different Cosmic Paths",
+      "query": "voyager spacecraft nasa space",
+      "media_type": "image",
+      "narration": "Voyager two actually launched sixteen days before Voyager one in nineteen seventy-seven on a slower, grander trajectory that let it visit all four giant planets—Jupiter, Saturn, Uranus, and Neptune—in a rare alignment occurring once every hundred and seventy-six years. Voyager one swung past Saturn and angled steeply upward out of the solar system plane, becoming humanity's fastest and farthest traveler."
+    },
+    {
+      "chapter": "The One-Hundred-Fifteen Images Etched in Gold",
+      "query": "earth clouds space view",
+      "media_type": "image",
+      "narration": "Alongside music and greetings, the Golden Record stores one hundred and fifteen analog photographs converted into audio waveforms. Any finder who decodes them will see diagrams of human DNA, a supermarket aisle, snow-capped mountains, rushing rivers, a string quartet, dolphins leaping, and everyday people laughing—a gentle portrait of life on Earth during the late twentieth century."
+    },
+    {
+      "chapter": "Why Engineers Turn Off Instruments One by One",
+      "query": "spacecraft solar stars",
+      "media_type": "video",
+      "narration": "Every year, Voyager one's plutonium power supply loses about four watts of electricity. To keep its main radio transmitter singing back to Earth as long as possible, mission engineers have gently switched off cameras, heaters, and secondary science instruments—leaving only the most essential cosmic-ray and magnetic sensors awake in the freezing dark."
+    },
+    {
+      "chapter": "A Message That Outlives Mountain Ranges",
+      "query": "milky way night sky stars",
+      "media_type": "video",
+      "narration": "Sealed inside an aluminum jacket in the near-vacuum between stars, the Golden Record faces almost no erosion—only occasional microscopic dust grains. Even a billion years from now, long after Earth's oceans and continents have been reshaped beyond recognition, Voyager's gold disk will still gleam softly in starlight."
+    },
+    {
+      "chapter": "Drifting Quietly Among Distant Stars",
+      "query": "deep space stars nebula",
+      "media_type": "video",
+      "narration": "Tonight, far beyond Pluto, our little nineteen-seventies probe glides silently onward at thirty-eight thousand miles per hour, carrying Bach, whale songs, and a child's hello into eternity. Rest well tonight under that same peaceful sky."
+    },
+    {
       "chapter": "22. A Message Outliving Continents",
       "query": "earth globe",
       "media_type": "image",
       "narration": "Long after mountains erode and continents rearrange on Earth over hundreds of millions of years, Voyager's gold-anodized cover will remain virtually unchanged—an enduring time capsule of human curiosity."
-    },
-    {
-      "chapter": "Perspective: Scale of Cosmic Time",
-      "query": "deep space stars",
-      "media_type": "video",
-      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
-    },
-    {
-      "chapter": "Perspective: How Telescopes & Probes Capture Data",
-      "query": "space telescope night",
-      "media_type": "image",
-      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
-    },
-    {
-      "chapter": "Perspective: Why Darkness Reveals More",
-      "query": "milky way night sky",
-      "media_type": "video",
-      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
-    },
-    {
-      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
-      "query": "galaxy spiral",
-      "media_type": "image",
-      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
-    },
-    {
-      "chapter": "Perspective: Water and Chemistry Beyond Earth",
-      "query": "europa jupiter",
-      "media_type": "video",
-      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
-    },
-    {
-      "chapter": "Perspective: Quiet Wonder Before Sleep",
-      "query": "earth from space iss",
-      "media_type": "image",
-      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
-    },
-    {
-      "chapter": "Perspective: Why Patience Drives Science",
-      "query": "observatory night",
-      "media_type": "image",
-      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
-    },
-    {
-      "chapter": "Perspective: Light Crossing Billions of Years",
-      "query": "hubble nebula",
-      "media_type": "video",
-      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
-    },
-    {
-      "chapter": "Perspective: Magnetic Shields and Atmospheres",
-      "query": "aurora borealis space",
-      "media_type": "image",
-      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
-    },
-    {
-      "chapter": "Perspective: Oceans Hidden in Plain Sight",
-      "query": "deep ocean blue",
-      "media_type": "video",
-      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
-    },
-    {
-      "chapter": "Perspective: Orbits in Delicate Balance",
-      "query": "solar system",
-      "media_type": "image",
-      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
     }
   ]
 }

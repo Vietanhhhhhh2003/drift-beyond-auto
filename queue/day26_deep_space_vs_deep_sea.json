@@ -106,88 +106,46 @@
       "narration": "Aerospace and deep-sea engineers both prize titanium alloys for their rare blend of lightness, extreme tensile strength, and resistance to corrosion—carrying explorers safely from orbit to the trench floor."
     },
     {
+      "chapter": "Zero Pressure Above vs. Crushing Weight Below",
+      "query": "deep ocean underwater dark",
+      "media_type": "video",
+      "narration": "Compare the two great frontiers of human exploration and the physics immediately flips. An astronaut stepping into space faces zero external pressure—forcing spacesuits to inflate stiffly like balloons to keep blood from boiling. Drop into the Challenger Deep eleven kilometers underwater, and the ocean presses inward at over one thousand atmospheres—sixteen thousand pounds on every square inch of hull."
+    },
+    {
+      "chapter": "Why Light Travels Billions of Years in Space but Dies in 200 Meters at Sea",
+      "query": "sunlight rays underwater ocean",
+      "media_type": "video",
+      "narration": "In the vacuum of space, photons from galaxies thirteen billion light-years away glide effortlessly straight into our telescopes. Dive into Earth's oceans, however, and water molecules absorb red, orange, and yellow light within dozens of meters; by two hundred meters down, even noon sunlight fades into cobalt twilight, and below one thousand meters lies total darkness."
+    },
+    {
+      "chapter": "Twelve Humans on the Moon, Fewer at the Deepest Trench",
+      "query": "astronaut moon space",
+      "media_type": "image",
+      "narration": "Twelve Apollo astronauts walked across the lunar dust between nineteen sixty-nine and nineteen seventy-two, and hundreds of people have orbited Earth. Yet only a small handful of explorers have descended to the bottom of the Mariana Trench—reminding us that the floor of our own planet's ocean remains nearly as inaccessible as another world."
+    },
+    {
+      "chapter": "Communication Delays vs. Blocked Radio Waves",
+      "query": "submarine underwater sonar",
+      "media_type": "video",
+      "narration": "Radio waves zip across empty space between Earth and the Moon in just one point three seconds, letting mission control talk to astronauts almost live. Seawater, by contrast, is salty and electrically conductive, blocking radio signals completely within meters—forcing deep-sea submersibles to rely on slow acoustic sonar pings instead."
+    },
+    {
+      "chapter": "Living Light in the Abyss vs. Silent Nebulae",
+      "query": "bioluminescent jellyfish deep sea",
+      "media_type": "video",
+      "narration": "Deep space awes us with dead, colossal beauty: glowing gas pillars, spinning pulsars, and silent rings of ice. The deep ocean surprises us with living light—comb jellies, lanternfish, and vampire squids painting pitch-black water with gentle blue bioluminescence right beneath our ships."
+    },
+    {
+      "chapter": "Two Quiet Frontiers Beneath the Same Night",
+      "query": "ocean waves night stars",
+      "media_type": "video",
+      "narration": "Whether you look miles upward into the Milky Way or miles downward into the Pacific abyss, both frontiers share the same calm, patient stillness. Let both worlds lull your mind into a quiet, restful sleep tonight."
+    },
+    {
       "chapter": "15. Robotic Avatars Lead the Way",
       "query": "mars rover",
       "media_type": "video",
       "narration": "Long before human crews visit Europa or return regularly to Challenger Deep, autonomous robots quietly chart both frontiers—sending back high-definition portraits from worlds we cannot breathe in."
-    },
-    {
-      "chapter": "Perspective: Scale of Cosmic Time",
-      "query": "deep space stars",
-      "media_type": "video",
-      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
-    },
-    {
-      "chapter": "Perspective: How Telescopes & Probes Capture Data",
-      "query": "space telescope night",
-      "media_type": "image",
-      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
-    },
-    {
-      "chapter": "Perspective: Why Darkness Reveals More",
-      "query": "milky way night sky",
-      "media_type": "video",
-      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
-    },
-    {
-      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
-      "query": "galaxy spiral",
-      "media_type": "image",
-      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
-    },
-    {
-      "chapter": "Perspective: Water and Chemistry Beyond Earth",
-      "query": "europa jupiter",
-      "media_type": "video",
-      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
-    },
-    {
-      "chapter": "Perspective: Quiet Wonder Before Sleep",
-      "query": "earth from space iss",
-      "media_type": "image",
-      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
-    },
-    {
-      "chapter": "Perspective: Why Patience Drives Science",
-      "query": "observatory night",
-      "media_type": "image",
-      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
-    },
-    {
-      "chapter": "Perspective: Light Crossing Billions of Years",
-      "query": "hubble nebula",
-      "media_type": "video",
-      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
-    },
-    {
-      "chapter": "Perspective: Magnetic Shields and Atmospheres",
-      "query": "aurora borealis space",
-      "media_type": "image",
-      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
-    },
-    {
-      "chapter": "Perspective: Oceans Hidden in Plain Sight",
-      "query": "deep ocean blue",
-      "media_type": "video",
-      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
-    },
-    {
-      "chapter": "Perspective: Orbits in Delicate Balance",
-      "query": "solar system",
-      "media_type": "image",
-      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
-    },
-    {
-      "chapter": "Perspective: Sound and Silence Across Frontiers",
-      "query": "calm ocean night",
-      "media_type": "video",
-      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
-    },
-    {
-      "chapter": "Perspective: Looking Up From Home",
-      "query": "stars night sky",
-      "media_type": "image",
-      "narration": "No matter how far our imagination travels across galaxies and ocean trenches, every journey begins and ends peacefully right here beneath our own quiet night sky."
     }
   ]
 }

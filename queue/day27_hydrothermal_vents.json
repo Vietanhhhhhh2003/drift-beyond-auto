@@ -106,88 +106,52 @@
       "narration": "Clusters of foot-long white clams nestle snugly in warm cracks around vents, relying on symbiotic bacteria inside their gills to turn toxic vent gases into steady food."
     },
     {
+      "chapter": "How Seawater Meets Magma Miles Below Sunlight",
+      "query": "underwater hydrothermal vent smoke",
+      "media_type": "video",
+      "narration": "Along volcanic seams where Earth's tectonic plates pull slowly apart on the ocean floor, cold abyssal seawater seeps kilometers down through fractured basalt rock. Superheated by underlying magma to over seven hundred degrees Fahrenheit—yet kept from boiling by crushing deep-sea pressure—the mineral-rich water blasts back upward through dark seafloor chimneys."
+    },
+    {
+      "chapter": "Black Smokers vs. Pale Alkaline White Smokers",
+      "query": "deep sea ocean floor rocks",
+      "media_type": "image",
+      "narration": "When scorching, acidic vent fluid hits near-freezing deep ocean water, dissolved iron, copper, and sulfur instantly precipitate into billowing dark clouds—earning them the name black smokers, building mineral towers taller than ten-story buildings. Nearby cooler alkaline vents called white smokers precipitate pale calcium and silica spires that gently seep warm chemistry for tens of thousands of years."
+    },
+    {
+      "chapter": "Giant Tube Worms Without Mouths or Stomachs",
+      "query": "deep sea tube worms ocean",
+      "media_type": "video",
+      "narration": "Clinging right beside boiling vent chimneys live Riftia pachyptila—giant tube worms growing over six feet tall with bright crimson plumes. Astonishingly, adult tube worms have no mouth, no gut, and no digestive tract. Instead, billions of symbiotic bacteria packed inside their bodies turn toxic hydrogen sulfide from the vents directly into sugars and amino acids."
+    },
+    {
+      "chapter": "Blind Shrimp Seeing Infrared Heat",
+      "query": "deep sea shrimp underwater",
+      "media_type": "image",
+      "narration": "Swarming around Mid-Atlantic black smokers live millions of pale vent shrimp. Though they lack normal image-forming eyes, researchers discovered specialized reflective organs on their backs tuned to detect the faint thermal infrared glow radiating off scorching hydrothermal water—allowing them to graze safely beside lethal heat without getting boiled."
+    },
+    {
+      "chapter": "Iron-Plated Scaly-Foot Snails",
+      "query": "sea snail shell ocean floor",
+      "media_type": "image",
+      "narration": "In the Indian Ocean's deep vent fields crawls one of the strangest creatures ever cataloged: the scaly-foot snail, the only known animal on Earth that builds armored scales and shell layers infused with real metallic iron sulfides—living armor forged directly from volcanic seafloor minerals."
+    },
+    {
+      "chapter": "Did Life on Earth Begin at Quiet Ocean Vents?",
+      "query": "bioluminescent microbes ocean",
+      "media_type": "video",
+      "narration": "Many origin-of-life researchers suspect the first living cells did not spark in sunlit tidal pools, but inside microscopic porous rock chambers of ancient alkaline hydrothermal vents—where natural proton gradients, warm mineral catalysts, and steady chemical energy flowed gently without harsh ultraviolet radiation."
+    },
+    {
+      "chapter": "Warmth and Sanctuary in Pitch Darkness",
+      "query": "deep blue water calm ocean",
+      "media_type": "video",
+      "narration": "Miles beneath stormy waves, hydrothermal vents glow softly in total darkness, cradling entire ecosystems untouched by weather or seasons. Let that quiet warmth ease your mind into deep sleep tonight."
+    },
+    {
       "chapter": "15. Searching for Vents on Distant Moons",
       "query": "europa jupiter",
       "media_type": "video",
       "narration": "By studying how chemical plumes rise from Earth's seafloor vents, mission planners learn exactly what chemical fingerprints to look for when spacecraft fly through icy plumes above Enceladus and Europa."
-    },
-    {
-      "chapter": "Perspective: Scale of Cosmic Time",
-      "query": "deep space stars",
-      "media_type": "video",
-      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
-    },
-    {
-      "chapter": "Perspective: How Telescopes & Probes Capture Data",
-      "query": "space telescope night",
-      "media_type": "image",
-      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
-    },
-    {
-      "chapter": "Perspective: Why Darkness Reveals More",
-      "query": "milky way night sky",
-      "media_type": "video",
-      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
-    },
-    {
-      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
-      "query": "galaxy spiral",
-      "media_type": "image",
-      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
-    },
-    {
-      "chapter": "Perspective: Water and Chemistry Beyond Earth",
-      "query": "europa jupiter",
-      "media_type": "video",
-      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
-    },
-    {
-      "chapter": "Perspective: Quiet Wonder Before Sleep",
-      "query": "earth from space iss",
-      "media_type": "image",
-      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
-    },
-    {
-      "chapter": "Perspective: Why Patience Drives Science",
-      "query": "observatory night",
-      "media_type": "image",
-      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
-    },
-    {
-      "chapter": "Perspective: Light Crossing Billions of Years",
-      "query": "hubble nebula",
-      "media_type": "video",
-      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
-    },
-    {
-      "chapter": "Perspective: Magnetic Shields and Atmospheres",
-      "query": "aurora borealis space",
-      "media_type": "image",
-      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
-    },
-    {
-      "chapter": "Perspective: Oceans Hidden in Plain Sight",
-      "query": "deep ocean blue",
-      "media_type": "video",
-      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
-    },
-    {
-      "chapter": "Perspective: Orbits in Delicate Balance",
-      "query": "solar system",
-      "media_type": "image",
-      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
-    },
-    {
-      "chapter": "Perspective: Sound and Silence Across Frontiers",
-      "query": "calm ocean night",
-      "media_type": "video",
-      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
-    },
-    {
-      "chapter": "Perspective: Looking Up From Home",
-      "query": "stars night sky",
-      "media_type": "image",
-      "narration": "No matter how far our imagination travels across galaxies and ocean trenches, every journey begins and ends peacefully right here beneath our own quiet night sky."
     }
   ]
 }

@@ -148,88 +148,112 @@
       "narration": "Even reaching Proxima Centauri, our closest neighboring star four point two light-years away, would take seventy thousand years in a conventional chemical rocket—reminding us why physical visits between star systems remain extraordinarily rare."
     },
     {
+      "chapter": "Enrico Fermi's Lunchtime Question in 1950",
+      "query": "milky way galaxy stars",
+      "media_type": "video",
+      "narration": "Over a casual lunch at Los Alamos National Laboratory in nineteen fifty, physicist Enrico Fermi paused while chatting about UFO cartoons and asked a question that still echoes through modern astronomy: 'But where is everybody?' Given how old and vast the Milky Way is, why haven't we seen clear signs of cosmic neighbors?"
+    },
+    {
+      "chapter": "Four Hundred Billion Stars and Counting",
+      "query": "deep field galaxies hubble",
+      "media_type": "image",
+      "narration": "Our Milky Way alone holds between one hundred and four hundred billion stars, and NASA's Kepler and TESS telescopes proved that planets outnumber stars—meaning tens of billions of rocky worlds orbit comfortably inside habitable zones where liquid water can pool. Even if life arises on a tiny fraction, the galaxy should be teeming with ancient civilizations."
+    },
+    {
+      "chapter": "Why Even Slow Starships Could Cross the Galaxy",
+      "query": "spaceship stars deep space",
+      "media_type": "video",
+      "narration": "Even without faster-than-light warp drives, a civilization traveling at just one percent of light speed—hopping from star to star every few thousand years—could spread across the entire hundred-thousand-light-year width of the Milky Way in ten to twenty million years. On a thirteen-billion-year galactic clock, that is the blink of an eye."
+    },
+    {
+      "chapter": "The Great Filter: Behind Us or Ahead of Us?",
+      "query": "earth from space horizon",
+      "media_type": "video",
+      "narration": "One sobering explanation is the Great Filter—an extraordinarily difficult step along the ladder from simple chemistry to galaxy-spanning intelligence. If the filter lies behind us, such as the leap from single cells to complex multicellular life, then humanity is remarkably rare. If it lies ahead of us, advanced civilizations may tend to burn out before reaching the stars."
+    },
+    {
+      "chapter": "Are We Simply Listening With the Wrong Ears?",
+      "query": "radio telescope dishes sunset",
+      "media_type": "video",
+      "narration": "For sixty years, SETI astronomers have scanned the skies mainly for narrow-band radio beacons—yet human technology itself is already shifting away from noisy analog broadcasts toward tight fiber-optic cables and encrypted laser links. An advanced civilization a thousand years ahead of us might look radio-quiet simply because its communication methods are far cleaner than ours."
+    },
+    {
+      "chapter": "The Zoo Hypothesis and Cosmic Patience",
+      "query": "forest mist nature calm",
+      "media_type": "video",
+      "narration": "Another intriguing idea, the Zoo Hypothesis, suggests intelligent neighbors may already know Earth is here and deliberately keep a respectful distance—watching quietly like wildlife conservationists observing an uncontacted island, waiting until humanity matures enough to join a wider galactic conversation."
+    },
+    {
+      "chapter": "The Quietest Possibility: We Are Among the First",
+      "query": "early universe stars nebula",
+      "media_type": "image",
+      "narration": "Modern cosmology offers a strangely comforting thought: heavy elements like carbon, oxygen, and iron took billions of years of supernovae to accumulate, and violent gamma-ray bursts once sterilized young galaxies regularly. Perhaps the universe has only recently grown calm enough for curious minds—making humanity one of the cosmos's early risers."
+    },
+    {
+      "chapter": "Searching Alien Skies With James Webb",
+      "query": "james webb space telescope",
+      "media_type": "image",
+      "narration": "Today, instead of waiting only for deliberate radio greetings, astronomers are beginning to sniff the atmospheres of distant exoplanets with the James Webb Space Telescope—hunting for chemical fingerprints like oxygen, methane, or industrial molecules that no dead rock could easily sustain alone."
+    },
+    {
+      "chapter": "Technosignatures: Waste Heat and Laser Flashes",
+      "query": "infrared nebula stars",
+      "media_type": "image",
+      "narration": "Future observatories will also look for subtle technosignatures: faint excess infrared heat radiating from star-harvesting megastructures, or nanosecond pulses of coherent optical lasers flashing briefly across dark skies—signs of intelligence going about its quiet business."
+    },
+    {
+      "chapter": "How Rare Is a Quiet Planet With a Large Moon?",
+      "query": "full moon night sky",
+      "media_type": "video",
+      "narration": "Earth enjoys an unusual cosmic partner: a giant Moon that stabilizes our axial tilt, drives gentle ocean tides, and may have helped stir early coastal chemistry. If stable climates require rare planetary pairings, intelligent observers might be scattered far farther apart than science fiction imagines."
+    },
+    {
+      "chapter": "What Finding Even One Signal Would Change",
+      "query": "night sky observatory dome",
+      "media_type": "video",
+      "narration": "Whether SETI one day catches an unmistakable artificial pulse or discovers that Earth is an oasis of lonely consciousness, the search itself transforms how we see home—turning every blue ocean and breath of oxygen into something infinitely precious."
+    },
+    {
+      "chapter": "Sleeping Beneath an Uncrowded Sky",
+      "query": "milky way night stars calm",
+      "media_type": "video",
+      "narration": "Look up at the quiet night sky tonight and let the silence feel welcoming rather than empty. Whether we are alone or part of a vast, patient universe, tonight belongs to stillness and rest. Close your eyes and drift peacefully into sleep."
+    },
+    {
+      "chapter": "The Drake Equation: Counting Cosmic Neighbors",
+      "query": "galaxies hubble deep field",
+      "media_type": "image",
+      "narration": "In nineteen sixty-one, astronomer Frank Drake wrote down a simple, famous equation to organize our curiosity: multiply the birth rate of stars, the fraction with planets, the number of habitable worlds, and the odds that life, intelligence, and radio technology emerge and endure. Even conservative guesses often yield dozens of active civilizations in our galaxy—deepening Fermi's quiet puzzle."
+    },
+    {
+      "chapter": "Why Interstellar Distances Quietly Separate Worlds",
+      "query": "deep space stars dark",
+      "media_type": "video",
+      "narration": "Even if a thousand civilizations glow across the Milky Way right now, our galaxy spans a hundred thousand light-years. That means two neighbors separated by ten thousand light-years could send polite radio greetings back and forth only once every twenty thousand years—longer than the entire history of human agriculture. Vast cosmic distance naturally wraps every world in quiet privacy."
+    },
+    {
+      "chapter": "Listening With Next-Generation Arrays",
+      "query": "radio telescope desert night",
+      "media_type": "video",
+      "narration": "Modern radio observatories like the Square Kilometre Array and the Allen Telescope Array can monitor millions of star systems simultaneously across wide swaths of the spectrum. Rather than hoping a single beam happens to point our way, astronomers now sweep the whole sky patiently night after night."
+    },
+    {
+      "chapter": "What Silence Teaches Us About Being Here",
+      "query": "earth aurora horizon space",
+      "media_type": "video",
+      "narration": "Whether the galaxy is crowded with quiet watchers or sparsely dotted with rare sparks of awareness, Fermi's question reminds us how extraordinary it is to be alive on a warm, blue world capable of looking up at the stars and wondering."
+    },
+    {
+      "chapter": "Resting Peacefully Beneath Quiet Constellations",
+      "query": "night sky constellations calm",
+      "media_type": "video",
+      "narration": "As you close your eyes tonight, let the vast, unhurried silence of the Milky Way feel like a calm sanctuary overhead. Breathe slowly and drift effortlessly into deep sleep."
+    },
+    {
       "chapter": "21. Listening Across Millions of Channels",
       "query": "radio telescope",
       "media_type": "video",
       "narration": "Modern projects like Breakthrough Listen scan millions of radio channels simultaneously across nearby stars and the center of the Milky Way, turning every quiet night into an open invitation to the cosmos."
-    },
-    {
-      "chapter": "Perspective: Scale of Cosmic Time",
-      "query": "deep space stars",
-      "media_type": "video",
-      "narration": "When we step back from daily routines and look at cosmic timescales, human history occupies only the blink of an eye. Mountains, oceans, moons, and galaxies evolve patiently over millions and billions of years—following quiet physical laws that shaped the universe long before Earth existed."
-    },
-    {
-      "chapter": "Perspective: How Telescopes & Probes Capture Data",
-      "query": "space telescope night",
-      "media_type": "image",
-      "narration": "Every discovery we enjoy tonight comes from decades of patient engineering—tiny cameras, spectrometers, and radar beams crossing millions or billions of kilometers of cold darkness to turn faint photons into crystal-clear portraits of distant worlds."
-    },
-    {
-      "chapter": "Perspective: Why Darkness Reveals More",
-      "query": "milky way night sky",
-      "media_type": "video",
-      "narration": "In both deep space and the deep ocean, removing bright glare reveals subtle details invisible at first glance. Infrared telescopes pierce dusty nebulae just as acoustic hydrophones listen across entire ocean basins—proving that silence and darkness are never truly empty."
-    },
-    {
-      "chapter": "Perspective: Gravity as the Cosmic Sculptor",
-      "query": "galaxy spiral",
-      "media_type": "image",
-      "narration": "Across every scale in nature, gravity acts as a patient sculptor. It pulls hydrogen clouds into glowing stars, bends orbits into delicate resonances, flattens icy dust into shimmering rings, and holds vast galaxies together across billions of light-years."
-    },
-    {
-      "chapter": "Perspective: Water and Chemistry Beyond Earth",
-      "query": "europa jupiter",
-      "media_type": "video",
-      "narration": "One of the greatest lessons of modern planetary science is that the ingredients of life—water, carbon, nitrogen, and internal warmth—are scattered generously across moons, comets, and exoplanets throughout the Milky Way."
-    },
-    {
-      "chapter": "Perspective: Quiet Wonder Before Sleep",
-      "query": "earth from space iss",
-      "media_type": "image",
-      "narration": "As Earth turns calmly through the night tonight, carrying oceans, forests, and quiet cities beneath the stars, every distant world we explored tonight continues its own peaceful journey through the dark."
-    },
-    {
-      "chapter": "Perspective: Why Patience Drives Science",
-      "query": "observatory night",
-      "media_type": "image",
-      "narration": "Astronomers often wait decades between sketching a mission on paper and watching a spacecraft finally arrive at its destination. Yet that slow patience rewards humanity with views no earlier generation could have imagined."
-    },
-    {
-      "chapter": "Perspective: Light Crossing Billions of Years",
-      "query": "hubble nebula",
-      "media_type": "video",
-      "narration": "Every beam of starlight reaching Earth tonight is a quiet traveler across cosmic history—carrying unaltered messages from eras long before our Sun or planet ever ignited."
-    },
-    {
-      "chapter": "Perspective: Magnetic Shields and Atmospheres",
-      "query": "aurora borealis space",
-      "media_type": "image",
-      "narration": "Across the solar system, invisible magnetic fields and delicate blankets of air decide whether a world becomes a frozen desert, a scorching furnace, or a thriving blue oasis like Earth."
-    },
-    {
-      "chapter": "Perspective: Oceans Hidden in Plain Sight",
-      "query": "deep ocean blue",
-      "media_type": "video",
-      "narration": "Whether four kilometers beneath our own Pacific waves or twenty kilometers beneath alien ice shells, hidden oceans prove that nature loves preserving quiet, sheltered worlds out of sight."
-    },
-    {
-      "chapter": "Perspective: Orbits in Delicate Balance",
-      "query": "solar system",
-      "media_type": "image",
-      "narration": "For billions of years, planets, moons, and rings have traced smooth elliptical paths around stars—balanced gracefully between forward motion and gravity's steady inward pull."
-    },
-    {
-      "chapter": "Perspective: Sound and Silence Across Frontiers",
-      "query": "calm ocean night",
-      "media_type": "video",
-      "narration": "While vacuum above keeps outer space completely silent, deep water below carries whale songs and icequakes for thousands of miles—two opposite ways nature fills vast distances."
-    },
-    {
-      "chapter": "Perspective: Looking Up From Home",
-      "query": "stars night sky",
-      "media_type": "image",
-      "narration": "No matter how far our imagination travels across galaxies and ocean trenches, every journey begins and ends peacefully right here beneath our own quiet night sky."
     }
   ]
 }
