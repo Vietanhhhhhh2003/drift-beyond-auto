@@ -334,6 +334,24 @@
       "narration": "Whether the universe is full of quiet neighbors or rare lonely sparks, tonight belongs to peaceful rest. Sleep well."
     },
     {
+      "chapter": "How Rare Is a Planet With Both Land and Oceans?",
+      "query": "earth continents ocean aerial",
+      "media_type": "video",
+      "narration": "Astrobiologists point out that having both deep oceans and exposed rocky continents—like Earth—may be rarer than water worlds covered completely by global seas. Without dry land, weathering cycles behave differently, and coastal tidepools never form to concentrate early organic chemistry; yet without deep oceans, climates swing wildly."
+    },
+    {
+      "chapter": "Could Advanced Signals Look Indistinguishable From Natural Stars?",
+      "query": "stars nebula deep space",
+      "media_type": "video",
+      "narration": "Claude Shannon's information theory shows that perfectly compressed, encrypted data looks mathematically identical to random thermal static—meaning a galaxy full of ultra-efficient laser and radio traffic might sound to our primitive receivers like ordinary background starlight."
+    },
+    {
+      "chapter": "Why Looking Up Keeps Humanity Connected",
+      "query": "night sky observatory stars",
+      "media_type": "video",
+      "narration": "Every time we aim a dish toward a quiet star, we are reminded that curiosity is one of humanity's gentlest, noblest habits—uniting skywatchers across every continent under the same night sky."
+    },
+    {
       "chapter": "21. Listening Across Millions of Channels",
       "query": "radio telescope",
       "media_type": "video",

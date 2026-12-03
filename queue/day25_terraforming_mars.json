@@ -226,6 +226,48 @@
       "narration": "No red desert sky can compare to Earth's soft, breathable night air. Take a slow, grateful breath and drift smoothly into sleep."
     },
     {
+      "chapter": "Why Mars's Rusty Color Comes From Ancient Iron Dust",
+      "query": "red desert mars surface",
+      "media_type": "image",
+      "narration": "Iron oxide—ordinary rust—coats Mars's rocks and fine windblown silt, giving the entire planet its warm terracotta glow. Beneath that thin rusty veneer, however, robotic drills reveal pale gray basalt just millimeters below the surface."
+    },
+    {
+      "chapter": "How Long a Trip Between Earth and Mars Actually Takes",
+      "query": "spacecraft mars orbit",
+      "media_type": "video",
+      "narration": "Even when Earth and Mars align favorably every twenty-six months, a fuel-efficient Hohmann transfer takes roughly six to nine months each way—meaning early Martian crews will spend half a year coasting quietly through deep space before ever touching red dust."
+    },
+    {
+      "chapter": "Could Artificial Magnetic Shields Sit at Mars's L1 Point?",
+      "query": "solar wind magnetic field",
+      "media_type": "video",
+      "narration": "NASA planetary scientists once modeled placing an inflatable magnetic dipole shield at Mars's Sun-ward L1 Lagrange point, deflecting solar wind around the planet so Mars's remaining volcanic and polar gases could slowly rebuild a slightly thicker sky over millennia."
+    },
+    {
+      "chapter": "Why Martian Sunsets Turn Cool Dusty Blue",
+      "query": "mars sunset blue nasa",
+      "media_type": "image",
+      "narration": "On Earth, tiny air molecules scatter blue light overhead and leave sunsets warm red. On Mars, fine micron-sized dust scatters red light widely across the daytime sky while letting cool, steel-blue light slip straight forward around the setting Sun."
+    },
+    {
+      "chapter": "How Pressurized Habitats Keep Inside Air Safe",
+      "query": "space habitat interior",
+      "media_type": "video",
+      "narration": "Inside future Martian greenhouses and living domes, engineers will balance nitrogen and oxygen carefully to match Earth's mountain air—creating cozy, quiet sanctuaries glowing warmly against freezing minus-eighty-degree Martian nights."
+    },
+    {
+      "chapter": "Why Protecting Earth Comes First",
+      "query": "earth ocean green forest",
+      "media_type": "video",
+      "narration": "Every study of Mars teaches the same gentle lesson: fixing and caring for Earth's living sky is infinitely easier and kinder than trying to build a second atmosphere from scratch on a cold desert world."
+    },
+    {
+      "chapter": "Resting Safely Inside Cool Earth Night",
+      "query": "night sky clouds moon",
+      "media_type": "video",
+      "narration": "Tonight, breathe deeply in our planet's soft, natural atmosphere and drift effortlessly into sleep."
+    },
+    {
       "chapter": "18. Ancient Lakes in Jezero Crater",
       "query": "mars crater",
       "media_type": "video",

@@ -334,6 +334,18 @@
       "narration": "Far beyond the reach of any telescope, Voyager coasts silently onward through starlight. Rest well tonight."
     },
     {
+      "chapter": "How Engineers Tested the Record to Survive a Billion Years",
+      "query": "gold metal disc macro",
+      "media_type": "video",
+      "narration": "Before bolting the Golden Records onto Voyager one and two, metallurgists sealed the copper disks inside electroplated gold and encased them within thick aluminum covers sputtered with a trace of ultra-pure uranium-two-thirty-eight—creating a natural radioactive hourglass that lets any future finder calculate Voyager's exact launch age billions of years from now."
+    },
+    {
+      "chapter": "Why Voyager's Antenna Still Points Home Automatically",
+      "query": "space probe stars",
+      "media_type": "image",
+      "narration": "Even at twenty-four billion kilometers away, Voyager one uses tiny sun and star trackers locked onto Canopus—the second-brightest star in Earth's sky—to keep its three-point-seven-meter dish pointed within a fraction of a degree toward California, Canberra, and Madrid."
+    },
+    {
       "chapter": "22. A Message Outliving Continents",
       "query": "earth globe",
       "media_type": "image",
