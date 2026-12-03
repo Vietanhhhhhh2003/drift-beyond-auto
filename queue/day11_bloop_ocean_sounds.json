@@ -196,6 +196,108 @@
       "narration": "High-pitched clicks from dolphins fade out within a few hundred meters because seawater quickly absorbs rapid vibrations. Deep bass rumbles below twenty hertz, however, barely lose any energy at all—allowing earthquakes, calving icebergs, and blue whales to whisper cleanly across entire hemispheres."
     },
     {
+      "chapter": "29. The Discovery of the SOFAR Channel",
+      "query": "deep ocean sound wave underwater",
+      "media_type": "video",
+      "narration": "To understand why a single underwater sound can cross an entire ocean basin, we need to descend about one thousand meters below the surface into a hidden acoustic highway known as the SOFAR channel. In this layer, water temperature and crushing pressure balance each other in a way that slows sound waves down to a minimum speed. Whenever sound waves try to bend upward into warmer water or downward into denser deep water, refraction gently curves them back into the channel. Trapped inside this invisible waveguide, low-frequency calls from whales, earthquakes, and drifting icebergs can travel thousands of kilometers with astonishing clarity."
+    },
+    {
+      "chapter": "30. How Maurice Ewing Tested the Ocean Highway",
+      "query": "oceanography research vessel sea",
+      "media_type": "video",
+      "narration": "During the nineteen forties, geophysicist Maurice Ewing realized this deep sound layer could save downed pilots far out at sea. In one famous experiment near the Bahamas, researchers dropped a small charge designed to detonate at the exact depth of the sound channel. Hydrophones positioned more than three thousand kilometers away near West Africa picked up the crisp arrival of the sound wave minutes later. What had once seemed like an opaque, silent ocean suddenly revealed itself as a vast acoustic network connecting continents."
+    },
+    {
+      "chapter": "31. The Mystery of the 52-Hertz Whale",
+      "query": "blue whale swimming deep ocean",
+      "media_type": "video",
+      "narration": "Among the strangest biological mysteries ever recorded in the Pacific is a solitary whale first detected in nineteen eighty-nine. While normal blue whales sing at frequencies between ten and thirty-nine hertz, this individual vocalizes at an unusual fifty-two hertz, just above the lowest note on a tuba. For more than three decades, oceanographers tracked its lonely seasonal migrations across the North Pacific. Although scientists once wondered if no other whale could hear its song, later recordings suggested other whales might still respond, turning a poignant legend into a window on marine diversity."
+    },
+    {
+      "chapter": "32. Julia: The Unexplained Polar Roar",
+      "query": "antarctica icebergs floating ocean",
+      "media_type": "video",
+      "narration": "In March nineteen ninety-nine, equatorial hydrophone arrays operated by the National Oceanic and Atmospheric Administration captured a haunting, fifteen-second sound sweeping across the eastern Pacific. Researchers named it Julia because its low, undulating tone sounded almost like a human voice humming in slow motion. Its source lay somewhere off the coast of Antarctica, thousands of kilometers from the sensors. Just like the Bloop, Julia most likely came from a colossal Antarctic iceberg running aground and grinding against the frozen seafloor."
+    },
+    {
+      "chapter": "33. Train: The Steady Hum Across the Pacific",
+      "query": "deep sea ocean currents underwater",
+      "media_type": "video",
+      "narration": "Two years earlier, in March nineteen ninety-seven, the same autonomous hydrophone network logged a steady, rhythmic sound that reminded analysts of a freight train rolling down distant tracks. Unlike brief icequakes that crack and fade, this signal hummed continuously at a steady pitch for minutes at a time. Scientists later traced its likely origin to the Ross Sea off Antarctica, where a massive tabular iceberg was scraping steadily over a shallow underwater ridge, turning ocean currents into a giant natural bow across frozen stone."
+    },
+    {
+      "chapter": "34. Slow Down: Seven Minutes of Ice and Stone",
+      "query": "glacier calving ocean waves",
+      "media_type": "video",
+      "narration": "Another iconic recording from nineteen ninety-seven received the name Slow Down because its frequency drifted steadily downward over roughly seven minutes. Heard across sensors spaced nearly five thousand kilometers apart, the descending tone sounded eerily mechanical to anyone listening for the first time. Careful acoustic triangulation pointed once again toward the icy margins of Antarctica. As a massive glacier or grounded iceberg gradually lost momentum against the seabed, its grinding vibration slowed in pitch until silence returned."
+    },
+    {
+      "chapter": "35. Whistle: Volcanoes Beneath the Waves",
+      "query": "underwater volcano hydrothermal vent",
+      "media_type": "image",
+      "narration": "Not every eerie ocean sound comes from shifting ice. In nineteen ninety-seven, a narrow rising-and-falling tone dubbed Whistle puzzled listeners because only a single hydrophone station picked it up clearly. That localized signature is typical of submarine volcanic activity, where superheated magma meets frigid abyssal water and releases rhythmic plumes of gas and steam. Thousands of uncharted seamounts dot the Pacific floor, quietly humming, bubbling, and reshaping Earth's crust far below the reach of sunlight."
+    },
+    {
+      "chapter": "36. Upsweep: A Seasonal Song Since 1991",
+      "query": "pacific ocean waves sunset calm",
+      "media_type": "video",
+      "narration": "Perhaps the longest-running acoustic mystery of the modern era is Upsweep, a sequence of narrow, rising tones first noticed in nineteen ninety-one. For more than thirty years, hydrophones in the Pacific have detected this ghostly chorus peaking every spring and autumn. While its exact vent field remains unvisited beneath kilometers of water, geologists suspect Upsweep radiates from active submarine volcanoes near the South Pacific, where shifting magma chambers pulse gently against cold ocean rock."
+    },
+    {
+      "chapter": "37. How Shrimp Crackles Outnumber Whales",
+      "query": "coral reef underwater marine life",
+      "media_type": "video",
+      "narration": "If you lowered a simple microphone into warm coastal waters, you might expect gentle waves or distant fish—but instead you would hear an endless, sizzling crackle like bacon frying in a pan. That sound comes from tiny snapping shrimp, each no longer than a finger. By snapping one oversized claw shut faster than a blink, a shrimp creates a microscopic cavitation bubble that collapses with a sharp acoustic shockwave hotter than the surface of the Sun for a fraction of a millisecond. Together, colonies of snapping shrimp form one of the loudest continuous biological choruses on Earth."
+    },
+    {
+      "chapter": "38. Singing Midshipman Fish in the Night",
+      "query": "deep sea fish dark underwater",
+      "media_type": "image",
+      "narration": "Even ordinary coastal fish hold acoustic surprises once darkness settles over the tide. Male plainfin midshipman fish build nests beneath intertidal rocks and vibrate their swim bladders like tiny underwater drums, producing a steady, low-frequency hum that can resonate right through the hulls of moored houseboats. Listeners on shore once blamed mysterious humming noises on secret generators or distant power plants before marine biologists discovered the nocturnal love songs rising from the mudflats."
+    },
+    {
+      "chapter": "39. The Acoustic Shadow of Seamounts",
+      "query": "underwater mountain seabed sonar",
+      "media_type": "image",
+      "narration": "Sound in the deep ocean does not travel through a featureless void. Towering underwater mountains, jagged mid-ocean ridges, and deep trenches scatter, absorb, and bend acoustic waves in complex patterns. Oceanographers mapping the seabed rely on multibeam sonar, sending fans of sound pulses downward and timing every echo to the microsecond. Yet even today, less than a quarter of the world's ocean floor has been mapped at high resolution, leaving vast acoustic shadows waiting to be explored."
+    },
+    {
+      "chapter": "40. Icebergs Singing in Antarctica",
+      "query": "antarctic glacier ice ocean",
+      "media_type": "video",
+      "narration": "When a tabular iceberg breaks free from an Antarctic ice shelf, it carries decades of compressed air bubbles trapped inside its crystal lattice. As warmer seawater laps against the submerged walls, those ancient pockets burst free one by one in a soft, continuous fizz that acousticians call bergy seltzer. Meanwhile, internal thermal stress causes the giant slab to groan, pop, and resonate like a cathedral organ drifting slowly through polar darkness."
+    },
+    {
+      "chapter": "41. When Ships Filled the Ocean With Noise",
+      "query": "cargo ship ocean horizon",
+      "media_type": "video",
+      "narration": "Over the past century, human activity transformed the underwater soundscape more rapidly than at any point in Earth's history. Thousands of commercial container ships cross the oceans every day, their turning propellers creating low-frequency cavitation noise right inside the same frequency bands whales use to communicate across basins. Marine biologists observed that during brief pauses in global shipping, ambient ocean noise drops noticeably, allowing whales to lower their voices and call across wider distances."
+    },
+    {
+      "chapter": "42. Listening With Fiber-Optic Cables",
+      "query": "underwater ocean floor deep sea",
+      "media_type": "image",
+      "narration": "In recent years, scientists discovered a clever new way to listen to the ocean without dropping a single extra sensor. Using a technique called distributed acoustic sensing, laser pulses sent down existing undersea telecommunications cables detect microscopic stretches in the glass fiber whenever an earthquake, passing whale, or storm wave presses against the seafloor. Overnight, thousands of kilometers of dark internet cables are turning into sensitive deep-sea stethoscopes."
+    },
+    {
+      "chapter": "43. Pressure, Darkness, and Acoustic Memory",
+      "query": "deep ocean blue water light rays",
+      "media_type": "video",
+      "narration": "Because light fades completely within the first two hundred meters of the sea, sound serves as both sight and memory for creatures of the abyss. Dolphins paint three-dimensional pictures of hidden reefs using rapid echolocation clicks, while sperm whales dive two kilometers into pitch blackness guided by rhythmic, resonant codas that bounce off canyon walls and squid schools alike. Down here, to listen is to see."
+    },
+    {
+      "chapter": "44. Echoes From Beneath Europa and Enceladus",
+      "query": "europa moon jupiter space",
+      "media_type": "image",
+      "narration": "Oddly enough, studying Earth's strange ocean sounds prepares engineers for worlds far beyond our planet. Beneath the cracked ice shells of Jupiter's moon Europa and Saturn's moon Enceladus lie vast global oceans kept liquid by tidal warmth. Future missions hope to place sensitive seismometers and acoustic probes onto that alien ice to listen for crashing icequakes, hydrothermal plumes, and deep ocean currents—using the very same physics that solved the Bloop."
+    },
+    {
+      "chapter": "45. Resting Inside the Deep Blue Quiet",
+      "query": "calm ocean waves night stars",
+      "media_type": "video",
+      "narration": "As you drift toward sleep tonight, imagine the vast Pacific resting calmly miles beneath the stars. Far below the wind and surface swells, sound waves glide effortlessly through cold, patient water, carrying gentle echoes across thousands of kilometers without hurry. Let your breathing slow to that same steady rhythm, knowing the deep ocean holds its secrets quietly until morning."
+    },
+    {
       "chapter": "28. Listening Without Disturbing",
       "query": "deep ocean blue water",
       "media_type": "video",
