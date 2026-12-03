@@ -8,6 +8,7 @@ output/
 work/
 output_test/
 
-# Keep used_nasa_ids.json tracked, ignore downloaded media cache
+# Keep ID registries tracked, ignore downloaded media cache
 assets_cache/*
 !assets_cache/used_nasa_ids.json
+!assets_cache/replied_comment_ids.json
