@@ -322,6 +322,36 @@
       "narration": "Close your eyes tonight beneath those same ancient stars and let deep rest come easily."
     },
     {
+      "chapter": "How Webb's Fine Guidance Sensor Locks Onto a Dime Miles Away",
+      "query": "stars telescope space",
+      "media_type": "image",
+      "narration": "To keep galaxies crisp during multi-hour infrared exposures, Webb's Canadian-built Fine Guidance Sensor locks onto faint guide stars and adjusts tiny steering mirrors a dozen times per second—holding the six-ton observatory steadier than aiming at a coin from twenty-five miles away."
+    },
+    {
+      "chapter": "Discovering Complex Organic Molecules Around Young Stars",
+      "query": "nebula star birth webb",
+      "media_type": "image",
+      "narration": "Zooming into cold gas surrounding newborn stars, Webb detected icy fingerprints of methanol, ethanol, and acetic acid—showing that the raw chemical building blocks of biology already swirl quietly inside cosmic dust long before planets finish forming."
+    },
+    {
+      "chapter": "Why Webb's Mid-Infrared Camera Sees Cold Planetary Dust",
+      "query": "saturn rings infrared",
+      "media_type": "image",
+      "narration": "While near-infrared light highlights hot young stars, Webb's mid-infrared detector reveals cool, glowing dust rings around nearby stars like Fomalhaut—uncovering hidden asteroid belts sculpted by unseen outer planets."
+    },
+    {
+      "chapter": "How Webb Bridges Generations of Human Curiosity",
+      "query": "observatory night sky",
+      "media_type": "video",
+      "narration": "From Galileo's tiny brass spyglass in sixteen-oh-nine to Webb's unfolding golden honeycomb a million miles from Earth, every telescope has carried the same quiet human wish: simply to see a little farther into the dark."
+    },
+    {
+      "chapter": "Sleeping Beneath Ancient Photons",
+      "query": "milky way calm night",
+      "media_type": "video",
+      "narration": "Tonight, faint light from the universe's earliest morning arrives silently overhead while you drift into peaceful sleep."
+    },
+    {
       "chapter": "19. Deep Fields Full of Ancient Galaxies",
       "query": "hubble deep field",
       "media_type": "image",
