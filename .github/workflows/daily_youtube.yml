@@ -7,6 +7,11 @@ on:
     # Backup: 01:47 UTC = 20:47 EST / 08:47 AM Vietnam Time (auto-recovers if primary cron is dropped)
     - cron: '47 1 * * *'
   workflow_dispatch:
+    inputs:
+      force_run:
+        description: 'Skip 14h duplicate guard'
+        type: boolean
+        default: false
 
 concurrency:
   group: daily-youtube-publish
@@ -49,7 +54,7 @@ jobs:
 
       - name: Check if today's episode was already published
         id: check_dup
-        if: github.event_name == 'schedule'
+        if: inputs.force_run != true
         run: |
           python - <<'EOF'
           import os, re
