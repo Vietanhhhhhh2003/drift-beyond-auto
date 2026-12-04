@@ -28,241 +28,241 @@
       "narration": "Every day on Earth, stepping into bright afternoon sunlight warms your skin instantly. Yet just a few hundred kilometers overhead, astronauts floating outside the International Space Station face an empty vacuum where deep space sits at minus two hundred and seventy degrees Celsius. How can space be freezing cold while the Sun burns fiercely right through it?"
     },
     {
-      "chapter": "2. Heat Needs Matter to Feel Warm",
+      "chapter": "1. The Everyday Puzzle",
       "query": "deep space stars",
       "media_type": "image",
       "narration": "The secret lies in what temperature actually measures. Temperature is not energy floating by itself—it is the average speed of jiggling atoms and molecules. On Earth, trillions of nitrogen and oxygen molecules bump into your skin every second, transferring warmth through conduction and convection."
     },
     {
-      "chapter": "3. Space Is Almost Completely Empty",
+      "chapter": "1. The Everyday Puzzle",
       "query": "milky way night sky",
       "media_type": "video",
       "narration": "Outer space is a near-total vacuum, containing only a handful of stray hydrogen atoms per cubic meter. Because there is almost no matter between the Sun and Earth, solar radiation passes straight through empty space without anything to warm up along the way."
     },
     {
-      "chapter": "4. Radiation: The Only Way Heat Moves in Space",
+      "chapter": "1. The Everyday Puzzle",
       "query": "earth from space iss",
       "media_type": "video",
       "narration": "In a vacuum, heat can travel in only one way: electromagnetic radiation, mostly infrared and visible light. When sunlight strikes a solid object—like Earth's continents, the Moon's gray dust, or an astronaut's white spacesuit—its atoms absorb those photons and instantly grow warm."
     },
     {
-      "chapter": "5. Burning Hot in Sunlight, Freezing in Shadow",
+      "chapter": "1. The Everyday Puzzle",
       "query": "moon surface space",
       "media_type": "image",
       "narration": "Look at our Moon, which has no air to spread warmth around. On the sunlit lunar equator, dusty rock bakes at one hundred and twenty degrees Celsius—hotter than boiling water. Step just a few meters into the crisp black shadow of a boulder, and temperatures plunge to minus one hundred and thirty degrees."
     },
     {
-      "chapter": "6. What Is the Cosmic Background Temperature?",
+      "chapter": "1. The Everyday Puzzle",
       "query": "cosmic microwave background",
       "media_type": "image",
       "narration": "Even far away from every star in the darkest cosmic void, space never drops all the way to absolute zero. The faint microwave afterglow of the Big Bang warms the entire universe uniformly to two point seven kelvin—about minus two hundred and seventy point four five degrees Celsius."
     },
     {
-      "chapter": "7. Why Spacesuits Are Bright White",
+      "chapter": "2. Why Spacesuits Are Bright White",
       "query": "astronaut spacewalk",
       "media_type": "video",
       "narration": "Notice that astronauts wear bulky bright white spacesuits during spacewalks. White fabric reflects most harsh sunlight so astronauts don't overheat, while circulating cool water tubes inside the suit carry away body heat into radiator backpacks."
     },
     {
-      "chapter": "8. Why Spacecraft Struggle to Cool Down",
+      "chapter": "2. Why Spacesuits Are Bright White",
       "query": "james webb telescope",
       "media_type": "image",
       "narration": "In fact, engineers spend more effort keeping spacecraft cool than keeping them warm. Inside a satellite, electronics generate steady heat—and without surrounding air to carry it away, satellites rely on large shiny radiator panels glowing infrared heat away into the dark."
     },
     {
-      "chapter": "9. How Earth's Blanket Protects Us",
+      "chapter": "2. Why Spacesuits Are Bright White",
       "query": "earth atmosphere clouds",
       "media_type": "video",
       "narration": "Down here on Earth, our thin blue atmosphere acts like a gentle thermal blanket—circulating equatorial warmth toward the poles through winds and ocean currents while keeping nights mild long after sunset."
     },
     {
-      "chapter": "Heat Without Air",
+      "chapter": "2. Why Spacesuits Are Bright White",
       "query": "sun corona solar radiation space",
       "media_type": "image",
       "narration": "To understand why space feels freezing right next to a blazing star, we have to look closely at what heat actually is. On Earth, we are surrounded by an ocean of air molecules—nitrogen, oxygen, water vapor, and carbon dioxide—constantly bumping into our skin and into one another. When sunlight warms the ground, the ground warms the air, and that air carries thermal energy around the planet through conduction and convection. In the vacuum of space, there is almost no matter to hold or transfer that energy. Sunlight travels across ninety-three million miles as pure electromagnetic radiation, passing silently through empty blackness without warming the emptiness itself."
     },
     {
-      "chapter": "The Thermometer Paradox",
+      "chapter": "2. Why Spacesuits Are Bright White",
       "query": "international space station orbit earth sunlight",
       "media_type": "image",
       "narration": "If you placed a thermometer in deep space, its reading would depend entirely on whether it was facing a star or sitting in shadow. In direct sunlight near Earth's orbit, an unshielded metal surface can heat up to more than two hundred and fifty degrees Fahrenheit, hot enough to boil water instantly if there were pressure to keep it liquid. Yet step just a few feet behind a spacecraft's solar shield, into the shadow of the hull, and the temperature plunges below minus two hundred and fifty degrees Fahrenheit. Nothing in the vacuum brings warmth around the corner. Light travels in straight lines, and where photons cannot reach, cold dominates."
     },
     {
-      "chapter": "How Objects Lose Heat",
+      "chapter": "3. How Objects Lose Heat",
       "query": "infrared earth thermal space view",
       "media_type": "image",
       "narration": "Every warm object in the universe continuously glows in infrared light, quietly shedding its internal energy into the dark. On Earth, a cup of tea cools down mainly because cooler air touches its surface and rises away. In space, there is no breeze to carry heat off. Instead, planets, moons, asteroids, and astronauts lose warmth strictly through thermal radiation. Because the surrounding cosmos sits near minus four hundred and fifty-four degrees Fahrenheit—just two point seven Kelvin above absolute zero—anything warm radiates its energy outward far faster than the faint background glow of the universe can ever replenish it."
     },
     {
-      "chapter": "Why Sunlight Feels Different on Mercury",
+      "chapter": "3. How Objects Lose Heat",
       "query": "mercury planet surface craters messenger",
       "media_type": "image",
       "narration": "Mercury offers one of the strangest demonstrations of this rule in our solar system. Orbiting closer to the Sun than any other planet, its daytime surface bakes at roughly eight hundred degrees Fahrenheit. One might assume the entire world is a furnace. Yet Mercury has virtually no atmosphere to trap that warmth or carry it to the night side. As the planet slowly rotates into darkness, the heat escapes straight into space. By midnight, temperatures on Mercury drop to nearly minus two hundred and ninety degrees Fahrenheit—cold enough that permanent water ice survives inside deep polar craters that never see a single ray of sunlight."
     },
     {
-      "chapter": "Venus and the Blanket of Gas",
+      "chapter": "3. How Objects Lose Heat",
       "query": "venus clouds atmosphere ultraviolet",
       "media_type": "image",
       "narration": "Compare Mercury with its neighbor Venus, which orbits nearly twice as far from the Sun yet holds the title of hottest planet in the solar system. Venus is wrapped in a crushing atmosphere of carbon dioxide and sulfuric acid clouds. Sunlight filters down to the surface, warms the rock, and tries to escape as infrared radiation. Instead of slipping freely back into space, that infrared energy is absorbed and re-emitted in every direction by the thick greenhouse gases. Even on Venus's night side, the temperature stays near nine hundred degrees Fahrenheit. The Sun provides the spark, but an atmosphere decides whether a world keeps it."
     },
     {
-      "chapter": "Earth's Gentle Equilibrium",
+      "chapter": "3. How Objects Lose Heat",
       "query": "earth atmosphere blue horizon space",
       "media_type": "image",
       "narration": "Our own planet sits in a remarkably delicate balance between those two extremes. Earth's atmosphere is thin compared to the size of the globe—if the planet were an apple, the breathable air would be thinner than its skin—yet it performs a quiet miracle every second. Nitrogen, oxygen, water vapor, and trace gases hold enough daytime warmth to keep oceans liquid through the night, while winds and ocean currents gently redistribute tropical heat toward the frozen poles. Without that thin blanket, Earth's average surface temperature would plunge below freezing, turning our blue world into a silent sphere of ice."
     },
     {
-      "chapter": "Inside the Solar Corona",
+      "chapter": "3. How Objects Lose Heat",
       "query": "solar flare sun surface nasa sdo",
       "media_type": "image",
       "narration": "There is another twist hidden near the Sun itself that surprises almost everyone who hears it for the first time. The visible surface of the Sun, the photosphere, glows at about ten thousand degrees Fahrenheit. Yet the Sun's outer atmosphere, the wispy corona stretching millions of miles into space, reaches temperatures of over two million degrees. How could an astronaut fly near a two-million-degree region and not instantly vaporize? The answer lies in density. The corona is so extraordinarily thin—billions of times less dense than Earth's air—that even fast-moving particles rarely collide with a spacecraft. Temperature measures particle speed, while heat transfer depends on how many particles actually hit you."
     },
     {
-      "chapter": "The Echo of the Big Bang",
+      "chapter": "4. The Echo of the Big Bang",
       "query": "cosmic microwave background planck space",
       "media_type": "image",
       "narration": "Travel far beyond the orbits of Neptune and Pluto, out into the vast stretches between stars and galaxies, and even starlight fades to faint pinpricks. Yet space never reaches absolute zero, the theoretical floor where all atomic motion ceases. Every cubic centimeter of the universe is still bathed in the Cosmic Microwave Background—the stretched, cooled afterglow of the universe's fiery birth nearly fourteen billion years ago. Over billions of years of cosmic expansion, that ancient light cooled from thousands of degrees down to a whisper of microwave energy at minus four hundred and fifty-four point eight degrees Fahrenheit, setting the baseline chill of the cosmos."
     },
     {
-      "chapter": "Keeping Astronauts Warm and Cool",
+      "chapter": "4. The Echo of the Big Bang",
       "query": "astronaut spacewalk earth background nasa",
       "media_type": "image",
       "narration": "For engineers designing spacesuits and orbital habitats, the challenge in space is often not staying warm—it is getting rid of heat. Inside a sealed, insulated spacesuit, a working astronaut's body generates warmth just like a furnace. With no surrounding air to carry that sweat and body heat away, an astronaut would quickly overheat without help. Modern spacesuits weave miles of thin water-filled tubing directly against the skin, circulating chilled water to absorb body heat and carry it to a porous plate on the backpack, where tiny amounts of water sublimate into the vacuum, carrying excess warmth into the void."
     },
     {
-      "chapter": "Drifting Through the Quiet Dark",
+      "chapter": "4. The Echo of the Big Bang",
       "query": "deep space nebula stars hubble",
       "media_type": "image",
       "narration": "When we step back and look at the night sky, the coldness of space stops feeling harsh and begins to feel serene. The Sun pours unimaginable energy outward every millisecond, yet the emptiness around it remains calm, dark, and unbothered. Heat belongs to matter—to planets, oceans, atmospheres, and living things gathered together in rare pockets of warmth. Between those islands of light, the universe rests in a stillness nearly fourteen billion years in the making. Take a slow breath, let your shoulders soften, and let the quiet scale of the cosmos carry you gently toward sleep."
     },
     {
-      "chapter": "Space Is Not Empty—Just Unimaginably Thin",
+      "chapter": "4. The Echo of the Big Bang",
       "query": "deep space stars nebula",
       "media_type": "video",
       "narration": "When we call space a vacuum, we mean it is far emptier than anything humans can easily manufacture on Earth, though not mathematically empty. Even between planets, each cubic centimeter holds a handful of stray protons and electrons streaming outward in the solar wind. Yet compared to the twenty-five quintillion molecules packed inside every cubic centimeter of air in your bedroom, interplanetary space is too sparse to carry warmth by touch."
     },
     {
-      "chapter": "Why Sunlight Burns Brighter Above the Atmosphere",
+      "chapter": "4. The Echo of the Big Bang",
       "query": "earth atmosphere sun orbit",
       "media_type": "video",
       "narration": "Step outside Earth's protective blanket of air and sunlight changes character immediately. On Earth, oxygen and nitrogen scatter blue light across the sky and absorb harsh ultraviolet rays. In orbit, without air to soften or diffuse it, sunlight hits astronauts' helmets like a laser beam—nearly thirty-five percent stronger than noon at the equator—turning white spacesuits dazzlingly bright against pitch-black sky."
     },
     {
-      "chapter": "The Moon's Extreme Day-to-Night Swing",
+      "chapter": "5. The Moon's Extreme Day-to-Night Swing",
       "query": "moon surface craters apollo",
       "media_type": "image",
       "narration": "Our own Moon proves dramatically that sunlight alone cannot keep a world warm without air. Because a lunar day lasts two Earth weeks, the Sun beats relentlessly onto bare gray dust until midday temperatures soar past two hundred and fifty degrees Fahrenheit. Then, the instant sunset arrives, heat radiates straight back into space with nothing to hold it, plunging lunar midnight below minus two hundred and eighty degrees Fahrenheit."
     },
     {
-      "chapter": "Why Cold Welds Metal Together in Vacuum",
+      "chapter": "5. The Moon's Extreme Day-to-Night Swing",
       "query": "space station metal hull",
       "media_type": "video",
       "narration": "Cold in space also creates a bizarre engineering quirk called cold welding. On Earth, metal parts stay covered in a microscopic layer of oxidized air molecules that keeps them from fusing when they touch. In the clean vacuum of space, if two bare pieces of identical metal press together without special coatings, their atoms can bond permanently into a single solid piece—something spacecraft designers guard against carefully."
     },
     {
-      "chapter": "How James Webb Hides Behind a Five-Layer Sunshield",
+      "chapter": "5. The Moon's Extreme Day-to-Night Swing",
       "query": "james webb space telescope",
       "media_type": "image",
       "narration": "Few machines illustrate the contrast between solar heat and deep-space cold better than the James Webb Space Telescope. To detect faint infrared light from the earliest galaxies, Webb's gold mirrors must stay chilled near minus three hundred and eighty-eight degrees Fahrenheit. Engineers built a tennis-court-sized, five-layer Kapton sunshield that faces the Sun at boiling temperatures while keeping the telescope's shadow side frozen in deep cosmic chill."
     },
     {
-      "chapter": "The Boomerang Nebula: Colder Than the Big Bang Echo",
+      "chapter": "5. The Moon's Extreme Day-to-Night Swing",
       "query": "boomerang nebula hubble",
       "media_type": "image",
       "narration": "While almost all of empty space sits near minus four hundred and fifty-four point eight degrees Fahrenheit, astronomers found one eerie place that is even colder. Five thousand light-years away, the Boomerang Nebula is a dying star blasting gas outward at three hundred thousand miles per hour. Just as compressed air cools when sprayed from an aerosol can, that rapidly expanding gas chills itself down to minus four hundred and fifty-eight degrees Fahrenheit—just one degree above absolute zero."
     },
     {
-      "chapter": "How Stars Heat Giant Clouds of Cosmic Dust",
+      "chapter": "5. The Moon's Extreme Day-to-Night Swing",
       "query": "orion nebula stars space",
       "media_type": "video",
       "narration": "In star-forming nurseries like the Orion Nebula, ultraviolet light from newborn giant stars carves vast glowing caverns through cold molecular clouds. Dust grains absorb starlight and gently re-radiate it as soft infrared warmth, creating pockets where complex organic molecules freeze onto icy grains and slowly seed future planets and oceans."
     },
     {
-      "chapter": "Why Radiators Point Edge-On to the Sun",
+      "chapter": "6. Why Radiators Point Edge-On to the Sun",
       "query": "iss solar panels radiator",
       "media_type": "video",
       "narration": "Look closely at photos of the International Space Station and you will notice two different kinds of large white wings. The golden panels are solar arrays harvesting electricity, while the bright white panels angled sideways are thermal radiators. Inside the station, computers, lights, and astronauts generate constant warmth; the radiators pump ammonia through loops to beam that excess heat safely out into the dark."
     },
     {
-      "chapter": "Cryogenic Propellants Boiling in Sunlight",
+      "chapter": "6. Why Radiators Point Edge-On to the Sun",
       "query": "rocket launch liquid fuel",
       "media_type": "video",
       "narration": "Keeping rocket fuel cold in space is a delicate balancing act. Liquid oxygen and liquid hydrogen must remain hundreds of degrees below zero to stay compact inside fuel tanks, yet sunlight hitting the outside of a spacecraft slowly warms the metal walls. Mission planners often paint tanks gleaming white or slowly spin a spacecraft—a gentle maneuver nicknamed the barbecue roll—so one side never bakes too long."
     },
     {
-      "chapter": "Why Frozen Comets Grow Tails Only Near the Sun",
+      "chapter": "6. Why Radiators Point Edge-On to the Sun",
       "query": "comet tail stars space",
       "media_type": "image",
       "narration": "Out in the dark Oort Cloud and Kuiper Belt, comets sleep for millions of years as frozen, pitch-dark icebergs colder than liquid nitrogen. Only when gravity nudges one inward toward the Sun does solar radiation warm its icy crust enough to sublimate frozen water, carbon dioxide, and methane straight into glowing gas—unfurling twin tails stretching millions of miles across the sky."
     },
     {
-      "chapter": "Earth's Night Side Cooling Gently Until Dawn",
+      "chapter": "6. Why Radiators Point Edge-On to the Sun",
       "query": "earth night aurora space",
       "media_type": "video",
       "narration": "Every evening when your town turns away from the Sun, Earth quietly performs the same radiative cooling dance on a gentle scale. Soil, rooftops, and oceans release daytime infrared warmth upward toward the stars, while water vapor and clouds act like a soft quilt slowing the chill so mornings stay livable rather than freezing solid."
     },
     {
-      "chapter": "Resting Warm Beneath a Blanket of Air",
+      "chapter": "6. Why Radiators Point Edge-On to the Sun",
       "query": "night sky stars forest calm",
       "media_type": "video",
       "narration": "Tonight, as you pull a blanket over your shoulders, remember that Earth's thin sky is doing the exact same thing for eight billion people at once—catching sunlight by day and cradling warmth through the night while the silent vacuum rests peacefully just sixty miles overhead. Close your eyes and let the quiet night carry you to sleep."
     },
     {
-      "chapter": "Why Stars Look Crisp and Unblinking From Deep Space",
+      "chapter": "7. Why Stars Look Crisp and Unblinking From Deep Space",
       "query": "hubble deep field galaxies",
       "media_type": "image",
       "narration": "On Earth, stars twinkle romantically because pockets of warm and cool air bend starlight as it passes overhead. Step into the cold vacuum of space, and every star shines with steady, unwavering clarity—pinpoints of ancient light crossing trillions of miles without a single ripple of air to blur them."
     },
     {
-      "chapter": "How Spacesuits Balance Freezing Shadow and Blazing Sun",
+      "chapter": "7. Why Stars Look Crisp and Unblinking From Deep Space",
       "query": "astronaut helmet visor space",
       "media_type": "image",
       "narration": "When an astronaut steps outside the airlock, the sunlit front of their white suit can warm past two hundred degrees Fahrenheit while their gloved fingers in shadow drop below minus two hundred. Multi-layer aluminized Mylar blankets reflect solar heat outward while keeping gentle body warmth cradled safely inside."
     },
     {
-      "chapter": "Sleeping Soundly Under Earth's Protective Roof",
+      "chapter": "7. Why Stars Look Crisp and Unblinking From Deep Space",
       "query": "night sky stars mountains",
       "media_type": "video",
       "narration": "Every breath you take tonight is warmed and cushioned by an invisible atmosphere sixty miles deep. Outside that quiet shield, the cosmos rests in timeless, peaceful chill. Let your breathing slow and drift effortlessly toward sleep."
     },
     {
-      "chapter": "Why Black Paint and Gold Foil Protect Spacecraft",
+      "chapter": "7. Why Stars Look Crisp and Unblinking From Deep Space",
       "query": "james webb gold mirror",
       "media_type": "image",
       "narration": "Walk through any spacecraft assembly cleanroom and you will notice two signature colors: gleaming gold foil and matte white thermal paint. Gold reflects harsh infrared heat away from delicate instruments, while specialized white coatings radiate internal warmth into space without absorbing much sunlight—allowing engineers to control spacecraft temperatures passively with zero moving parts."
     },
     {
-      "chapter": "How Deep Space Telescopes Cool Without Liquid Helium",
+      "chapter": "7. Why Stars Look Crisp and Unblinking From Deep Space",
       "query": "deep space infrared nebula",
       "media_type": "video",
       "narration": "Older infrared space telescopes like Spitzer had to carry tanks of liquid helium to stay near absolute zero, meaning their missions ended the moment the coolant boiled dry. Modern observatories like James Webb pair passive sunshields with closed-cycle cryocoolers that circulate chilled helium gas continuously, letting humanity peer into the cold early universe for decades."
     },
     {
-      "chapter": "The Gentle Contrast Between Home and the Void",
+      "chapter": "8. The Gentle Contrast Between Home and the Void",
       "query": "earth night city lights space",
       "media_type": "video",
       "narration": "Sixty miles above your pillow, temperatures swing wildly between blistering sunlight and deep cosmic chill, yet down here Earth's oceans and winds smooth every extreme into a mild, breathable night. Take a slow, unhurried breath and enjoy the quiet warmth of home."
     },
     {
-      "chapter": "Why Comets Carry Both Freezing Ice and Hot Gas",
+      "chapter": "8. The Gentle Contrast Between Home and the Void",
       "query": "comet space stars",
       "media_type": "image",
       "narration": "When a frozen comet swings close to the Sun, its dark crust warms rapidly in direct sunlight while its shaded interior stays colder than liquid nitrogen just a few meters beneath the surface. Jets of steam and carbon monoxide burst cleanly out of sunlit fractures, painting delicate glowing tails across freezing vacuum."
     },
     {
-      "chapter": "How Earth's Oceans Act as a Planetary Battery",
+      "chapter": "8. The Gentle Contrast Between Home and the Void",
       "query": "ocean waves blue aerial",
       "media_type": "video",
       "narration": "Liquid water holds heat remarkably well—far better than dry rock or thin air. Earth's oceans absorb enormous solar warmth all summer and release it gently through autumn and winter nights, preventing our planet from suffering the violent two-hundred-degree swings seen on airless worlds like the Moon and Mercury."
     },
     {
-      "chapter": "Settling Into Gentle Nighttime Comfort",
+      "chapter": "8. The Gentle Contrast Between Home and the Void",
       "query": "night ocean stars calm",
       "media_type": "video",
       "narration": "While outer space holds its quiet minus four-hundred-and-fifty-four-degree chill miles overhead, Earth keeps your corner of the night soft, steady, and comfortable. Close your eyes and drift easily into rest."
     },
     {
-      "chapter": "10. Quiet Sunlight Crossing the Void",
+      "chapter": "8. The Gentle Contrast Between Home and the Void",
       "query": "stars cosmos",
       "media_type": "video",
       "narration": "Every ray of warmth touching Earth today crossed one hundred and fifty million kilometers of silent, freezing emptiness—carrying energy peacefully from our Sun straight to our living world."
