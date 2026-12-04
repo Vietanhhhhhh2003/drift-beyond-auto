@@ -494,7 +494,7 @@ def render_scene_clip(
     else:
         zp = _camera_expr(motion_idx, frames)
         video_chain = (
-            f"[0:v]scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,"
+            f"[0:v]scale=2160:1215:force_original_aspect_ratio=increase,crop=2160:1215,"
             f"{zp},"
             f"{grade},vignette=PI/6{edge_suffix}[vbg]"
         )
@@ -569,7 +569,8 @@ def render_scene_clip(
         "-map", "[aout]",
         "-t", f"{duration:.3f}",
         "-c:v", "libx264",
-        "-preset", "veryfast",
+        "-preset", "ultrafast",
+        "-crf", "18",
         "-pix_fmt", "yuv420p",
         "-c:a", "aac",
         "-b:a", "192k",
@@ -618,7 +619,7 @@ def merge_clips_with_xfade(
             *cmd,
             "-filter_complex", ";".join(v_chains + a_chains),
             "-map", "[vout]", "-map", "[aout]",
-            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k",
             str(dest),
         ])
@@ -792,7 +793,7 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
             "-filter_complex", f"[0:v]subtitles='{srt_escaped}':force_style='{sub_style}'[vsub];{audio_filter}",
             "-map", "[vsub]",
             "-map", "[aout]",
-            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "superfast", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k",
             str(final_mp4),
         ])
