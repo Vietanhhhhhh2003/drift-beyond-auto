@@ -97,7 +97,12 @@
       "chapter": "2. How Humans Adapted Submarines and Capsules",
       "query": "deep ocean",
       "media_type": "video",
-      "narration": "In outer space, no air means total silence—not even an exploding star makes a sound you could hear with your ears. Deep underwater, every cracking glacier, whale song, and shifting rock echoes for hundreds of kilometers."
+      "narration": "Across the near vacuum of space, a sound wave has almost nothing to travel through. In the ocean, a hydrophone can pick up events far beyond sight. Listen to the Bloop, recorded in the Pacific by NOAA in nineteen ninety-seven. This playback is sped up sixteen times so we can hear it.",
+      "audio_sample": {
+        "file": "audio_samples/bloop.flac",
+        "label": "The Bloop, NOAA hydrophone recording (16× playback)",
+        "source": "NOAA Pacific Marine Environmental Laboratory — https://pmel.noaa.gov/acoustics/sounds/bloop.html"
+      }
     },
     {
       "chapter": "2. How Humans Adapted Submarines and Capsules",

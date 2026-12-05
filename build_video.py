@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import random
 import re
@@ -26,6 +27,7 @@ SCENE_PAUSE_SEC = 0.7
 CHAPTER_PAUSE_SEC = 1.5
 XFADE_SEC = 0.55
 XFADE_SEC = 0.5
+SAMPLE_GAP_SEC = 0.25
 
 
 def run_cmd(cmd: list[str]) -> subprocess.CompletedProcess[str]:
@@ -642,6 +644,24 @@ def merge_clips_with_xfade(
     _merge_batch(chunk_paths, chunk_durs, out_mp4)
 
 
+def append_audio_sample(
+    ffmpeg_exe: str, narration_path: Path, sample_path: Path, output_path: Path, sample_duration: float
+) -> None:
+    fade_duration = min(0.2, sample_duration / 2)
+    gap_ms = round(SAMPLE_GAP_SEC * 1000)
+    stereo = "aformat=sample_rates=44100:channel_layouts=stereo"
+    run_cmd([
+        ffmpeg_exe, "-y", "-i", str(narration_path), "-i", str(sample_path),
+        "-filter_complex",
+        f"[0:a]{stereo}[speech];"
+        f"[1:a]loudnorm=I=-25:TP=-4:LRA=7,{stereo},"
+        f"afade=t=in:d={fade_duration:.3f},"
+        f"afade=t=out:st={sample_duration - fade_duration:.3f}:d={fade_duration:.3f},"
+        f"adelay={gap_ms}:all=1[sample];[speech][sample]concat=n=2:v=0:a=1[out]",
+        "-map", "[out]", "-c:a", "pcm_s16le", str(output_path),
+    ])
+
+
 def format_yt_timestamp(seconds: float) -> str:
     total = int(seconds)
     m, s = divmod(total, 60)
@@ -696,12 +716,21 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
     srt_last_end = 0.0
     current_offset = 0.0
     chapters_meta: list[str] = []
+    sample_credits: list[str] = []
     last_chapter = None
 
     for idx, scene in enumerate(scenes, start=1):
         mp3_path = work_dir / f"scene_{idx:02d}.mp3"
         srt_path = work_dir / f"scene_{idx:02d}.srt"
         clip_path = work_dir / f"scene_{idx:02d}.mp4"
+        audio_sample = scene.get("audio_sample")
+        if audio_sample:
+            sample_path = Path(__file__).resolve().parent / audio_sample["file"]
+            sample_hash = hashlib.sha256(sample_path.read_bytes())
+            sample_hash.update(json.dumps([scene["narration"], voice, rate]).encode("utf-8"))
+            sample_duration = get_media_duration(ffmpeg_exe, sample_path)
+            clip_path = work_dir / f"scene_{idx:02d}_sample_{sample_hash.hexdigest()[:12]}.mp4"
+            sample_credits.append(f'{audio_sample["label"]}: {audio_sample["source"]}')
 
         chapter = scene.get("chapter")
         overlay_png = None
@@ -719,6 +748,11 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
         else:
             asyncio.run(synthesize_tts(scene["narration"], voice, rate, mp3_path, srt_path))
             speech_dur = get_media_duration(ffmpeg_exe, mp3_path)
+            audio_path = mp3_path
+            if audio_sample:
+                audio_path = clip_path.with_suffix(".wav")
+                append_audio_sample(ffmpeg_exe, mp3_path, sample_path, audio_path, sample_duration)
+                speech_dur = get_media_duration(ffmpeg_exe, audio_path)
             scene_dur = speech_dur + pause_sec
 
             media_path, resolved_type = fetch_nasa_media(
@@ -747,7 +781,7 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
                 ffmpeg_exe=ffmpeg_exe,
                 media_path=media_path,
                 media_type=resolved_type,
-                audio_path=mp3_path,
+                audio_path=audio_path,
                 stardust_mp4=stardust_mp4,
                 mascot_mov=mascot_mov,
                 watermark_png=watermark_png,
@@ -763,12 +797,21 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
                 is_first=(idx == 1),
                 is_last=(idx == len(scenes)),
             )
+            if audio_sample:
+                scene_dur = get_media_duration(ffmpeg_exe, clip_path)
         scene_clips.append(clip_path)
         scene_durations.append(scene_dur)
 
-        blocks, srt_idx, srt_last_end = shift_srt_entries(
-            srt_path.read_text(encoding="utf-8"), current_offset, srt_idx, prev_end=srt_last_end
-        )
+        scene_srt = srt_path.read_text(encoding="utf-8")
+        if audio_sample:
+            sample_start = get_media_duration(ffmpeg_exe, mp3_path) + SAMPLE_GAP_SEC
+            sample_end = sample_start + sample_duration
+            scene_srt = (
+                f"{scene_srt.rstrip()}\n\n0\n"
+                f"{_format_srt_time(sample_start)} --> {_format_srt_time(sample_end)}\n"
+                f'[{audio_sample["label"]}]\n'
+            )
+        blocks, srt_idx, srt_last_end = shift_srt_entries(scene_srt, current_offset, srt_idx, prev_end=srt_last_end)
         all_srt_blocks.extend(blocks)
         current_offset += scene_dur - (XFADE_SEC if idx < len(scenes) else 0.0)
 
@@ -819,6 +862,8 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
         f"{hashtags}"
     )
     combined_desc = f"{base_desc}\n\n{learner_note}".strip()
+    if sample_credits:
+        combined_desc += "\n\nAudio excerpts\n" + "\n".join(dict.fromkeys(sample_credits))
 
     meta_txt = out_dir / f"{slug}_youtube_meta.txt"
     meta_txt.write_text(

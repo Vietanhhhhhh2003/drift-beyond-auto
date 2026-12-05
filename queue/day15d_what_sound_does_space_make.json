@@ -67,7 +67,12 @@
       "chapter": "2. Listening to Gravitational Waves",
       "query": "titan saturn",
       "media_type": "video",
-      "narration": "On worlds with thick air—like Venus, Mars, and Saturn's moon Titan—real sound waves actually travel. NASA's Perseverance rover even carried microphones to Mars, recording the soft, thin whisper of Martian wind and the quiet crunch of rover wheels on red gravel."
+      "narration": "Even a thin atmosphere can carry sound. Perseverance took microphones to Mars and captured both the wind and the sound of the rover driving. Here's a short recording from its SuperCam microphone, made the day after landing. The mast was still folded, so listen for a faint, muffled gust.",
+      "audio_sample": {
+        "file": "audio_samples/mars_supercam_sol001.flac",
+        "label": "Mars wind, recorded by Perseverance",
+        "source": "NASA/JPL-Caltech/LANL/CNES/CNRS/ISAE-Supaero — https://science.nasa.gov/resource/first-audio-recording-of-sounds-on-mars/"
+      }
     },
     {
       "chapter": "2. Listening to Gravitational Waves",
