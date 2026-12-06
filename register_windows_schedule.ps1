@@ -1,6 +1,17 @@
-# Run this once in PowerShell to schedule silent daily auto-upload at 11:05 AM
-$Action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command `"& 'D:\yt-space-auto\run_daily.bat'`""
-$Trigger = New-ScheduledTaskTrigger -Daily -At 11:05AM
-$Settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2)
-Register-ScheduledTask -TaskName "DriftBeyond_DailyAuto" -Action $Action -Trigger $Trigger -Settings $Settings -Force
-Write-Host "Silent scheduled task 'DriftBeyond_DailyAuto' registered for 11:05 AM daily!"
+$ErrorActionPreference = 'Stop'
+
+$gh = (Get-Command gh.exe -ErrorAction Stop).Source
+$script = Join-Path $PSScriptRoot 'dispatch_daily_workflow.ps1'
+$arguments = '-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "{0}" -GitHubCli "{1}"' -f $script, $gh
+$action = New-ScheduledTaskAction -Execute (Join-Path $PSHOME 'powershell.exe') -Argument $arguments -WorkingDirectory $PSScriptRoot
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 5) -RestartInterval (New-TimeSpan -Minutes 10) -RestartCount 3 -MultipleInstances IgnoreNew
+$user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+$task = @{
+    TaskName = 'DriftBeyond_DailyAuto'
+    Action = $action
+    Trigger = New-ScheduledTaskTrigger -Daily -At '06:45'
+    Settings = $settings
+    Principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive
+    Description = 'Dispatch the daily GitHub workflow at 06:45 if GitHub has not run it.'
+}
+Register-ScheduledTask @task -Force
