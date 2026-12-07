@@ -8,7 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from check_queue_duplicates import check_episode_uniqueness
@@ -47,6 +47,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=base_dir / "output", help="Output folder.")
     parser.add_argument("--count", type=int, default=1, help="Number of queued episodes to process per run.")
     parser.add_argument("--privacy", choices=["private", "unlisted", "public"], default="public")
+    parser.add_argument("--publish-at", default="", help="Optional UTC ISO-8601 schedule time for first episode (e.g. 2026-12-08T02:30:00Z); increments +1 day per episode when --count > 1.")
     parser.add_argument("--keep-files", action="store_true", help="Do not delete rendered files after upload.")
     parser.add_argument("--dry-run", action="store_true", help="Show which episode would run without rendering/uploading.")
     args = parser.parse_args()
@@ -99,15 +100,26 @@ def main() -> None:
     pipeline = Path(__file__).parent / "run_pipeline.py"
     work_root = args.out.parent / "work"
 
-    for ep_path in batch:
+    base_pub_dt = (
+        datetime.fromisoformat(args.publish_at.replace("Z", "+00:00"))
+        if args.publish_at
+        else None
+    )
+
+    for idx, ep_path in enumerate(batch):
         ep_title = str(json.loads(ep_path.read_text(encoding="utf-8-sig")).get("title", "")).strip().lower()
         print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] Running pipeline for {ep_path.name}...")
-        proc = subprocess.run([
+        cmd = [
             py, "-u", str(pipeline),
             "--episode", str(ep_path),
             "--out", str(args.out),
             "--privacy", args.privacy,
-        ])
+        ]
+        if base_pub_dt is not None:
+            ep_pub = (base_pub_dt + timedelta(days=idx)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            cmd.extend(["--publish-at", ep_pub])
+            print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] Scheduled publishAt: {ep_pub}")
+        proc = subprocess.run(cmd)
         if proc.returncode != 0:
             raise SystemExit(f"Pipeline failed for {ep_path.name} (exit code {proc.returncode})")
 

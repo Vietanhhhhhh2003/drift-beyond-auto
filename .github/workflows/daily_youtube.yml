@@ -11,6 +11,10 @@ on:
         description: 'Skip the Vietnam calendar-day duplicate guard'
         type: boolean
         default: false
+      publish_at:
+        description: 'Optional UTC ISO-8601 schedule time (e.g. 2026-12-08T02:30:00Z) for pre-scheduled upload'
+        type: string
+        default: ''
 
 concurrency:
   group: daily-youtube-publish
@@ -53,7 +57,7 @@ jobs:
 
       - name: Check if today's episode was already published
         id: check_dup
-        if: inputs.force_run != true
+        if: inputs.force_run != true && inputs.publish_at == ''
         run: |
           python - <<'EOF'
           import os, re
@@ -91,8 +95,13 @@ jobs:
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
         run: |
-          python -u auto_daily.py --queue queue --out output --count 1 --privacy public
+          if [ -n "$PUBLISH_AT" ]; then
+            python -u auto_daily.py --queue queue --out output --count 1 --privacy private --publish-at "$PUBLISH_AT"
+          else
+            python -u auto_daily.py --queue queue --out output --count 1 --privacy public
+          fi
 
       - name: Auto-reply to unanswered viewer comments
         continue-on-error: true
