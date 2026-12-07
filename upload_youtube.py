@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import socket
+import threading
 from pathlib import Path
 
 from google.auth.transport.requests import Request
@@ -235,13 +237,26 @@ def main() -> None:
 
     if args.localize:
         from localize_yt import localize_youtube_video
-        localize_youtube_video(
-            youtube=youtube,
-            video_id=video_id,
-            title=title,
-            description=description,
-            srt_path=srt_path if srt_path.is_file() else None,
-        )
+
+        socket.setdefaulttimeout(60)
+
+        def _run_localize() -> None:
+            try:
+                localize_youtube_video(
+                    youtube=youtube,
+                    video_id=video_id,
+                    title=title,
+                    description=description,
+                    srt_path=srt_path if srt_path.is_file() else None,
+                )
+            except Exception as exc:
+                print(f"Localization skipped: {exc}")
+
+        loc_thread = threading.Thread(target=_run_localize, daemon=True)
+        loc_thread.start()
+        loc_thread.join(timeout=180)
+        if loc_thread.is_alive():
+            print("Localization timed out after 180s; continuing.")
 
 
 if __name__ == "__main__":
