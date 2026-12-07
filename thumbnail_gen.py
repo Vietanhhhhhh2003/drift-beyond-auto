@@ -49,23 +49,27 @@ def _wrap_all_lines(
 
 
 def _fit_headline(
-    draw: ImageDraw.ImageDraw, text: str, max_w: int = 780, max_lines: int = 3
+    draw: ImageDraw.ImageDraw, text: str, max_w: int = 760, max_lines: int = 2
 ) -> tuple[ImageFont.ImageFont | ImageFont.FreeTypeFont, list[str]]:
-    """Pick the largest font size where the entire headline fits within `max_lines` without cutting words."""
-    for size in (78, 70, 64, 58, 52, 46):
+    """Pick the largest font size where a punchy 2-5 word headline fits cleanly in 1-2 lines."""
+    for size in (104, 94, 84, 74, 66, 58):
         font = _load_font(size)
         lines = _wrap_all_lines(draw, text, font, max_w)
         if len(lines) <= max_lines:
             return font, lines
-    font = _load_font(44)
-    return font, _wrap_all_lines(draw, text, font, max_w)[:4]
+    font = _load_font(54)
+    return font, _wrap_all_lines(draw, text, font, max_w)[:3]
 
 
 def generate_thumbnail(episode_path: Path, out_dir: Path) -> Path:
     data = json.loads(episode_path.read_text(encoding="utf-8-sig"))
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", episode_path.stem).strip("_")
     channel_name = str(data.get("channel_name", "Drift Beyond")).strip()
-    thumb_text = data.get("thumbnail_text") or data["title"].split("(")[0].strip()
+    thumb_text = (
+        data.get("thumbnail_text")
+        or data.get("short_hook")
+        or data["title"].split("(")[0].strip()
+    )
 
     cache_dir = out_dir.parent / "assets_cache"
     bg_query = data.get("thumbnail_query") or data["scenes"][0]["query"]
@@ -80,64 +84,68 @@ def generate_thumbnail(episode_path: Path, out_dir: Path) -> Path:
         top = (nh - THUMB_H) // 2
         bg = resized.crop((left, top, left + THUMB_W, top + THUMB_H))
 
-    bg = ImageEnhance.Contrast(bg).enhance(1.18)
-    bg = ImageEnhance.Color(bg).enhance(1.15)
-    bg = bg.filter(ImageFilter.GaussianBlur(radius=2.0))
+    # Keep background crisp and vivid for mobile CTR (no blur)
+    bg = ImageEnhance.Contrast(bg).enhance(1.26)
+    bg = ImageEnhance.Color(bg).enhance(1.22)
     base = bg.convert("RGBA")
 
     # Left-to-right dark gradient for crisp text readability while keeping right side vivid
     grad = Image.new("RGBA", (THUMB_W, THUMB_H), (0, 0, 0, 0))
     gdraw = ImageDraw.Draw(grad)
     for x in range(THUMB_W):
-        ratio = max(0.0, 1.0 - x / (THUMB_W * 0.68))
-        alpha = int(195 * (ratio ** 1.35))
-        gdraw.line((x, 0, x, THUMB_H), fill=(5, 8, 18, alpha))
+        ratio = max(0.0, 1.0 - x / (THUMB_W * 0.64))
+        alpha = int(205 * (ratio ** 1.35))
+        gdraw.line((x, 0, x, THUMB_H), fill=(4, 7, 16, alpha))
     base = Image.alpha_composite(base, grad)
 
     draw = ImageDraw.Draw(base)
 
     # Top-left channel badge
     if channel_name:
-        badge_font = _load_font(28)
+        badge_font = _load_font(26)
         badge_text = channel_name.upper()
         bb = draw.textbbox((0, 0), badge_text, font=badge_font)
         bw, bh = bb[2] - bb[0], bb[3] - bb[1]
         draw.rounded_rectangle(
-            [56, 48, 56 + bw + 34, 48 + bh + 20],
+            [56, 48, 56 + bw + 34, 48 + bh + 18],
             radius=10,
-            fill=(15, 25, 48, 220),
-            outline=(100, 195, 255, 220),
+            fill=(12, 22, 44, 225),
+            outline=(100, 195, 255, 230),
             width=2,
         )
-        draw.text((73, 56), badge_text, font=badge_font, fill=(220, 240, 255, 255))
+        draw.text((73, 55), badge_text, font=badge_font, fill=(225, 242, 255, 255))
 
-    # Main bold headline on the left half (auto-sized so words are never cut off)
-    head_font, lines = _fit_headline(draw, thumb_text, max_w=780, max_lines=3)
-    y = 165
+    # Massive 1-2 line headline on the left with thick black stroke for mobile readability
+    head_font, lines = _fit_headline(draw, thumb_text, max_w=760, max_lines=2)
+    line_heights = [draw.textbbox((0, 0), ln, font=head_font)[3] - draw.textbbox((0, 0), ln, font=head_font)[1] for ln in lines]
+    total_h = sum(line_heights) + max(0, len(lines) - 1) * 20
+    y = max(160, (THUMB_H - total_h) // 2 - 15)
     for idx, line in enumerate(lines):
-        # Last line highlighted in bright amber/gold for CTR
-        color = (255, 208, 70, 255) if idx == len(lines) - 1 else (248, 250, 255, 255)
-        draw.text((61, y + 5), line, font=head_font, fill=(0, 0, 0, 230))
-        draw.text((56, y), line, font=head_font, fill=color)
-        bb = draw.textbbox((0, 0), line, font=head_font)
-        y += (bb[3] - bb[1]) + 20
+        color = (255, 212, 65, 255) if idx == len(lines) - 1 else (250, 252, 255, 255)
+        draw.text(
+            (56, y),
+            line,
+            font=head_font,
+            fill=color,
+            stroke_width=4,
+            stroke_fill=(5, 8, 18, 245),
+        )
+        y += line_heights[idx] + 20
 
-    # Short descriptive subtitle below headline (auto-sized so it fits cleanly in 2 lines)
-    sub_text = data.get("thumbnail_subtitle") or data.get("description", "").split(".")[0].strip()
-    if sub_text:
-        sub_font = _load_font(30)
-        sub_lines: list[str] = []
-        for s_size in (30, 26, 23, 20):
-            sub_font = _load_font(s_size)
-            sub_lines = _wrap_all_lines(draw, sub_text, sub_font, max_w=740, uppercase=False)
-            if len(sub_lines) <= 2:
-                break
-        y += 14
-        for sline in sub_lines[:2]:
-            draw.text((58, y + 2), sline, font=sub_font, fill=(0, 0, 0, 210))
-            draw.text((56, y), sline, font=sub_font, fill=(195, 222, 255, 245))
-            sb = draw.textbbox((0, 0), sline, font=sub_font)
-            y += (sb[3] - sb[1]) + 10
+    # Clean bottom-left accent pill (replaces cluttered multi-line subtitle)
+    pill_font = _load_font(24)
+    pill_text = "CALM DOCUMENTARY • SLEEP & STUDY"
+    pb = draw.textbbox((0, 0), pill_text, font=pill_font)
+    pw, ph = pb[2] - pb[0], pb[3] - pb[1]
+    py = THUMB_H - ph - 66
+    draw.rounded_rectangle(
+        [56, py, 56 + pw + 30, py + ph + 18],
+        radius=8,
+        fill=(10, 18, 36, 210),
+        outline=(255, 212, 65, 180),
+        width=2,
+    )
+    draw.text((71, py + 8), pill_text, font=pill_font, fill=(240, 246, 255, 255))
 
     # Subtle bottom-right mascot badge
     mx, my = THUMB_W - 125, THUMB_H - 135
