@@ -49,7 +49,7 @@ def create_watermark_png(work_dir: Path) -> Path:
     wfont = _load_font(20, bold=True)
     wtext = "DRIFT BEYOND"
     wbbox = wdraw.textbbox((0, 0), wtext, font=wfont)
-    wx = WIDTH - (wbbox[2] - bbbox[0]) - 36
+    wx = WIDTH - (wbbox[2] - wbbox[0]) - 36
     wdraw.text((wx, 28), wtext, font=wfont, fill=(210, 225, 248, 130))
     wm.save(wm_png, "PNG")
     return wm_png
