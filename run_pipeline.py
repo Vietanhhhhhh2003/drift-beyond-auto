@@ -26,7 +26,7 @@ def main() -> None:
     parser.add_argument("--skip-short", action="store_true", help="Skip generating 9:16 Shorts.")
     args = parser.parse_args()
 
-    long_mp4 = build_episode(args.episode, args.out)
+    long_mp4 = build_episode(args.episode, args.out, resume=True)
     generate_thumbnail(args.episode, args.out)
     short_mp4s: list[Path] = []
     if not args.skip_short and args.shorts_count > 0:

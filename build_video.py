@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 import random
 import re
 import shutil
 import subprocess
+import threading
 from pathlib import Path
 
 import edge_tts
@@ -28,6 +31,30 @@ CHAPTER_PAUSE_SEC = 1.5
 XFADE_SEC = 0.55
 XFADE_SEC = 0.5
 SAMPLE_GAP_SEC = 0.25
+
+
+_ENCODER_CACHE: dict[str, list[str]] = {}
+_ENCODER_LOCK = threading.Lock()
+
+
+def _get_fast_vcodec_args(ffmpeg_exe: str) -> list[str]:
+    """Use Intel QSV hardware encoding when available (e.g. Iris Xe), else libx264 ultrafast."""
+    with _ENCODER_LOCK:
+        if ffmpeg_exe in _ENCODER_CACHE:
+            return list(_ENCODER_CACHE[ffmpeg_exe])
+        proc = subprocess.run(
+            [ffmpeg_exe, "-y", "-f", "lavfi", "-i", "color=c=black:s=128x128:d=0.1", "-c:v", "h264_qsv", "-f", "null", "-"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        if proc.returncode == 0:
+            args = ["-c:v", "h264_qsv", "-preset", "veryfast", "-global_quality", "20", "-pix_fmt", "yuv420p"]
+        else:
+            args = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", "-pix_fmt", "yuv420p"]
+        _ENCODER_CACHE[ffmpeg_exe] = args
+        return list(args)
 
 
 def run_cmd(cmd: list[str]) -> subprocess.CompletedProcess[str]:
@@ -570,10 +597,7 @@ def render_scene_clip(
         "-map", current_v,
         "-map", "[aout]",
         "-t", f"{duration:.3f}",
-        "-c:v", "libx264",
-        "-preset", "ultrafast",
-        "-crf", "18",
-        "-pix_fmt", "yuv420p",
+        *_get_fast_vcodec_args(ffmpeg_exe),
         "-c:a", "aac",
         "-b:a", "192k",
         "-ar", "44100",
@@ -717,13 +741,15 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
     current_offset = 0.0
     chapters_meta: list[str] = []
     sample_credits: list[str] = []
+    scene_tasks: list[dict] = []
     last_chapter = None
-
     for idx, scene in enumerate(scenes, start=1):
         mp3_path = work_dir / f"scene_{idx:02d}.mp3"
         srt_path = work_dir / f"scene_{idx:02d}.srt"
         clip_path = work_dir / f"scene_{idx:02d}.mp4"
         audio_sample = scene.get("audio_sample")
+        sample_path = None
+        sample_duration = 0.0
         if audio_sample:
             sample_path = Path(__file__).resolve().parent / audio_sample["file"]
             sample_hash = hashlib.sha256(sample_path.read_bytes())
@@ -736,25 +762,59 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
         overlay_png = None
         is_chapter_start = bool(chapter and chapter != last_chapter)
         if is_chapter_start:
-            chapters_meta.append(f"{format_yt_timestamp(current_offset)} {chapter}")
             overlay_png = create_chapter_overlay(chapter, work_dir / f"overlay_{idx:02d}.png")
             last_chapter = chapter
 
         pause_sec = CHAPTER_PAUSE_SEC if (is_chapter_start and idx > 1) else SCENE_PAUSE_SEC
+        scene_tasks.append({
+            "idx": idx,
+            "scene": scene,
+            "mp3_path": mp3_path,
+            "srt_path": srt_path,
+            "clip_path": clip_path,
+            "audio_sample": audio_sample,
+            "sample_path": sample_path,
+            "sample_duration": sample_duration,
+            "chapter": chapter,
+            "overlay_png": overlay_png,
+            "is_chapter_start": is_chapter_start,
+            "pause_sec": pause_sec,
+        })
+
+    media_lock = threading.Lock()
+    print_lock = threading.Lock()
+    workers = max(2, min(4, os.cpu_count() or 2))
+
+    def _process_scene(task: dict) -> tuple[Path, float]:
+        idx = task["idx"]
+        scene = task["scene"]
+        mp3_path = task["mp3_path"]
+        srt_path = task["srt_path"]
+        clip_path = task["clip_path"]
+        audio_sample = task["audio_sample"]
+        sample_path = task["sample_path"]
+        sample_duration = task["sample_duration"]
+        chapter = task["chapter"]
+        overlay_png = task["overlay_png"]
+        is_chapter_start = task["is_chapter_start"]
+        pause_sec = task["pause_sec"]
 
         if resume and clip_path.is_file() and clip_path.stat().st_size > 10_000 and srt_path.is_file() and mp3_path.is_file():
             scene_dur = get_media_duration(ffmpeg_exe, clip_path)
-            print(f"[{idx}/{len(scenes)}] Reusing {clip_path.name} ({scene_dur:.1f}s)")
-        else:
-            asyncio.run(synthesize_tts(scene["narration"], voice, rate, mp3_path, srt_path))
-            speech_dur = get_media_duration(ffmpeg_exe, mp3_path)
-            audio_path = mp3_path
-            if audio_sample:
-                audio_path = clip_path.with_suffix(".wav")
-                append_audio_sample(ffmpeg_exe, mp3_path, sample_path, audio_path, sample_duration)
-                speech_dur = get_media_duration(ffmpeg_exe, audio_path)
-            scene_dur = speech_dur + pause_sec
+            with print_lock:
+                print(f"[{idx}/{len(scenes)}] Reusing {clip_path.name} ({scene_dur:.1f}s)")
+            return clip_path, scene_dur
 
+        asyncio.run(synthesize_tts(scene["narration"], voice, rate, mp3_path, srt_path))
+        speech_dur = get_media_duration(ffmpeg_exe, mp3_path)
+        audio_path = mp3_path
+        if audio_sample:
+            audio_path = clip_path.with_suffix(".wav")
+            append_audio_sample(ffmpeg_exe, mp3_path, sample_path, audio_path, sample_duration)
+            speech_dur = get_media_duration(ffmpeg_exe, audio_path)
+        scene_dur = speech_dur + pause_sec
+
+        with media_lock:
             media_path, resolved_type = fetch_nasa_media(
                 scene["query"],
                 scene.get("media_type", "video"),
@@ -762,43 +822,58 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
                 used_ids=used_nasa_ids,
                 record_usage=not bool(scene.get("is_outro")),
             )
+        with print_lock:
             print(f"[{idx}/{len(scenes)}] {chapter or scene['query']} ({resolved_type}: {media_path.name})")
 
-            cta_png = (
-                create_outro_cta_overlay(channel_name or "Drift Beyond", work_dir / f"cta_{idx:02d}.png")
-                if scene.get("is_outro")
-                else None
-            )
-            callout_txt = None if scene.get("is_outro") else extract_data_callout(scene["narration"])
-            callout_png = (
-                create_callout_overlay(callout_txt, work_dir / f"callout_{idx:02d}.png")
-                if callout_txt
-                else None
-            )
-            mascot_mode = "always" if (idx == 1 or scene.get("is_outro")) else ("intro" if is_chapter_start else "none")
+        cta_png = (
+            create_outro_cta_overlay(channel_name or "Drift Beyond", work_dir / f"cta_{idx:02d}.png")
+            if scene.get("is_outro")
+            else None
+        )
+        callout_txt = None if scene.get("is_outro") else extract_data_callout(scene["narration"])
+        callout_png = (
+            create_callout_overlay(callout_txt, work_dir / f"callout_{idx:02d}.png")
+            if callout_txt
+            else None
+        )
+        mascot_mode = "always" if (idx == 1 or scene.get("is_outro")) else ("intro" if is_chapter_start else "none")
 
-            render_scene_clip(
-                ffmpeg_exe=ffmpeg_exe,
-                media_path=media_path,
-                media_type=resolved_type,
-                audio_path=audio_path,
-                stardust_mp4=stardust_mp4,
-                mascot_mov=mascot_mov,
-                watermark_png=watermark_png,
-                cta_png=cta_png,
-                callout_png=callout_png,
-                duration=scene_dur,
-                motion_idx=idx - 1,
-                overlay_png=overlay_png,
-                out_mp4=clip_path,
-                theme=mascot_theme,
-                mascot_mode=mascot_mode,
-                pause_sec=pause_sec,
-                is_first=(idx == 1),
-                is_last=(idx == len(scenes)),
-            )
-            if audio_sample:
-                scene_dur = get_media_duration(ffmpeg_exe, clip_path)
+        render_scene_clip(
+            ffmpeg_exe=ffmpeg_exe,
+            media_path=media_path,
+            media_type=resolved_type,
+            audio_path=audio_path,
+            stardust_mp4=stardust_mp4,
+            mascot_mov=mascot_mov,
+            watermark_png=watermark_png,
+            cta_png=cta_png,
+            callout_png=callout_png,
+            duration=scene_dur,
+            motion_idx=idx - 1,
+            overlay_png=overlay_png,
+            out_mp4=clip_path,
+            theme=mascot_theme,
+            mascot_mode=mascot_mode,
+            pause_sec=pause_sec,
+            is_first=(idx == 1),
+            is_last=(idx == len(scenes)),
+        )
+        if audio_sample:
+            scene_dur = get_media_duration(ffmpeg_exe, clip_path)
+        return clip_path, scene_dur
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        rendered = list(pool.map(_process_scene, scene_tasks))
+
+    for task, (clip_path, scene_dur) in zip(scene_tasks, rendered):
+        idx = task["idx"]
+        srt_path = task["srt_path"]
+        mp3_path = task["mp3_path"]
+        audio_sample = task["audio_sample"]
+        sample_duration = task["sample_duration"]
+        if task["is_chapter_start"] and task["chapter"]:
+            chapters_meta.append(f"{format_yt_timestamp(current_offset)} {task['chapter']}")
+
         scene_clips.append(clip_path)
         scene_durations.append(scene_dur)
 

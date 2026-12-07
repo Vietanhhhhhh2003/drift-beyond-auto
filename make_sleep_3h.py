@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 from ambient_gen import generate_space_ambient
 from build_video import format_yt_timestamp, get_media_duration, run_cmd, synthesize_tts
 from mascot_gen import ensure_space_mascot
+from nasa_fetcher import fetch_nasa_media
 
 WIDTH = 1280
 HEIGHT = 720
@@ -41,90 +42,70 @@ def _clean_episode_title(raw_title: str) -> str:
     return title or raw_title.strip()
 
 
-def create_dim_animated_base(ffmpeg_exe: str, cache_dir: Path, work_dir: Path) -> Path:
-    """Render an 8-second seamlessly looping dim starfield + subtle mascot + DRIFT BEYOND watermark."""
-    frames_dir = work_dir / "_dim_frames"
-    if frames_dir.exists():
-        shutil.rmtree(frames_dir, ignore_errors=True)
-    frames_dir.mkdir(parents=True, exist_ok=True)
-
-    duration_sec = 8
-    total_frames = duration_sec * FPS
-    rng = random.Random(42)
-    # (x0, y0, vx, vy, radius, base_brightness, phase)
-    stars = [
-        (
-            rng.uniform(0, WIDTH),
-            rng.uniform(0, HEIGHT),
-            rng.uniform(-6.0, -1.5),
-            rng.uniform(-1.5, 1.5),
-            rng.choice((1, 1, 1, 2)),
-            rng.randint(35, 95),
-            rng.uniform(0, math.tau),
-        )
-        for _ in range(130)
-    ]
-
-    for idx in range(total_frames):
-        t = idx / FPS
-        # Subtle dark breathing background (eye-friendly for dark rooms)
-        pulse = 0.5 + 0.5 * math.sin(2.0 * math.pi * t / duration_sec)
-        bg = (2, int(3 + pulse * 2), int(8 + pulse * 4))
-        img = Image.new("RGB", (WIDTH, HEIGHT), bg)
-        draw = ImageDraw.Draw(img)
-
-        for x0, y0, vx, vy, r, base_b, phase in stars:
-            # Seamless 8s wrap-around drift
-            x = (x0 + vx * t) % WIDTH
-            y = (y0 + vy * t) % HEIGHT
-            twinkle = 0.72 + 0.28 * math.sin(2.0 * math.pi * t / duration_sec + phase)
-            b = int(base_b * twinkle)
-            color = (b, b, min(125, b + 18))
-            if r == 1:
-                draw.point((int(x), int(y)), fill=color)
-            else:
-                draw.ellipse((x - 1, y - 1, x + 1, y + 1), fill=color)
-
-        img.save(frames_dir / f"f_{idx:04d}.png", "PNG")
-
-    raw_base = work_dir / "dim_stars_loop.mp4"
-    run_cmd([
-        ffmpeg_exe, "-y",
-        "-framerate", str(FPS),
-        "-i", str(frames_dir / "f_%04d.png"),
-        "-c:v", "libx264", "-preset", "ultrafast", "-g", str(FPS), "-pix_fmt", "yuv420p",
-        str(raw_base),
-    ])
-    shutil.rmtree(frames_dir, ignore_errors=True)
-
-    # Overlay dimmed animated mascot (bottom-right) and subtle DRIFT BEYOND watermark (top-right)
-    mascot_mov = ensure_space_mascot(ffmpeg_exe, cache_dir, theme="space")
+def create_watermark_png(work_dir: Path) -> Path:
     wm_png = work_dir / "sleep_watermark.png"
     wm = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     wdraw = ImageDraw.Draw(wm)
     wfont = _load_font(20, bold=True)
     wtext = "DRIFT BEYOND"
     wbbox = wdraw.textbbox((0, 0), wtext, font=wfont)
-    wx = WIDTH - (wbbox[2] - wbbox[0]) - 36
-    wdraw.text((wx, 28), wtext, font=wfont, fill=(180, 205, 240, 105))
+    wx = WIDTH - (wbbox[2] - bbbox[0]) - 36
+    wdraw.text((wx, 28), wtext, font=wfont, fill=(210, 225, 248, 130))
     wm.save(wm_png, "PNG")
+    return wm_png
 
-    branded_base = work_dir / "dim_branded_loop.mp4"
+
+def create_part_visual_loop(
+    ffmpeg_exe: str,
+    media_path: Path,
+    resolved_type: str,
+    mascot_mov: Path,
+    wm_png: Path,
+    overlay_png: Path,
+    out_mp4: Path,
+) -> Path:
+    """Render a 16-second eye-friendly dimmed animated space/ocean loop with mascot, watermark & part card."""
+    half_sec = 8
+    half_frames = half_sec * FPS
+
+    if resolved_type == "video":
+        bg_chain = (
+            f"[0:v]trim=duration={half_sec},setpts=PTS-STARTPTS,"
+            f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},fps={FPS},"
+            "eq=brightness=-0.20:contrast=0.92:saturation=0.85,vignette=PI/6,split[fwd][rev_in];"
+            "[rev_in]reverse,setpts=PTS-STARTPTS[rev];"
+            "[fwd][rev]concat=n=2:v=1:a=0[bg]"
+        )
+        input_args = ["-stream_loop", "-1", "-i", str(media_path)]
+    else:
+        bg_chain = (
+            f"[0:v]scale=1600:900:force_original_aspect_ratio=increase,crop=1600:900,"
+            f"zoompan=z='min(zoom+0.0018,1.15)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={half_frames}:s={WIDTH}x{HEIGHT}:fps={FPS},"
+            "eq=brightness=-0.20:contrast=0.92:saturation=0.85,vignette=PI/6,split[fwd][rev_in];"
+            "[rev_in]reverse,setpts=PTS-STARTPTS[rev];"
+            "[fwd][rev]concat=n=2:v=1:a=0[bg]"
+        )
+        input_args = ["-loop", "1", "-i", str(media_path)]
+
     run_cmd([
         ffmpeg_exe, "-y",
-        "-i", str(raw_base),
+        *input_args,
         "-stream_loop", "-1", "-i", str(mascot_mov),
         "-loop", "1", "-i", str(wm_png),
+        "-loop", "1", "-i", str(overlay_png),
         "-filter_complex",
-        f"[1:v]fps={FPS},scale=130:-1,colorchannelmixer=rr=0.65:gg=0.68:bb=0.75:aa=0.55[mas];"
-        "[0:v][mas]overlay=x='W-w-22':y='H-h-20+4*sin(t*0.785)':shortest=1[v1];"
-        "[v1][2:v]overlay=0:0:shortest=1[vout]",
+        f"{bg_chain};"
+        f"[1:v]fps={FPS},scale=135:-1,colorchannelmixer=rr=0.72:gg=0.76:bb=0.82:aa=0.68[mas];"
+        "[bg][mas]overlay=x='W-w-22':y='H-h-20+4*sin(t*0.785)':shortest=1[v1];"
+        "[v1][2:v]overlay=0:0:shortest=1[v2];"
+        "[v2][3:v]overlay=0:0:shortest=1[vout]",
         "-map", "[vout]",
-        "-t", f"{duration_sec:.2f}",
-        "-c:v", "libx264", "-preset", "ultrafast", "-g", str(FPS), "-crf", "26", "-pix_fmt", "yuv420p",
-        str(branded_base),
+        "-t", f"{half_sec * 2:.2f}",
+        "-c:v", "libx264", "-preset", "ultrafast", "-g", str(FPS), "-crf", "24", "-pix_fmt", "yuv420p",
+        str(out_mp4),
     ])
-    return branded_base
+    return out_mp4
+
 
 
 def create_part_overlay_png(part_num: int, total_parts: int, title: str, next_title: str | None, out_png: Path) -> Path:
@@ -176,23 +157,28 @@ def build_sleep_3h(out_mp4: Path, hours: float = 3.0) -> Path:
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
 
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    branded_loop = create_dim_animated_base(ffmpeg_exe, cache_dir, work)
+    mascot_mov = ensure_space_mascot(ffmpeg_exe, cache_dir, theme="space")
+    wm_png = create_watermark_png(work)
 
     target_dur = hours * 3600.0
     # Collect episode audio parts until we cover target_dur (reusing from start if needed)
     raw_episodes = [json.loads(f.read_text(encoding="utf-8-sig")) for f in done_files]
-    episodes: list[tuple[str, list[str]]] = [
-        (_clean_episode_title(d.get("title", f"Episode {i}")), [sc["narration"] for sc in d.get("scenes", []) if sc.get("narration")])
+    episodes: list[tuple[str, str, list[str]]] = [
+        (
+            _clean_episode_title(d.get("title", f"Episode {i}")),
+            next((sc.get("query", "") for sc in d.get("scenes", []) if not sc.get("is_outro") and sc.get("query")), "deep space nebula"),
+            [sc["narration"] for sc in d.get("scenes", []) if sc.get("narration")],
+        )
         for i, d in enumerate(raw_episodes, start=1)
     ]
-    episodes = [(t, n) for t, n in episodes if n]
+    episodes = [(t, q, n) for t, q, n in episodes if n]
     if not episodes:
         raise RuntimeError("No episode narrations found in queue/done or queue.")
 
     # Synthesize each unique episode voice track once
-    ep_voices: list[tuple[str, Path, float]] = []
+    ep_voices: list[tuple[str, str, Path, float]] = []
     total_unique_dur = 0.0
-    for idx, (ep_title, narrations) in enumerate(episodes, start=1):
+    for idx, (ep_title, part_query, narrations) in enumerate(episodes, start=1):
         print(f"[TTS {idx}/{len(episodes)}] {ep_title} ({len(narrations)} scenes)")
         speech_mp3s: list[Path] = []
         for s_idx, text in enumerate(narrations, start=1):
@@ -207,47 +193,52 @@ def build_sleep_3h(out_mp4: Path, hours: float = 3.0) -> Path:
         ep_voice = work / f"ep{idx:02d}_voice.mp3"
         run_cmd([ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(ep_voice)])
         dur = get_media_duration(ffmpeg_exe, ep_voice)
-        ep_voices.append((ep_title, ep_voice, dur))
+        ep_voices.append((ep_title, part_query, ep_voice, dur))
         total_unique_dur += dur
         if total_unique_dur >= target_dur:
             break
 
     # Build scheduled playlist covering target_dur
-    scheduled: list[tuple[str, Path, float]] = []
+    scheduled: list[tuple[str, str, Path, float]] = []
     acc_dur = 0.0
     ep_cursor = 0
     while acc_dur < target_dur - 1.0:
-        ep_title, ep_voice, dur = ep_voices[ep_cursor % len(ep_voices)]
+        ep_title, part_query, ep_voice, dur = ep_voices[ep_cursor % len(ep_voices)]
         remaining = target_dur - acc_dur
         use_dur = min(dur, remaining)
-        scheduled.append((ep_title, ep_voice, use_dur))
+        scheduled.append((ep_title, part_query, ep_voice, use_dur))
         acc_dur += use_dur
         ep_cursor += 1
 
-    max_part_dur = max(d for _, _, d in scheduled)
+    max_part_dur = max(d for _, _, _, d in scheduled)
     ambient_wav = generate_space_ambient(work / "ambient.wav", max_part_dur + 2.0)
 
     part_mp4s: list[Path] = []
     chapters_meta: list[str] = []
     current_offset = 0.0
     total_parts = len(scheduled)
+    used_media_ids: set[str] = set()
+    thumb_bg_frame: Path | None = None
 
-    for p_idx, (ep_title, ep_voice, use_dur) in enumerate(scheduled, start=1):
+    for p_idx, (ep_title, part_query, ep_voice, use_dur) in enumerate(scheduled, start=1):
         next_title = scheduled[p_idx][0] if p_idx < total_parts else None
         chapters_meta.append(f"{format_yt_timestamp(current_offset)} Part {p_idx}: {ep_title}")
-        print(f"[Part {p_idx}/{total_parts}] {ep_title} ({use_dur:.1f}s)")
+
+        media_path, resolved_type = fetch_nasa_media(
+            part_query,
+            "video",
+            cache_dir,
+            used_ids=used_media_ids,
+            record_usage=False,
+        )
+        print(f"[Part {p_idx}/{total_parts}] {ep_title} ({use_dur:.1f}s | {resolved_type}: {media_path.name})")
 
         overlay_png = create_part_overlay_png(p_idx, total_parts, ep_title, next_title, work / f"part_ov_{p_idx:02d}.png")
         part_loop = work / f"part_loop_{p_idx:02d}.mp4"
-        run_cmd([
-            ffmpeg_exe, "-y",
-            "-i", str(branded_loop),
-            "-loop", "1", "-i", str(overlay_png),
-            "-filter_complex", "[0:v][1:v]overlay=0:0:shortest=1[vout]",
-            "-map", "[vout]",
-            "-c:v", "libx264", "-preset", "ultrafast", "-g", str(FPS), "-crf", "26", "-pix_fmt", "yuv420p",
-            str(part_loop),
-        ])
+        create_part_visual_loop(ffmpeg_exe, media_path, resolved_type, mascot_mov, wm_png, overlay_png, part_loop)
+        if thumb_bg_frame is None:
+            thumb_bg_frame = work / "thumb_bg.jpg"
+            run_cmd([ffmpeg_exe, "-y", "-ss", "2", "-i", str(part_loop), "-vframes", "1", str(thumb_bg_frame)])
 
         part_mixed = work / f"part_mixed_{p_idx:02d}.m4a"
         run_cmd([
@@ -287,7 +278,12 @@ def build_sleep_3h(out_mp4: Path, hours: float = 3.0) -> Path:
     )
 
     thumb = out_mp4.with_name(f"{out_mp4.stem}_thumbnail.jpg")
-    timg = Image.new("RGB", (WIDTH, HEIGHT), (3, 6, 16))
+    if thumb_bg_frame and thumb_bg_frame.is_file():
+        timg = Image.open(thumb_bg_frame).convert("RGB").resize((WIDTH, HEIGHT))
+        # Darken slightly for crisp typography
+        timg = Image.blend(timg, Image.new("RGB", (WIDTH, HEIGHT), (4, 8, 18)), 0.45)
+    else:
+        timg = Image.new("RGB", (WIDTH, HEIGHT), (3, 6, 16))
     tdraw = ImageDraw.Draw(timg)
     rng = random.Random(99)
     for _ in range(180):
