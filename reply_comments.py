@@ -86,6 +86,8 @@ def main() -> None:
 
     registry_path = base_dir / "assets_cache" / "replied_comment_ids.json"
     replied_ids = _load_replied(registry_path)
+    seeded_path = base_dir / "assets_cache" / "auto_commented_ids.json"
+    seeded_ids = _load_replied(seeded_path)
 
     youtube = get_youtube_service(args.secrets, args.token)
     ch = youtube.channels().list(part="id,contentDetails", mine=True).execute()["items"][0]
@@ -97,14 +99,41 @@ def main() -> None:
         for it in youtube.playlistItems().list(part="snippet", playlistId=uploads_pl, maxResults=args.max_videos).execute().get("items", [])
     ]
 
-    # Filter to public videos that actually have comments (skips private/scheduled videos & saves quota)
+    # Filter to public videos: seed a first comment if 0 comments, then reply to viewer comments
     vids: list[str] = []
+    seeded = 0
+    seed_prompt = "🌌 Welcome to Drift Beyond! What cosmic or deep-sea mystery would you love to explore next? 👇"
     for i in range(0, len(raw_vids), 50):
         chunk = raw_vids[i : i + 50]
         details = youtube.videos().list(part="status,statistics", id=",".join(chunk)).execute().get("items", [])
         for d in details:
-            if d.get("status", {}).get("privacyStatus") == "public" and int(d.get("statistics", {}).get("commentCount", 0)) > 0:
-                vids.append(d["id"])
+            if d.get("status", {}).get("privacyStatus") != "public":
+                continue
+            vid_id = d["id"]
+            cmt_count = int(d.get("statistics", {}).get("commentCount", 0))
+            if cmt_count == 0 and vid_id not in seeded_ids and seeded < args.max_replies:
+                if args.dry_run:
+                    print(f"[DRY-RUN SEED] {vid_id} -> '{seed_prompt}'")
+                    seeded += 1
+                else:
+                    try:
+                        youtube.commentThreads().insert(
+                            part="snippet",
+                            body={
+                                "snippet": {
+                                    "videoId": vid_id,
+                                    "topLevelComment": {"snippet": {"textOriginal": seed_prompt}},
+                                }
+                            },
+                        ).execute()
+                        seeded_ids.add(vid_id)
+                        _save_replied(seeded_path, seeded_ids)
+                        seeded += 1
+                        print(f"Seeded first comment on {vid_id}")
+                    except Exception as exc:
+                        print(f"Seed comment failed on {vid_id}: {exc}")
+            elif cmt_count > 0:
+                vids.append(vid_id)
 
     sent = 0
     for vid in vids:
@@ -163,7 +192,8 @@ def main() -> None:
 
     if not args.dry_run:
         _save_replied(registry_path, replied_ids)
-    print(f"Done! Sent {sent} comment replies.")
+        _save_replied(seeded_path, seeded_ids)
+    print(f"Done! Sent {sent} comment replies and seeded {seeded} first comments.")
 
 
 if __name__ == "__main__":

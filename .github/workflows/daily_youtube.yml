@@ -118,7 +118,7 @@ jobs:
         run: |
           git config user.name "drift-beyond-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add queue/ assets_cache/used_nasa_ids.json assets_cache/replied_comment_ids.json
+          git add queue/ assets_cache/used_nasa_ids.json assets_cache/replied_comment_ids.json assets_cache/auto_commented_ids.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: publish daily episode [skip ci]"
             git pull --rebase --autostash origin main

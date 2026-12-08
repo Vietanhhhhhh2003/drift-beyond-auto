@@ -6,6 +6,7 @@ import argparse
 import re
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from build_video import build_episode
@@ -67,10 +68,13 @@ def main() -> None:
     m = re.search(r"Uploaded!\s+Video ID:\s*([A-Za-z0-9_-]+)", long_proc.stdout)
     long_url = f"https://youtu.be/{m.group(1)}" if m else None
 
-    for short_mp4 in short_mp4s:
+    for idx, short_mp4 in enumerate(short_mp4s):
         cmd = [py, "-u", str(uploader), "--video", str(short_mp4), "--privacy", args.privacy]
         if args.publish_at:
-            cmd.extend(["--publish-at", args.publish_at])
+            base_dt = datetime.fromisoformat(args.publish_at.replace("Z", "+00:00"))
+            stagger_hours = 3 + idx * 4  # +3h for Short 1, +7h for Short 2
+            short_pub = (base_dt + timedelta(hours=stagger_hours)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            cmd.extend(["--publish-at", short_pub])
         if long_url:
             cmd.extend([
                 "--related-url", long_url,
