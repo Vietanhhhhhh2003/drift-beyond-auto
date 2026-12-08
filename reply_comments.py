@@ -77,7 +77,7 @@ def build_reply_text(comment_id: str, comment_text: str) -> str | None:
 def main() -> None:
     base_dir = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description="Reply warmly to unanswered viewer comments.")
-    parser.add_argument("--max-videos", type=int, default=15)
+    parser.add_argument("--max-videos", type=int, default=30)
     parser.add_argument("--max-replies", type=int, default=15)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--secrets", type=Path, default=base_dir / "client_secrets.json")
@@ -92,10 +92,19 @@ def main() -> None:
     my_channel_id = ch["id"]
     uploads_pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
 
-    vids = [
+    raw_vids = [
         it["snippet"]["resourceId"]["videoId"]
         for it in youtube.playlistItems().list(part="snippet", playlistId=uploads_pl, maxResults=args.max_videos).execute().get("items", [])
     ]
+
+    # Filter to public videos that actually have comments (skips private/scheduled videos & saves quota)
+    vids: list[str] = []
+    for i in range(0, len(raw_vids), 50):
+        chunk = raw_vids[i : i + 50]
+        details = youtube.videos().list(part="status,statistics", id=",".join(chunk)).execute().get("items", [])
+        for d in details:
+            if d.get("status", {}).get("privacyStatus") == "public" and int(d.get("statistics", {}).get("commentCount", 0)) > 0:
+                vids.append(d["id"])
 
     sent = 0
     for vid in vids:

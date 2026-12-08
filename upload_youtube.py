@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import socket
 import threading
 from pathlib import Path
 
+from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -55,9 +57,19 @@ def get_youtube_service(secrets_path: Path, token_path: Path):
         creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
 
     if not creds or not creds.valid:
+        refreshed = False
         if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-        else:
+            try:
+                creds.refresh(Request())
+                refreshed = True
+            except RefreshError as exc:
+                if os.getenv("CI") or os.getenv("GITHUB_ACTIONS"):
+                    raise SystemExit(
+                        f"YouTube OAuth refresh failed in CI ({exc}). "
+                        "Re-authenticate locally and update YOUTUBE_TOKEN_JSON secret."
+                    ) from exc
+                print(f"OAuth token expired/revoked ({exc}); starting browser login...")
+        if not refreshed:
             if not secrets_path.is_file():
                 raise SystemExit(
                     f"Missing OAuth client secrets file: {secrets_path}\n"
