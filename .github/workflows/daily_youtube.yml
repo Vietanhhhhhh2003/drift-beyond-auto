@@ -131,6 +131,7 @@ jobs:
         run: rm -f client_secrets.json youtube_token.json
 
       - name: Commit updated queue and anti-duplicate history
+        if: ${{ !cancelled() && steps.youtube_credentials.outcome == 'success' }}
         run: |
           git config user.name "drift-beyond-bot"
           git config user.email "bot@users.noreply.github.com"
