@@ -9,9 +9,12 @@ $user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 $task = @{
     TaskName = 'DriftBeyond_DailyAuto'
     Action = $action
-    Trigger = New-ScheduledTaskTrigger -Daily -At '05:00'
+    Trigger = @(
+        New-ScheduledTaskTrigger -Daily -At '05:00'
+        New-ScheduledTaskTrigger -Daily -At '09:15'
+    )
     Settings = $settings
     Principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive
-    Description = 'Dispatch the daily GitHub workflow at 05:00 if GitHub has not run it.'
+    Description = 'Check the daily GitHub workflow at 05:00 and 09:15 and dispatch if needed.'
 }
 Register-ScheduledTask @task -Force
