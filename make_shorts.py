@@ -172,14 +172,25 @@ def build_short(
     use_mascot = bool(data.get("mascot", True))
 
     all_scenes = data["scenes"]
-    if part == 2 and len(all_scenes) >= 4:
+    short_clips = data.get("short_clips", [])
+    video_title = data["title"].split("(")[0].strip()
+    short_title = None
+    description = data.get("description", "")
+    if 1 <= part <= len(short_clips):
+        clip = short_clips[part - 1]
+        hook_title = clip["hook"]
+        short_title = re.sub(r"\s*#shorts\s*$", "", clip["title"], flags=re.IGNORECASE)
+        query = clip.get("visual_query") or clip.get("query") or all_scenes[0].get("query") or "deep space"
+        selected_scenes = [{**clip, "query": query}]
+        description = f'Watch "{video_title}" on {channel_name}.\n\n{description}'
+    elif part == 2 and len(all_scenes) >= 4:
         start_scene_idx = len(all_scenes) // 2
         selected_scenes = all_scenes[start_scene_idx:]
-        default_hook = selected_scenes[0].get("chapter", "").split(".", 1)[-1].strip() or data["title"].split("(")[0].strip()
+        default_hook = selected_scenes[0].get("chapter", "").split(".", 1)[-1].strip() or video_title
         hook_title = data.get("short_hook_2") or default_hook
     else:
         selected_scenes = all_scenes
-        hook_title = data.get("short_hook") or data["title"].split("(")[0].strip()
+        hook_title = data.get("short_hook") or video_title
 
     suffix = f"short_{part:02d}"
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
@@ -276,8 +287,8 @@ def build_short(
     short_tags = list(dict.fromkeys([*data.get("tags", []), "shorts", "youtubeshorts"]))
     meta_txt = out_dir / f"{slug}_{suffix}_youtube_meta.txt"
     meta_txt.write_text(
-        f"TITLE:\n{hook_title} #shorts\n\n"
-        f"DESCRIPTION:\n{data.get('description', '')}\n\n#shorts #space #cosmos\n\n"
+        f"TITLE:\n{short_title or hook_title} #shorts\n\n"
+        f"DESCRIPTION:\n{description}\n\n#shorts #space #cosmos\n\n"
         f"TAGS:\n{', '.join(short_tags)}\n",
         encoding="utf-8",
     )

@@ -46,6 +46,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Restore YouTube OAuth credentials from Secrets
+        id: youtube_credentials
         env:
           YOUTUBE_CLIENT_SECRETS: ${{ secrets.YOUTUBE_CLIENT_SECRETS }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
@@ -56,6 +57,14 @@ jobs:
           fi
           printf '%s' "$YOUTUBE_CLIENT_SECRETS" > client_secrets.json
           printf '%s' "$YOUTUBE_TOKEN" > youtube_token.json
+          python - <<'PY'
+          from pathlib import Path
+          from upload_youtube import get_youtube_service
+
+          youtube = get_youtube_service(Path("client_secrets.json"), Path("youtube_token.json"))
+          if not youtube.channels().list(part="id", mine=True).execute().get("items"):
+              raise SystemExit("YouTube OAuth credentials have no channel.")
+          PY
 
       - name: Check if today's episode was already published or is a rest day
         id: check_dup
@@ -112,6 +121,7 @@ jobs:
           python -u run_long_pipeline.py --out output --privacy public --parts 6
 
       - name: Auto-reply & seed comments (runs daily)
+        if: ${{ !cancelled() && steps.youtube_credentials.outcome == 'success' }}
         continue-on-error: true
         run: |
           python -u reply_comments.py --max-videos 30 --max-replies 15

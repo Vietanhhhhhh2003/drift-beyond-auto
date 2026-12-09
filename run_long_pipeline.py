@@ -18,75 +18,6 @@ from make_shorts import build_short
 from make_sleep_3h import build_long_from_episode
 
 
-def _bundle_unused_queue_episodes(base_dir: Path, long_dir: Path, count: int = 3) -> Path | None:
-    """Fallback when GEMINI_API_KEY is unset: bundle 3 unused queue/*.json episodes into one ~1h documentary."""
-    queue_dir = base_dir / "queue"
-    done_dir = queue_dir / "done"
-    done_dir.mkdir(parents=True, exist_ok=True)
-    candidates = sorted(
-        p for p in queue_dir.iterdir()
-        if p.is_file() and p.suffix.lower() == ".json" and p.name != "published_history.json"
-    )[:count]
-    if not candidates:
-        return None
-
-    scenes: list[dict] = []
-    short_clips: list[dict] = []
-    titles: list[str] = []
-    tags: list[str] = []
-    first_data: dict = {}
-
-    for idx, p in enumerate(candidates):
-        data = json.loads(p.read_text(encoding="utf-8-sig"))
-        if idx == 0:
-            first_data = data
-        clean_t = re.sub(r"\s*\([^)]*documentary[^)]*\)\s*$", "", str(data.get("title", p.stem)), flags=re.IGNORECASE).strip()
-        titles.append(clean_t)
-        for t in data.get("tags", []):
-            if t not in tags:
-                tags.append(t)
-        combined_narration = " ".join(
-            sc["narration"].strip() for sc in data.get("scenes", []) if sc.get("narration")
-        )
-        lead_query = next(
-            (sc.get("visual_query") or sc.get("query") for sc in data.get("scenes", []) if sc.get("visual_query") or sc.get("query")),
-            "deep space nebula",
-        )
-        if combined_narration:
-            scenes.append({
-                "chapter_title": clean_t,
-                "query": lead_query,
-                "visual_query": lead_query,
-                "narration": combined_narration,
-                "subtitle_text": clean_t,
-            })
-        for sc in data.get("short_clips", []):
-            if len(short_clips) < 2:
-                short_clips.append(sc)
-        shutil.move(str(p), str(done_dir / p.name))
-
-    if not scenes:
-        return None
-
-    long_dir.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    lead = titles[0] if titles else "Cosmic Mysteries"
-    bundled = {
-        "title": f"{lead} & Deep Space Mysteries (1-Hour Sleep Documentary)",
-        "thumbnail_text": first_data.get("thumbnail_text", lead.upper()[:24]),
-        "short_hook": first_data.get("short_hook", lead),
-        "description": first_data.get("description", f"Drift into deep sleep with {lead}."),
-        "tags": tags[:12] or ["space documentary", "sleep documentary", "drift beyond"],
-        "voice": first_data.get("voice", "en-US-AndrewNeural"),
-        "scenes": scenes,
-        "short_clips": short_clips,
-    }
-    out_path = long_dir / f"bundle_{stamp}.json"
-    out_path.write_text(json.dumps(bundled, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Bundled {len(candidates)} unused queue episodes -> {out_path.name}")
-    return out_path
-
-
 def main() -> None:
     base_dir = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description="Build & upload 1-3h documentary + 2 funnel Shorts.")
@@ -121,14 +52,10 @@ def main() -> None:
 
     if ep_path is None:
         api_key = os.getenv("GEMINI_API_KEY", "").strip()
-        if api_key:
-            ep_path = generate_long_episode(api_key, base_dir, long_dir, parts_count=args.parts)
-        else:
-            print("GEMINI_API_KEY not set; falling back to bundling unused queue/*.json episodes.")
-            ep_path = _bundle_unused_queue_episodes(base_dir, long_dir, count=3)
-
-    if ep_path is None:
-        raise SystemExit("No long episode available and neither GEMINI_API_KEY nor unused queue/*.json episodes found.")
+        if not api_key:
+            print("No new documentary in queue/long. Skipping today's video upload.")
+            return
+        ep_path = generate_long_episode(api_key, base_dir, long_dir, parts_count=args.parts)
 
     ep_data = json.loads(ep_path.read_text(encoding="utf-8-sig"))
     ep_title = str(ep_data.get("title", ep_path.stem)).strip()
@@ -136,7 +63,7 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     long_mp4 = args.out / f"{ep_path.stem}.mp4"
     build_long_from_episode(ep_path, long_mp4)
-    short_mp4s = build_short(ep_path, args.out)
+    short_mp4s = [build_short(ep_path, args.out, part=part) for part in (1, 2)]
 
     py = sys.executable
     uploader = base_dir / "upload_youtube.py"
@@ -162,7 +89,7 @@ def main() -> None:
             cmd.extend([
                 "--related-url", long_url,
                 "--auto-comment",
-                f"🌌 Want the full 2-hour sleep documentary? Watch it here: {long_url} — which mystery should we explore next? 👇",
+                f'🌌 Find "{ep_title}" on Drift Beyond. Which mystery should we explore next?',
             ])
         short_proc = subprocess.run(cmd)
         if short_proc.returncode != 0:

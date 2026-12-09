@@ -1,4 +1,4 @@
-"""Generate 100% original 1.5-2.5 hour documentary episode JSONs via Gemini API (free tier) with strict anti-duplicate checks."""
+"""Generate original long documentary episode JSONs with Gemini or local Codex."""
 
 from __future__ import annotations
 
@@ -6,6 +6,9 @@ import argparse
 import json
 import os
 import re
+import shutil
+import subprocess
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -65,6 +68,41 @@ def _call_gemini(api_key: str, prompt: str, *, temperature: float = 0.75, max_to
                 last_err = exc
                 time.sleep(2)
     raise RuntimeError(f"Gemini API call failed across models: {last_err}")
+
+
+def _call_codex(prompt: str) -> str:
+    codex_exe = shutil.which("codex")
+    if not codex_exe:
+        raise RuntimeError("codex CLI not found in PATH.")
+    command = [codex_exe, "exec", "-s", "read-only", "--ephemeral"]
+    model = os.getenv("DRIFT_CODEX_MODEL", "").strip()
+    if model:
+        command.extend(["--model", model])
+    with tempfile.NamedTemporaryFile(suffix=".txt", delete=False) as tf:
+        out_file = Path(tf.name)
+    try:
+        proc = subprocess.run(
+            [*command, "-o", str(out_file), "-"],
+            input=prompt,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=300,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(f"codex exec failed with exit code {proc.returncode}")
+        text = out_file.read_text(encoding="utf-8", errors="replace").strip()
+        if not text:
+            raise RuntimeError("codex exec returned empty output")
+        return text
+    finally:
+        out_file.unlink(missing_ok=True)
+
+
+def _call_llm(provider: str, api_key: str, prompt: str, *, temperature: float = 0.75, max_tokens: int = 8192) -> str:
+    if provider == "codex":
+        return _call_codex(prompt)
+    return _call_gemini(api_key, prompt, temperature=temperature, max_tokens=max_tokens)
 
 
 def collect_existing_titles(base_dir: Path) -> list[str]:
@@ -147,12 +185,20 @@ def generate_long_episode(
     base_dir: Path,
     out_dir: Path,
     *,
+    provider: str = "auto",
+    topic: str = "",
     parts_count: int = 6,
     words_per_part: int = 1900,
 ) -> Path:
     """Generate one complete 1.5-2.5h documentary JSON + 2 funnel Shorts and save to out_dir."""
+    resolved_provider = provider
+    if resolved_provider == "auto":
+        resolved_provider = "gemini" if api_key else "codex"
     existing_titles = collect_existing_titles(base_dir)
     avoid_list = "\n".join(f"- {t}" for t in existing_titles[-80:])
+    topic_instruction = f"Cover this assigned subject: {topic}." if topic else (
+        "Pick a fresh cosmic, planetary, astrophysical, or abyssal deep-ocean mystery."
+    )
 
     outline_prompt = f"""You are the head writer for "Drift Beyond", a calm English Space & Deep-Sea sleep documentary YouTube channel.
 
@@ -160,7 +206,7 @@ Create a 100% ORIGINAL, NEVER-BEFORE-COVERED 1.5-to-2-hour documentary concept w
 CRITICAL ANTI-DUPLICATE RULE: Do NOT repeat, paraphrase, or overlap any of these existing channel topics/titles:
 {avoid_list}
 
-Pick a fresh, deeply fascinating cosmic, planetary, astrophysical, or abyssal deep-ocean mystery (for example: rogue planets, magnetars, hydrothermal vent ecosystems, time dilation near neutron stars, the Great Attractor, subterranean oceans on dwarf planets, bioluminescent abyssal trenches, cosmic voids, ancient Earth oceans, etc.).
+{topic_instruction}
 
 Return ONLY valid JSON (no markdown fences) with this exact structure:
 {{
@@ -181,20 +227,20 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
       "title": "SHORT 1 ALL CAPS TITLE #shorts",
       "hook": "Short 3-5 word overlay hook",
       "visual_query": "2-4 word NASA/ocean query",
-      "narration": "95-115 word (40-48 sec) punchy viral Short script starting with an immediate paradox/scale hook and ending with: Watch the full 2-hour documentary linked below to drift deeper."
+      "narration": "95-115 word punchy Short script starting with an immediate paradox or scale hook and ending with: Find the full documentary on Drift Beyond."
     }},
     {{
       "title": "SHORT 2 ALL CAPS TITLE #shorts",
       "hook": "Short 3-5 word overlay hook",
       "visual_query": "2-4 word NASA/ocean query",
-      "narration": "95-115 word (40-48 sec) punchy viral Short script from a different angle of this documentary, ending with: Explore the full 2-hour journey linked below."
+      "narration": "95-115 word punchy Short script from a different angle of this documentary, ending with: Find the full documentary on Drift Beyond."
     }}
   ]
 }}"""
 
     outline: dict | None = None
     for attempt in range(3):
-        raw_outline = _call_gemini(api_key, outline_prompt, temperature=0.85, max_tokens=4096)
+        raw_outline = _call_llm(resolved_provider, api_key, outline_prompt, temperature=0.85, max_tokens=4096)
         parsed = _extract_json_block(raw_outline)
         dup = is_duplicate_title(parsed.get("title", ""), existing_titles)
         if not dup:
@@ -229,7 +275,7 @@ Rules:
 - Later chapters flow naturally with gentle, hypnotic pacing, rich sensory imagery, and clear scientific storytelling.
 - Target length: ~{words_per_part} words."""
 
-        narration = _call_gemini(api_key, part_prompt, temperature=0.72, max_tokens=8192)
+        narration = _call_llm(resolved_provider, api_key, part_prompt, temperature=0.72, max_tokens=8192)
         narration = re.sub(r"\s+", " ", narration).strip()
         scenes.append({
             "chapter_title": ch_title,
@@ -263,16 +309,22 @@ Rules:
 
 def main() -> None:
     base_dir = Path(__file__).resolve().parent
-    parser = argparse.ArgumentParser(description="Generate 100% new 1.5-2.5h documentary JSONs using Gemini API.")
+    parser = argparse.ArgumentParser(description="Generate original long documentaries with Gemini or Codex.")
     parser.add_argument("--out-dir", type=Path, default=base_dir / "queue" / "long")
     parser.add_argument("--count", type=int, default=1, help="Number of long episodes to generate.")
+    parser.add_argument("--provider", choices=["auto", "gemini", "codex"], default="auto")
+    parser.add_argument("--topic", default="", help="Optional subject for a single documentary.")
     parser.add_argument("--parts", type=int, default=6, help="Chapters per episode (6 chapters ~= 1.5-2 hours).")
     parser.add_argument("--words-per-part", type=int, default=1900)
     args = parser.parse_args()
+    if args.topic and args.count != 1:
+        parser.error("--topic requires --count 1.")
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key:
+    if args.provider == "gemini" and not api_key:
         raise SystemExit("Missing GEMINI_API_KEY environment variable.")
+    if args.provider == "auto" and not api_key and not shutil.which("codex"):
+        raise SystemExit("Neither GEMINI_API_KEY nor codex CLI is available.")
 
     for i in range(args.count):
         print(f"Generating long episode {i + 1}/{args.count}...")
@@ -280,6 +332,8 @@ def main() -> None:
             api_key,
             base_dir,
             args.out_dir,
+            provider=args.provider,
+            topic=args.topic,
             parts_count=args.parts,
             words_per_part=args.words_per_part,
         )
