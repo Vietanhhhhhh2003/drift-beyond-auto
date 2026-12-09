@@ -190,7 +190,7 @@ def generate_long_episode(
     parts_count: int = 6,
     words_per_part: int = 1900,
 ) -> Path:
-    """Generate one complete 1.5-2.5h documentary JSON + 2 funnel Shorts and save to out_dir."""
+    """Generate a long documentary and two Shorts and save them to out_dir."""
     resolved_provider = provider
     if resolved_provider == "auto":
         resolved_provider = "gemini" if api_key else "codex"
@@ -202,7 +202,7 @@ def generate_long_episode(
 
     outline_prompt = f"""You are the head writer for "Drift Beyond", a calm English Space & Deep-Sea sleep documentary YouTube channel.
 
-Create a 100% ORIGINAL, NEVER-BEFORE-COVERED 1.5-to-2-hour documentary concept with {parts_count} distinct chapters.
+Create a 100% ORIGINAL, NEVER-BEFORE-COVERED long documentary concept with {parts_count} distinct chapters.
 CRITICAL ANTI-DUPLICATE RULE: Do NOT repeat, paraphrase, or overlap any of these existing channel topics/titles:
 {avoid_list}
 
@@ -213,7 +213,7 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
   "title": "Punchy 35-55 char curiosity title (no '(Calm Space Documentary)' suffix yet)",
   "thumbnail_text": "2-4 ALL CAPS WORDS FOR THUMBNAIL",
   "short_hook": "Punchy 1-sentence 5-second hook for Shorts",
-  "description": "2-paragraph YouTube description inviting viewers to relax/sleep while exploring this mystery.",
+  "description": "2-paragraph YouTube description inviting viewers to relax or sleep while exploring this mystery. Omit runtime claims because the actual duration is measured during rendering.",
   "tags": ["space documentary", "sleep documentary", "deep sea", "astronomy", "drift beyond", "...5 more topic tags"],
   "parts": [
     {{
@@ -253,7 +253,7 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
 
     doc_title = str(outline["title"]).strip()
     if "documentary" not in doc_title.lower():
-        full_title = f"{doc_title} (2-Hour Calm Sleep Documentary)"
+        full_title = f"{doc_title} (Calm Sleep Documentary)"
     else:
         full_title = doc_title
 
@@ -314,7 +314,7 @@ def main() -> None:
     parser.add_argument("--count", type=int, default=1, help="Number of long episodes to generate.")
     parser.add_argument("--provider", choices=["auto", "gemini", "codex"], default="auto")
     parser.add_argument("--topic", default="", help="Optional subject for a single documentary.")
-    parser.add_argument("--parts", type=int, default=6, help="Chapters per episode (6 chapters ~= 1.5-2 hours).")
+    parser.add_argument("--parts", type=int, default=6, help="Chapters per episode.")
     parser.add_argument("--words-per-part", type=int, default=1900)
     args = parser.parse_args()
     if args.topic and args.count != 1:
