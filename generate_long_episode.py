@@ -1,0 +1,289 @@
+"""Generate 100% original 1.5-2.5 hour documentary episode JSONs via Gemini API (free tier) with strict anti-duplicate checks."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+from check_queue_duplicates import _keywords
+
+GEMINI_MODELS = ("gemini-2.5-flash", "gemini-2.0-flash")
+GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+
+def _slugify(text: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+    return s[:48] or "long_doc"
+
+
+def _extract_json_block(raw: str) -> dict:
+    cleaned = raw.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        cleaned = cleaned[start : end + 1]
+    return json.loads(cleaned)
+
+
+def _call_gemini(api_key: str, prompt: str, *, temperature: float = 0.75, max_tokens: int = 8192) -> str:
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": temperature,
+            "maxOutputTokens": max_tokens,
+        },
+    }
+    last_err: Exception | None = None
+    for model in GEMINI_MODELS:
+        url = GEMINI_ENDPOINT.format(model=model)
+        for attempt in range(3):
+            try:
+                resp = requests.post(url, params={"key": api_key}, json=payload, timeout=120)
+                if resp.status_code in (429, 500, 503):
+                    time.sleep(3 * (attempt + 1))
+                    continue
+                resp.raise_for_status()
+                data = resp.json()
+                candidates = data.get("candidates") or []
+                if not candidates:
+                    raise RuntimeError(f"Empty Gemini candidates: {data}")
+                parts = candidates[0].get("content", {}).get("parts", [])
+                text = "".join(p.get("text", "") for p in parts).strip()
+                if text:
+                    return text
+            except Exception as exc:
+                last_err = exc
+                time.sleep(2)
+    raise RuntimeError(f"Gemini API call failed across models: {last_err}")
+
+
+def collect_existing_titles(base_dir: Path) -> list[str]:
+    """Gather all titles from published_history, queue/, queue/done/, queue/long/, and optionally YouTube."""
+    titles: list[str] = []
+    seen_lower: set[str] = set()
+
+    def add_title(t: str) -> None:
+        t_clean = str(t).strip()
+        if t_clean and t_clean.lower() not in seen_lower:
+            seen_lower.add(t_clean.lower())
+            titles.append(t_clean)
+
+    hist = base_dir / "queue" / "published_history.json"
+    if hist.is_file():
+        try:
+            for item in json.loads(hist.read_text(encoding="utf-8")):
+                add_title(item)
+        except Exception:
+            pass
+
+    for folder in (
+        base_dir / "queue",
+        base_dir / "queue" / "done",
+        base_dir / "queue" / "long",
+        base_dir / "queue" / "long" / "done",
+    ):
+        if not folder.is_dir():
+            continue
+        for f in folder.glob("*.json"):
+            if f.name == "published_history.json":
+                continue
+            try:
+                data = json.loads(f.read_text(encoding="utf-8-sig"))
+                if data.get("title"):
+                    add_title(data["title"])
+            except Exception:
+                pass
+
+    # Also check live YouTube channel if credentials exist locally
+    secrets = base_dir / "client_secrets.json"
+    token = base_dir / "youtube_token.json"
+    if secrets.is_file() and token.is_file():
+        try:
+            from upload_youtube import get_youtube_service
+
+            yt = get_youtube_service(secrets, token)
+            upl = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+            next_page = None
+            for _ in range(3):
+                pl = yt.playlistItems().list(part="snippet", playlistId=upl, maxResults=50, pageToken=next_page).execute()
+                for it in pl.get("items", []):
+                    add_title(it["snippet"]["title"])
+                next_page = pl.get("nextPageToken")
+                if not next_page:
+                    break
+        except Exception:
+            pass
+
+    return titles
+
+
+def is_duplicate_title(candidate: str, existing_titles: list[str]) -> str | None:
+    cand_norm = candidate.strip().lower()
+    cand_tokens = _keywords(candidate)
+    for ex in existing_titles:
+        ex_norm = ex.strip().lower()
+        if cand_norm == ex_norm:
+            return ex
+        ex_tokens = _keywords(ex)
+        if cand_tokens and ex_tokens:
+            overlap = len(cand_tokens & ex_tokens) / max(1, min(len(cand_tokens), len(ex_tokens)))
+            if overlap >= 0.65:
+                return ex
+    return None
+
+
+def generate_long_episode(
+    api_key: str,
+    base_dir: Path,
+    out_dir: Path,
+    *,
+    parts_count: int = 6,
+    words_per_part: int = 1900,
+) -> Path:
+    """Generate one complete 1.5-2.5h documentary JSON + 2 funnel Shorts and save to out_dir."""
+    existing_titles = collect_existing_titles(base_dir)
+    avoid_list = "\n".join(f"- {t}" for t in existing_titles[-80:])
+
+    outline_prompt = f"""You are the head writer for "Drift Beyond", a calm English Space & Deep-Sea sleep documentary YouTube channel.
+
+Create a 100% ORIGINAL, NEVER-BEFORE-COVERED 1.5-to-2-hour documentary concept with {parts_count} distinct chapters.
+CRITICAL ANTI-DUPLICATE RULE: Do NOT repeat, paraphrase, or overlap any of these existing channel topics/titles:
+{avoid_list}
+
+Pick a fresh, deeply fascinating cosmic, planetary, astrophysical, or abyssal deep-ocean mystery (for example: rogue planets, magnetars, hydrothermal vent ecosystems, time dilation near neutron stars, the Great Attractor, subterranean oceans on dwarf planets, bioluminescent abyssal trenches, cosmic voids, ancient Earth oceans, etc.).
+
+Return ONLY valid JSON (no markdown fences) with this exact structure:
+{{
+  "title": "Punchy 35-55 char curiosity title (no '(Calm Space Documentary)' suffix yet)",
+  "thumbnail_text": "2-4 ALL CAPS WORDS FOR THUMBNAIL",
+  "short_hook": "Punchy 1-sentence 5-second hook for Shorts",
+  "description": "2-paragraph YouTube description inviting viewers to relax/sleep while exploring this mystery.",
+  "tags": ["space documentary", "sleep documentary", "deep sea", "astronomy", "drift beyond", "...5 more topic tags"],
+  "parts": [
+    {{
+      "chapter_title": "Part title (4-8 words)",
+      "visual_query": "2-4 word NASA/deep-sea search query for visuals",
+      "chapter_focus": "2-sentence outline of what this 15-minute chapter explores"
+    }}
+  ],
+  "short_clips": [
+    {{
+      "title": "SHORT 1 ALL CAPS TITLE #shorts",
+      "hook": "Short 3-5 word overlay hook",
+      "visual_query": "2-4 word NASA/ocean query",
+      "narration": "95-115 word (40-48 sec) punchy viral Short script starting with an immediate paradox/scale hook and ending with: Watch the full 2-hour documentary linked below to drift deeper."
+    }},
+    {{
+      "title": "SHORT 2 ALL CAPS TITLE #shorts",
+      "hook": "Short 3-5 word overlay hook",
+      "visual_query": "2-4 word NASA/ocean query",
+      "narration": "95-115 word (40-48 sec) punchy viral Short script from a different angle of this documentary, ending with: Explore the full 2-hour journey linked below."
+    }}
+  ]
+}}"""
+
+    outline: dict | None = None
+    for attempt in range(3):
+        raw_outline = _call_gemini(api_key, outline_prompt, temperature=0.85, max_tokens=4096)
+        parsed = _extract_json_block(raw_outline)
+        dup = is_duplicate_title(parsed.get("title", ""), existing_titles)
+        if not dup:
+            outline = parsed
+            break
+        print(f"Outline attempt {attempt + 1} collided with '{dup}'; retrying...")
+
+    if outline is None:
+        raise RuntimeError("Could not generate a non-duplicate documentary outline after 3 attempts.")
+
+    doc_title = str(outline["title"]).strip()
+    if "documentary" not in doc_title.lower():
+        full_title = f"{doc_title} (2-Hour Calm Sleep Documentary)"
+    else:
+        full_title = doc_title
+
+    parts_outline = outline.get("parts", [])[:parts_count]
+    scenes: list[dict] = []
+    for idx, p in enumerate(parts_outline, start=1):
+        ch_title = str(p.get("chapter_title", f"Chapter {idx}")).strip()
+        v_query = str(p.get("visual_query", "deep space nebula")).strip()
+        focus = str(p.get("chapter_focus", "")).strip()
+
+        part_prompt = f"""You are writing Chapter {idx} of {len(parts_outline)} for the calm sleep documentary "{full_title}".
+Chapter title: "{ch_title}"
+Chapter focus: {focus}
+
+Write approximately {words_per_part} words of soothing, vivid, scientifically accurate English narration meant for viewers falling asleep or relaxing.
+Rules:
+- Continuous spoken prose ONLY (no headings, no bullet points, no sound cues, no stage directions, no markdown).
+- Chapter 1 must open in the very first sentence with an unforgettable scale/paradox hook (no "Welcome back" or generic intro).
+- Later chapters flow naturally with gentle, hypnotic pacing, rich sensory imagery, and clear scientific storytelling.
+- Target length: ~{words_per_part} words."""
+
+        narration = _call_gemini(api_key, part_prompt, temperature=0.72, max_tokens=8192)
+        narration = re.sub(r"\s+", " ", narration).strip()
+        scenes.append({
+            "chapter_title": ch_title,
+            "query": v_query,
+            "visual_query": v_query,
+            "narration": narration,
+            "subtitle_text": ch_title,
+        })
+        print(f"  Generated Chapter {idx}/{len(parts_outline)}: {ch_title} ({len(narration.split())} words)")
+        time.sleep(1.5)
+
+    episode = {
+        "title": full_title,
+        "thumbnail_text": outline.get("thumbnail_text", doc_title.upper()[:24]),
+        "short_hook": outline.get("short_hook", doc_title),
+        "description": outline.get("description", f"Drift into deep sleep with {full_title}."),
+        "tags": outline.get("tags", ["space documentary", "sleep documentary", "drift beyond"]),
+        "voice": "en-US-AndrewNeural",
+        "scenes": scenes,
+        "short_clips": outline.get("short_clips", []),
+        "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    out_path = out_dir / f"long_{stamp}_{_slugify(doc_title)}.json"
+    out_path.write_text(json.dumps(episode, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Saved new long episode -> {out_path}")
+    return out_path
+
+
+def main() -> None:
+    base_dir = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(description="Generate 100% new 1.5-2.5h documentary JSONs using Gemini API.")
+    parser.add_argument("--out-dir", type=Path, default=base_dir / "queue" / "long")
+    parser.add_argument("--count", type=int, default=1, help="Number of long episodes to generate.")
+    parser.add_argument("--parts", type=int, default=6, help="Chapters per episode (6 chapters ~= 1.5-2 hours).")
+    parser.add_argument("--words-per-part", type=int, default=1900)
+    args = parser.parse_args()
+
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise SystemExit("Missing GEMINI_API_KEY environment variable.")
+
+    for i in range(args.count):
+        print(f"Generating long episode {i + 1}/{args.count}...")
+        generate_long_episode(
+            api_key,
+            base_dir,
+            args.out_dir,
+            parts_count=args.parts,
+            words_per_part=args.words_per_part,
+        )
+
+
+if __name__ == "__main__":
+    main()

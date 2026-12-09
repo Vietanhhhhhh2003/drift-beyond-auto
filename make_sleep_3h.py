@@ -19,6 +19,7 @@ from ambient_gen import generate_space_ambient
 from build_video import format_yt_timestamp, get_media_duration, run_cmd, synthesize_tts
 from mascot_gen import ensure_space_mascot
 from nasa_fetcher import fetch_nasa_media
+from thumbnail_gen import generate_thumbnail
 
 WIDTH = 1280
 HEIGHT = 720
@@ -210,6 +211,53 @@ def build_sleep_3h(out_mp4: Path, hours: float = 3.0) -> Path:
         acc_dur += use_dur
         ep_cursor += 1
 
+    chapters_meta, thumb_bg_frame = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4)
+    total_parts = len(scheduled)
+
+    week_tag = datetime.now(timezone.utc).strftime("%Y-W%W")
+    meta = out_mp4.with_name(f"{out_mp4.stem}_youtube_meta.txt")
+    meta.write_text(
+        f"TITLE:\n{int(hours)} Hours of Calm Space & Deep Sea Documentaries for Deep Sleep (Dark Screen • {week_tag})\n\n"
+        "DESCRIPTION:\nDrift into deep sleep with 3 hours of calm space and deep-sea documentaries on an eye-friendly animated dark screen designed for dark bedrooms.\n\n"
+        "CHAPTERS:\n" + "\n".join(chapters_meta) + "\n\n"
+        "TAGS:\nsleep documentary, black screen space documentary, space for sleep, deep sea sleep, astronomy sleep, drift beyond\n",
+        encoding="utf-8",
+    )
+
+    thumb = out_mp4.with_name(f"{out_mp4.stem}_thumbnail.jpg")
+    if thumb_bg_frame and thumb_bg_frame.is_file():
+        timg = Image.open(thumb_bg_frame).convert("RGB").resize((WIDTH, HEIGHT))
+        # Darken slightly for crisp typography
+        timg = Image.blend(timg, Image.new("RGB", (WIDTH, HEIGHT), (4, 8, 18)), 0.45)
+    else:
+        timg = Image.new("RGB", (WIDTH, HEIGHT), (3, 6, 16))
+    tdraw = ImageDraw.Draw(timg)
+    rng = random.Random(99)
+    for _ in range(180):
+        x, y, b = rng.randint(0, WIDTH - 1), rng.randint(0, HEIGHT - 1), rng.randint(50, 140)
+        tdraw.point((x, y), fill=(b, b, min(170, b + 25)))
+    font_big = _load_font(72, bold=True)
+    font_sub = _load_font(30, bold=True)
+    font_tag = _load_font(24, bold=True)
+    tdraw.text((80, 140), "DRIFT BEYOND • SLEEP EDITION", font=font_tag, fill=(130, 185, 255))
+    tdraw.text((80, 210), f"{int(hours)} HOURS", font=font_big, fill=(255, 208, 70))
+    tdraw.text((80, 295), "DARK SCREEN SLEEP", font=font_big, fill=(245, 248, 255))
+    tdraw.text((80, 395), f"{total_parts} Full Documentaries • Eye-Friendly Animated Night Sky", font=font_sub, fill=(165, 210, 255))
+    timg.save(thumb, "JPEG", quality=92)
+    print(f"Created {hours}h Animated Sleep Video ({total_parts} parts) -> {out_mp4}")
+    return out_mp4
+
+
+def _render_scheduled_parts(
+    ffmpeg_exe: str,
+    scheduled: list[tuple[str, str, Path, float]],
+    work: Path,
+    cache_dir: Path,
+    out_mp4: Path,
+) -> tuple[list[str], Path | None]:
+    """Render dimmed looping parts with mascot/watermark/part cards and concat into out_mp4."""
+    mascot_mov = ensure_space_mascot(ffmpeg_exe, cache_dir, theme="space")
+    wm_png = create_watermark_png(work)
     max_part_dur = max(d for _, _, _, d in scheduled)
     ambient_wav = generate_space_ambient(work / "ambient.wav", max_part_dur + 2.0)
 
@@ -266,47 +314,69 @@ def build_sleep_3h(out_mp4: Path, hours: float = 3.0) -> Path:
     concat_list = work / "parts_concat.txt"
     concat_list.write_text("\n".join(f"file '{p.name}'" for p in part_mp4s), encoding="utf-8")
     run_cmd([ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(out_mp4)])
+    return chapters_meta, thumb_bg_frame
 
-    week_tag = datetime.now(timezone.utc).strftime("%Y-W%W")
+
+def build_long_from_episode(ep_path: Path, out_mp4: Path) -> Path:
+    """Build a 1-3h animated dark-screen documentary from a single multi-chapter episode JSON."""
+    base_dir = Path(__file__).resolve().parent
+    data = json.loads(ep_path.read_text(encoding="utf-8-sig"))
+    slug = ep_path.stem
+    work = base_dir / "work" / f"long_{slug}"
+    cache_dir = base_dir / "assets_cache"
+    work.mkdir(parents=True, exist_ok=True)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+
+    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    voice_name = data.get("voice", "en-US-AndrewNeural")
+    scenes = [sc for sc in data.get("scenes", []) if sc.get("narration")]
+    if not scenes:
+        raise RuntimeError(f"No narration scenes found in {ep_path}")
+
+    scheduled: list[tuple[str, str, Path, float]] = []
+    for idx, sc in enumerate(scenes, start=1):
+        ch_title = _clean_episode_title(sc.get("chapter_title") or sc.get("subtitle_text") or f"Chapter {idx}")
+        part_query = sc.get("visual_query") or sc.get("query") or "deep space nebula"
+        mp3 = work / f"ch_{idx:02d}.mp3"
+        srt = work / f"ch_{idx:02d}.srt"
+        if not mp3.is_file():
+            print(f"[TTS {idx}/{len(scenes)}] {ch_title} ({len(sc['narration'].split())} words)")
+            asyncio.run(synthesize_tts(sc["narration"], voice_name, "-13%", mp3, srt))
+        dur = get_media_duration(ffmpeg_exe, mp3)
+        scheduled.append((ch_title, part_query, mp3, dur))
+
+    chapters_meta, _ = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4)
+
+    title = str(data.get("title", slug)).strip()[:100]
+    desc = str(data.get("description", f"Drift into deep sleep with {title}.")).strip()
+    tags = ", ".join(data.get("tags", ["space documentary", "sleep documentary", "drift beyond"]))
     meta = out_mp4.with_name(f"{out_mp4.stem}_youtube_meta.txt")
     meta.write_text(
-        f"TITLE:\n{int(hours)} Hours of Calm Space & Deep Sea Documentaries for Deep Sleep (Dark Screen • {week_tag})\n\n"
-        "DESCRIPTION:\nDrift into deep sleep with 3 hours of calm space and deep-sea documentaries on an eye-friendly animated dark screen designed for dark bedrooms.\n\n"
-        "CHAPTERS:\n" + "\n".join(chapters_meta) + "\n\n"
-        "TAGS:\nsleep documentary, black screen space documentary, space for sleep, deep sea sleep, astronomy sleep, drift beyond\n",
+        f"TITLE:\n{title}\n\nDESCRIPTION:\n{desc}\n\nCHAPTERS:\n" + "\n".join(chapters_meta) + f"\n\nTAGS:\n{tags}\n",
         encoding="utf-8",
     )
+    generate_thumbnail(ep_path, out_mp4.parent, cache_dir=cache_dir)
+    gen_thumb = out_mp4.parent / f"{ep_path.stem}_thumbnail.jpg"
+    target_thumb = out_mp4.with_name(f"{out_mp4.stem}_thumbnail.jpg")
+    if gen_thumb.is_file() and gen_thumb != target_thumb:
+        shutil.move(str(gen_thumb), str(target_thumb))
 
-    thumb = out_mp4.with_name(f"{out_mp4.stem}_thumbnail.jpg")
-    if thumb_bg_frame and thumb_bg_frame.is_file():
-        timg = Image.open(thumb_bg_frame).convert("RGB").resize((WIDTH, HEIGHT))
-        # Darken slightly for crisp typography
-        timg = Image.blend(timg, Image.new("RGB", (WIDTH, HEIGHT), (4, 8, 18)), 0.45)
-    else:
-        timg = Image.new("RGB", (WIDTH, HEIGHT), (3, 6, 16))
-    tdraw = ImageDraw.Draw(timg)
-    rng = random.Random(99)
-    for _ in range(180):
-        x, y, b = rng.randint(0, WIDTH - 1), rng.randint(0, HEIGHT - 1), rng.randint(50, 140)
-        tdraw.point((x, y), fill=(b, b, min(170, b + 25)))
-    font_big = _load_font(72, bold=True)
-    font_sub = _load_font(30, bold=True)
-    font_tag = _load_font(24, bold=True)
-    tdraw.text((80, 140), "DRIFT BEYOND • SLEEP EDITION", font=font_tag, fill=(130, 185, 255))
-    tdraw.text((80, 210), f"{int(hours)} HOURS", font=font_big, fill=(255, 208, 70))
-    tdraw.text((80, 295), "DARK SCREEN SLEEP", font=font_big, fill=(245, 248, 255))
-    tdraw.text((80, 395), f"{total_parts} Full Documentaries • Eye-Friendly Animated Night Sky", font=font_sub, fill=(165, 210, 255))
-    timg.save(thumb, "JPEG", quality=92)
-    print(f"Created {hours}h Animated Sleep Video ({total_parts} parts) -> {out_mp4}")
+    total_mins = sum(d for _, _, _, d in scheduled) / 60.0
+    print(f"Created {total_mins:.1f}m Long Documentary ({len(scheduled)} chapters) -> {out_mp4}")
     return out_mp4
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build a 3-hour animated Black Screen Space Sleep video.")
+    parser = argparse.ArgumentParser(description="Build a 1-3h animated Black Screen Space Sleep video.")
     parser.add_argument("--out", type=Path, default=Path("D:/yt-space-auto/output/sleep_3h_black_screen.mp4"))
     parser.add_argument("--hours", type=float, default=3.0)
+    parser.add_argument("--episode", type=Path, default=None, help="Optional single multi-chapter episode JSON to render.")
     args = parser.parse_args()
-    build_sleep_3h(args.out, hours=args.hours)
+    if args.episode:
+        build_long_from_episode(args.episode, args.out)
+    else:
+        build_sleep_3h(args.out, hours=args.hours)
 
 
 if __name__ == "__main__":

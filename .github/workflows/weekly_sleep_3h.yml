@@ -1,9 +1,6 @@
 name: Drift Beyond Weekly 3h Black Screen Sleep
 
 on:
-  schedule:
-    # Every Sunday at 01:23 UTC = 08:23 AM Vietnam Time / 20:23 EST (Saturday/Sunday night)
-    - cron: '23 1 * * 0'
   workflow_dispatch:
 
 permissions:

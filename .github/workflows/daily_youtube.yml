@@ -57,7 +57,7 @@ jobs:
           printf '%s' "$YOUTUBE_CLIENT_SECRETS" > client_secrets.json
           printf '%s' "$YOUTUBE_TOKEN" > youtube_token.json
 
-      - name: Check if today's episode was already published
+      - name: Check if today's episode was already published or is a rest day
         id: check_dup
         if: inputs.force_run != true && inputs.publish_at == ''
         run: |
@@ -68,47 +68,53 @@ jobs:
           from googleapiclient.discovery import build
 
           skip = "false"
-          try:
-              creds = Credentials.from_authorized_user_file("youtube_token.json")
-              yt = build("youtube", "v3", credentials=creds)
-              upl = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-              items = yt.playlistItems().list(part="snippet", playlistId=upl, maxResults=6).execute().get("items", [])
-              vids = [i["snippet"]["resourceId"]["videoId"] for i in items]
-              if vids:
-                  vietnam_time = timezone(timedelta(hours=7))
-                  today = datetime.now(vietnam_time).date()
-                  for v in yt.videos().list(part="snippet,contentDetails", id=",".join(vids)).execute().get("items", []):
-                      pub = datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
-                      dur = v["contentDetails"]["duration"]
-                      m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", dur)
-                      secs = (int(m.group(1) or 0)*3600 + int(m.group(2) or 0)*60 + int(m.group(3) or 0)) if m else 0
-                      if pub.astimezone(vietnam_time).date() == today and secs >= 180:
-                          print(f"Already published today: {v['id']} ({v['snippet']['title']}) at {pub.isoformat()}")
-                          skip = "true"
-                          break
-          except Exception as exc:
-              print("Duplicate check warning (continuing):", exc)
+          vietnam_time = timezone(timedelta(hours=7))
+          today = datetime.now(vietnam_time).date()
+
+          # Skip Dec 12 & Dec 13, 2026 because pre-scheduled videos are already queued on YouTube
+          if today.isoformat() in ("2026-12-12", "2026-12-13"):
+              print(f"Skipping {today.isoformat()}: pre-scheduled weekend episode already on YouTube.")
+              skip = "true"
+          # 5 long videos/week schedule: Mon(0), Tue(1), Thu(3), Fri(4), Sun(6); Wed(2) & Sat(5) are comment/rest days
+          elif today.weekday() in (2, 5):
+              print(f"Skipping {today.isoformat()} ({today.strftime('%A')}): 5x/week schedule rest day (comments still run).")
+              skip = "true"
+          else:
+              try:
+                  creds = Credentials.from_authorized_user_file("youtube_token.json")
+                  yt = build("youtube", "v3", credentials=creds)
+                  upl = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+                  items = yt.playlistItems().list(part="snippet", playlistId=upl, maxResults=6).execute().get("items", [])
+                  vids = [i["snippet"]["resourceId"]["videoId"] for i in items]
+                  if vids:
+                      for v in yt.videos().list(part="snippet,contentDetails", id=",".join(vids)).execute().get("items", []):
+                          pub = datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
+                          dur = v["contentDetails"]["duration"]
+                          m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", dur)
+                          secs = (int(m.group(1) or 0)*3600 + int(m.group(2) or 0)*60 + int(m.group(3) or 0)) if m else 0
+                          if pub.astimezone(vietnam_time).date() == today and secs >= 180:
+                              print(f"Already published today: {v['id']} ({v['snippet']['title']}) at {pub.isoformat()}")
+                              skip = "true"
+                              break
+              except Exception as exc:
+                  print("Duplicate check warning (continuing):", exc)
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"skip={skip}\n")
           EOF
 
-      - name: Run daily pipeline (Long video + Thumbnail + 2 Shorts + Upload + Cleanup)
+      - name: Run 1-3h Long Documentary + 2 Funnel Shorts pipeline
         if: steps.check_dup.outputs.skip != 'true'
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          PUBLISH_AT: ${{ inputs.publish_at }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ -n "$PUBLISH_AT" ]; then
-            python -u auto_daily.py --queue queue --out output --count 1 --privacy private --publish-at "$PUBLISH_AT"
-          else
-            python -u auto_daily.py --queue queue --out output --count 1 --privacy public
-          fi
+          python -u run_long_pipeline.py --out output --privacy public --parts 6
 
-      - name: Auto-reply to unanswered viewer comments
+      - name: Auto-reply & seed comments (runs daily)
         continue-on-error: true
         run: |
-          python -u reply_comments.py --max-videos 15 --max-replies 15
+          python -u reply_comments.py --max-videos 30 --max-replies 15
 
       - name: Remove temporary credentials
         if: always()
