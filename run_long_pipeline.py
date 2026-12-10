@@ -73,7 +73,9 @@ def main() -> None:
         "--privacy", args.privacy,
         "--localize",
         "--auto-comment",
-        "💤 Welcome to Drift Beyond! How long did you stay awake before drifting off? Tell us which space or ocean mystery you want next! 👇",
+        "💤 Welcome to Drift Beyond! How long did you stay awake before drifting off? "
+        "Tell us which space or ocean mystery you want next! 👇\n\n"
+        "☕ Support Drift Beyond: https://ko-fi.com/driftbeyond",
     ]
     long_proc = subprocess.run(long_cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
     print(long_proc.stdout, end="")
