@@ -95,8 +95,7 @@ def create_short_hook_overlay(hook_text: str, channel_name: str, out_png: Path) 
 
 def render_short_scene(
     ffmpeg_exe: str,
-    media_path: Path,
-    media_type: str,
+    media: list[tuple[Path, str]],
     audio_path: Path,
     mascot_mov: Path | None,
     hook_png: Path,
@@ -104,49 +103,61 @@ def render_short_scene(
     out_mp4: Path,
 ) -> None:
     """Render 1080x1920 Short using blurred full-height background + uncropped 16:9 center frame."""
-    frames = max(1, int(round(duration * FPS)))
+    frames = max(len(media), round(duration * FPS))
+    frames_per_shot, extra_frames = divmod(frames, len(media))
     fade_out_start = max(0.0, duration - 0.35)
     fg_w, fg_h = 1080, 608  # Exact 16:9 fit inside 1080px width
     fg_y = 500
 
-    if media_type == "video":
-        base_chain = (
-            f"[0:v]setpts=PTS-STARTPTS,fps={FPS},split=2[bg_in][fg_in];"
-            f"[bg_in]scale={SHORT_W}:{SHORT_H}:force_original_aspect_ratio=increase,"
-            f"crop={SHORT_W}:{SHORT_H},gblur=sigma=28,eq=brightness=-0.22[vbg];"
-            f"[fg_in]scale={fg_w}:{fg_h}:force_original_aspect_ratio=decrease,"
-            f"pad={fg_w}:{fg_h}:(ow-iw)/2:(oh-ih)/2:black[vfg];"
-            f"[vbg][vfg]overlay=0:{fg_y},"
-            f"fade=t=out:st={fade_out_start:.2f}:d=0.30[vbase]"
-        )
-        input_args = ["-stream_loop", "-1", "-i", str(media_path)]
-    else:
-        base_chain = (
-            f"[0:v]split=2[bg_in][fg_in];"
-            f"[bg_in]scale={SHORT_W}:{SHORT_H}:force_original_aspect_ratio=increase,"
-            f"crop={SHORT_W}:{SHORT_H},gblur=sigma=28,eq=brightness=-0.22[vbg];"
-            f"[fg_in]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
-            f"zoompan=z='min(zoom+0.0008,1.18)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-            f"d={frames}:s={fg_w}x{fg_h}:fps={FPS}[vfg];"
-            f"[vbg][vfg]overlay=0:{fg_y},"
-            f"fade=t=out:st={fade_out_start:.2f}:d=0.30[vbase]"
-        )
-        input_args = ["-loop", "1", "-i", str(media_path)]
+    input_args: list[str] = []
+    chains: list[str] = []
+    shots: list[str] = []
+    for index, (media_path, media_type) in enumerate(media):
+        shot_frames = frames_per_shot + (index < extra_frames)
+        if media_type == "video":
+            input_args.extend(["-stream_loop", "-1", "-i", str(media_path)])
+            foreground = (
+                f"scale={fg_w}:{fg_h}:force_original_aspect_ratio=decrease,"
+                f"pad={fg_w}:{fg_h}:(ow-iw)/2:(oh-ih)/2:black"
+            )
+        else:
+            input_args.extend(["-loop", "1", "-framerate", str(FPS), "-i", str(media_path)])
+            foreground = (
+                "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+                "zoompan=z='min(zoom+0.0008,1.18)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                f"d={shot_frames}:s={fg_w}x{fg_h}:fps={FPS}"
+            )
+        shot = f"[shot{index}]"
+        chains.extend([
+            f"[{index}:v]setpts=PTS-STARTPTS,fps={FPS},split=2[bg_in{index}][fg_in{index}]",
+            f"[bg_in{index}]scale={SHORT_W}:{SHORT_H}:force_original_aspect_ratio=increase,"
+            f"crop={SHORT_W}:{SHORT_H},gblur=sigma=28,eq=brightness=-0.22[bg{index}]",
+            f"[fg_in{index}]{foreground}[fg{index}]",
+            f"[bg{index}][fg{index}]overlay=0:{fg_y},trim=end_frame={shot_frames},setsar=1{shot}",
+        ])
+        shots.append(shot)
 
-    cmd = [ffmpeg_exe, "-y", *input_args, "-i", str(audio_path), "-loop", "1", "-i", str(hook_png)]
-    chains = [base_chain, "[vbase][2:v]overlay=0:0:shortest=1[vhook]"]
+    base_video = shots[0]
+    if len(shots) > 1:
+        base_video = "[vshots]"
+        chains.append(f"{''.join(shots)}concat=n={len(shots)}:v=1:a=0{base_video}")
+    audio_index = len(media)
+    hook_index = audio_index + 1
+    input_args.extend(["-i", str(audio_path), "-loop", "1", "-i", str(hook_png)])
+    chains.append(f"{base_video}fade=t=out:st={fade_out_start:.2f}:d=0.30[vbase]")
+    chains.append(f"[vbase][{hook_index}:v]overlay=0:0:shortest=1[vhook]")
     current_v = "[vhook]"
 
     if mascot_mov is not None:
-        cmd.extend(["-stream_loop", "-1", "-i", str(mascot_mov)])
-        chains.append("[3:v]scale=175:175[mas_sm]")
+        input_args.extend(["-stream_loop", "-1", "-i", str(mascot_mov)])
+        chains.append(f"[{hook_index + 1}:v]scale=175:175[mas_sm]")
         chains.append(f"{current_v}[mas_sm]overlay=W-w-36:{fg_y + fg_h + 24}:shortest=1[vmas]")
         current_v = "[vmas]"
 
-    chains.append(f"[1:a]apad=pad_dur={SCENE_PAUSE_SEC}[aout]")
+    chains.append(f"[{audio_index}:a]apad=pad_dur={SCENE_PAUSE_SEC}[aout]")
     run_cmd([
         ffmpeg_exe, "-y",
-        *cmd[2:],
+        *input_args,
         "-filter_complex", ";".join(chains),
         "-map", current_v,
         "-map", "[aout]",
@@ -181,7 +192,11 @@ def build_short(
         hook_title = clip["hook"]
         short_title = re.sub(r"\s*#shorts\s*$", "", clip["title"], flags=re.IGNORECASE)
         query = clip.get("visual_query") or clip.get("query") or all_scenes[0].get("query") or "deep space"
-        selected_scenes = [{**clip, "query": query}]
+        midpoint = len(all_scenes) // 2
+        chapters = all_scenes[:midpoint] if part == 1 else all_scenes[midpoint:]
+        chapter_queries = [scene.get("visual_query") or scene.get("query") for scene in [*chapters, *all_scenes]]
+        queries = dict.fromkeys([query, *chapter_queries])
+        selected_scenes = [{**clip, "visual_queries": [q for q in queries if q][:3]}]
         description = f'Watch "{video_title}" on {channel_name}.\n\n{description}'
     elif part == 2 and len(all_scenes) >= 4:
         start_scene_idx = len(all_scenes) // 2
@@ -220,18 +235,16 @@ def build_short(
         if offset + dur > max_seconds and clips:
             break
 
-        media_path, resolved_type = fetch_nasa_media(
-            scene["query"],
-            scene.get("media_type", "video"),
-            cache_dir,
-            used_ids=used_nasa_ids,
-            record_usage=True,
-        )
+        media = [
+            fetch_nasa_media(query, scene.get("media_type", "video"), cache_dir, used_ids=used_nasa_ids)
+            for query in (scene.get("visual_queries") or [scene["query"]])
+        ]
+        media = list(dict.fromkeys(media))
+        print(f"[Short {part}, scene {idx}] Visuals: {', '.join(path.name for path, _ in media)}")
         clip_path = work_dir / f"s_{idx:02d}.mp4"
         render_short_scene(
             ffmpeg_exe=ffmpeg_exe,
-            media_path=media_path,
-            media_type=resolved_type,
+            media=media,
             audio_path=mp3_path,
             mascot_mov=mascot_mov,
             hook_png=hook_png,
