@@ -61,7 +61,7 @@ def _fit_headline(
     return font, _wrap_all_lines(draw, text, font, max_w)[:3]
 
 
-def generate_thumbnail(episode_path: Path, out_dir: Path) -> Path:
+def generate_thumbnail(episode_path: Path, out_dir: Path, *, cache_dir: Path | None = None) -> Path:
     data = json.loads(episode_path.read_text(encoding="utf-8-sig"))
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", episode_path.stem).strip("_")
     channel_name = str(data.get("channel_name", "Drift Beyond")).strip()
@@ -71,7 +71,8 @@ def generate_thumbnail(episode_path: Path, out_dir: Path) -> Path:
         or data["title"].split("(")[0].strip()
     )
 
-    cache_dir = out_dir.parent / "assets_cache"
+    if cache_dir is None:
+        cache_dir = out_dir.parent / "assets_cache"
     bg_query = data.get("thumbnail_query") or data["scenes"][0]["query"]
     bg_path, _ = fetch_nasa_media(bg_query, "image", cache_dir)
 
