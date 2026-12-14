@@ -54,6 +54,8 @@ Strict documentary renders stop if real unused sources
 are exhausted. A source manifest is saved alongside the video and under
 `queue/media_history/`. Source reservations survive failed renders so retries err
 on the side of excluding too much rather than recycling a published source.
+Lunar image searches also inspect NASA metadata to exclude public events and
+unrelated planets instead of accepting every result containing "Apollo" or "Moon".
 
 Long episode publishing checks narration and titles against all pending and archived
 scripts. Sleep compilations require explicit unpublished source scripts; recycling

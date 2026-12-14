@@ -26,6 +26,7 @@ from drift_beyond.infrastructure.media import fetch_nasa_media
 from drift_beyond.rendering.thumbnail import generate_thumbnail
 from drift_beyond.infrastructure.content_history import check_episode_uniqueness
 from drift_beyond.infrastructure.queue import load_published_titles
+from drift_beyond.domain.media_selection import is_earth_moon_query
 
 WIDTH = 1280
 HEIGHT = 720
@@ -327,7 +328,7 @@ def _render_scheduled_parts(
                     print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{visuals_per_part}] Reusing verified render")
                     continue
             queries = [part_query]
-            lunar = any(word in part_query.lower() for word in ("lunar", "moon", "apollo"))
+            lunar = is_earth_moon_query(part_query)
             if lunar:
                 queries.extend(["Apollo Moon", "lunar surface", "Moon geology"])
             for query in queries:

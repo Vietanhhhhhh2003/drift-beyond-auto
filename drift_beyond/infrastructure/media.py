@@ -11,10 +11,12 @@ import threading
 
 _MEDIA_LOCK = threading.RLock()
 _NASA_SEARCH_CACHE: dict[tuple[str, str, int], list] = {}
+_NASA_SELECTED_METADATA: dict[str, dict] = {}
 from pathlib import Path
 
 import requests
 from PIL import Image, ImageDraw
+from drift_beyond.domain.media_selection import is_lunar_documentary_asset, is_earth_moon_query
 
 NASA_SEARCH_URL = "https://images-api.nasa.gov/search"
 WIKIMEDIA_API_URL = "https://commons.wikimedia.org/w/api.php"
@@ -239,6 +241,8 @@ def _fetch_nasa_only(
                     nasa_id = data_list[0].get("nasa_id")
                     if not nasa_id or nasa_id in used_ids:
                         continue
+                    if is_earth_moon_query(query) and not is_lunar_documentary_asset(data_list[0]):
+                        continue
                     url = _pick_asset_url(nasa_id, current_type, session)
                     if not url:
                         continue
@@ -257,6 +261,7 @@ def _fetch_nasa_only(
                                         f.write(chunk)
                     if out_file.stat().st_size > 10_000:
                         used_ids.add(nasa_id)
+                        _NASA_SELECTED_METADATA[out_file.name] = data_list[0]
                         if record_usage:
                             save_used_nasa_ids(registry_path, used_ids)
                         return out_file, current_type
