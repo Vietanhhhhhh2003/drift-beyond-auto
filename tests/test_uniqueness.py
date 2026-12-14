@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 from PIL import Image, ImageDraw
 
 from drift_beyond.infrastructure import media
@@ -10,6 +10,21 @@ from drift_beyond.application.duplicates import check_episode_uniqueness
 
 
 class UniquenessTests(unittest.TestCase):
+    def test_nasa_search_uses_results_beyond_first_thirty(self):
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            ids = {f'asset-{i}' for i in range(30)}
+            fresh = cache / f'nasa_{media._slug_hash("asset-30")}.jpg'
+            fresh.write_bytes(b'x' * 20000)
+            session = MagicMock()
+            response = session.get.return_value
+            response.status_code = 200
+            response.json.return_value = {'collection': {'items': [{'data': [{'nasa_id': f'asset-{i}'}]} for i in range(31)]}}
+            with patch.object(media, '_pick_asset_url', return_value='https://example.invalid/photo.jpg'):
+                selected = media._fetch_nasa_only('test result beyond thirty', 'image', cache, ids, cache / 'used.json', False, session)
+            self.assertEqual(selected, (fresh, 'image'))
+            self.assertIn('asset-30', ids)
+
     def test_resized_copy_has_same_visual_signature(self):
         with tempfile.TemporaryDirectory() as temp:
             cache = Path(temp)

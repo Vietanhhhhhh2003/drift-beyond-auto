@@ -197,7 +197,7 @@ def generate_long_episode(
     if resolved_provider == "auto":
         resolved_provider = "gemini" if api_key else "codex"
     existing_titles = collect_existing_titles(base_dir)
-    avoid_list = "\n".join(f"- {t}" for t in existing_titles[-80:])
+    avoid_list = "\n".join(f"- {t}" for t in existing_titles)
     topic_instruction = f"Cover this assigned subject: {topic}." if topic else (
         "Pick a fresh cosmic, planetary, astrophysical, or abyssal deep-ocean mystery."
     )

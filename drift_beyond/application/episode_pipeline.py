@@ -14,6 +14,7 @@ from pathlib import Path
 from drift_beyond.rendering.documentary import build_episode
 from drift_beyond.rendering.shorts import build_short
 from drift_beyond.rendering.thumbnail import generate_thumbnail
+from drift_beyond.infrastructure.content_history import check_episode_uniqueness
 
 
 def main() -> None:
@@ -28,6 +29,9 @@ def main() -> None:
     parser.add_argument("--skip-upload", action="store_true", help="Only render videos without uploading.")
     parser.add_argument("--skip-short", action="store_true", help="Skip generating 9:16 Shorts.")
     args = parser.parse_args()
+    issues = check_episode_uniqueness(args.episode, base_dir / "queue")
+    if issues:
+        raise RuntimeError("Content uniqueness check failed: " + "; ".join(issues))
 
     long_mp4 = build_episode(args.episode, args.out, resume=True)
     generate_thumbnail(args.episode, args.out)

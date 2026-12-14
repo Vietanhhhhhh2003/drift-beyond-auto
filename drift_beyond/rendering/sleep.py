@@ -284,6 +284,7 @@ def _render_scheduled_parts(
     cache_dir: Path,
     out_mp4: Path,
     visual_seconds: float = 32.0,
+    resume: bool = False,
 ) -> tuple[list[str], Path | None]:
     """Render a montage of distinct visuals for each narrated part."""
     if visual_seconds <= 0:
@@ -301,6 +302,9 @@ def _render_scheduled_parts(
     thumb_bg_frame: Path | None = None
     manifest: list[dict] = []
     exhausted_queries: set[str] = set()
+    manifest_path = out_mp4.with_suffix(".visuals.json")
+    previous = json.loads(manifest_path.read_text(encoding="utf-8")) if resume and manifest_path.exists() else []
+    previous = {(entry["part"], entry["visual"]): entry for entry in previous}
 
     for p_idx, (ep_title, part_query, ep_voice, use_dur) in enumerate(scheduled, start=1):
         next_title = scheduled[p_idx][0] if p_idx < total_parts else None
@@ -311,8 +315,20 @@ def _render_scheduled_parts(
         part_media: set[Path] = set()
         visuals_per_part = max(2, math.ceil(use_dur / visual_seconds))
         for visual_idx in range(1, visuals_per_part + 1):
+            prior = previous.get((p_idx, visual_idx))
+            visual_clip = work / f"part_{p_idx:02d}_visual_{visual_idx:02d}.mp4"
+            shot_duration = math.ceil(use_dur / visuals_per_part * FPS) / FPS
+            if prior and abs(prior["duration"] - shot_duration) < 0.01 and visual_clip.is_file():
+                actual = get_media_duration(ffmpeg_exe, visual_clip)
+                if abs(actual - shot_duration) < 0.2:
+                    visual_clips.append(visual_clip)
+                    manifest.append(prior)
+                    part_media.add((cache_dir / prior["source"]).resolve())
+                    print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{visuals_per_part}] Reusing verified render")
+                    continue
             queries = [part_query]
-            if any(word in part_query.lower() for word in ("lunar", "moon", "apollo")):
+            lunar = any(word in part_query.lower() for word in ("lunar", "moon", "apollo"))
+            if lunar:
                 queries.extend(["Apollo Moon", "lunar surface", "Moon geology"])
             for query in queries:
                 if query in exhausted_queries:
@@ -321,6 +337,7 @@ def _render_scheduled_parts(
                     media_path, resolved_type = fetch_nasa_media(
                         query, "image", cache_dir,
                         used_ids=used_media_ids, record_usage=True, strict=True,
+                        nasa_only=lunar,
                     )
                     break
                 except RuntimeError:
@@ -333,10 +350,6 @@ def _render_scheduled_parts(
             used_media_ids.add(f"local:{media_path.resolve()}")
             print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{visuals_per_part}] "
                   f"{ep_title} ({resolved_type}: {media_path.name})")
-            visual_clip = work / f"part_{p_idx:02d}_visual_{visual_idx:02d}.mp4"
-            shot_duration = use_dur / visuals_per_part
-            # Reserve whole output frames, ensuring the final montage covers the audio.
-            shot_duration = math.ceil(shot_duration * FPS) / FPS
             create_part_visual_loop(ffmpeg_exe, media_path, resolved_type, mascot_mov, wm_png, overlay_png, visual_clip, duration=shot_duration)
             visual_clips.append(visual_clip)
             manifest.append({"part": p_idx, "visual": visual_idx, "query": query,
@@ -383,7 +396,7 @@ def _render_scheduled_parts(
     return chapters_meta, thumb_bg_frame
 
 
-def build_long_from_episode(ep_path: Path, out_mp4: Path) -> Path:
+def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = False) -> Path:
     """Build a 1-3h animated dark-screen documentary from a single multi-chapter episode JSON."""
     base_dir = PROJECT_ROOT
     data = json.loads(ep_path.read_text(encoding="utf-8-sig"))
@@ -412,7 +425,7 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path) -> Path:
         dur = get_media_duration(ffmpeg_exe, mp3)
         scheduled.append((ch_title, part_query, mp3, dur))
 
-    chapters_meta, _ = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4)
+    chapters_meta, _ = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4, resume=resume)
 
     title = str(data.get("title", slug)).strip()[:100]
     desc = str(data.get("description", f"Drift into deep sleep with {title}.")).strip()

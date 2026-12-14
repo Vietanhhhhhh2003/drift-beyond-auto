@@ -66,6 +66,19 @@ class ArchitectureTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'Repeated visual'):
                     sleep._render_scheduled_parts('ffmpeg', [('Moon', 'moon', work / 'voice.mp3', 120.0)], work, work, work / 'out.mp4')
 
+    def test_resume_does_not_reserve_sources_for_completed_clips_again(self):
+        import json
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            entries = [{'part': 1, 'visual': i, 'query': 'moon', 'source': f'asset{i}.jpg', 'duration': 2.0} for i in (1, 2)]
+            (work / 'out.visuals.json').write_text(json.dumps(entries))
+            for i in (1, 2):
+                (work / f'part_01_visual_{i:02d}.mp4').write_bytes(b'completed clip')
+            with patch.object(sleep, 'PROJECT_ROOT', work), patch.object(sleep, 'ensure_space_mascot'), patch.object(sleep, 'create_watermark_png'), patch.object(sleep, 'generate_space_ambient'), patch.object(sleep, 'create_part_overlay_png'), patch.object(sleep, 'get_media_duration', return_value=2.0), patch.object(sleep, 'run_cmd'), patch.object(sleep, 'fetch_nasa_media') as fetch, patch.object(sleep, 'create_part_visual_loop') as render:
+                sleep._render_scheduled_parts('ffmpeg', [('Moon', 'moon', work / 'voice.mp3', 4.0)], work, work, work / 'out.mp4', visual_seconds=2.0, resume=True)
+            fetch.assert_not_called()
+            render.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

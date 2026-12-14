@@ -10,6 +10,7 @@ import random
 import threading
 
 _MEDIA_LOCK = threading.RLock()
+_NASA_SEARCH_CACHE: dict[tuple[str, str, int], list] = {}
 from pathlib import Path
 
 import requests
@@ -216,19 +217,22 @@ def _fetch_nasa_only(
     search_order = [media_type] if media_type == "image" else ["video", "image"]
 
     for current_type in search_order:
-        for page in (1, 2):
+        for page in range(1, 11):
             try:
-                resp = session.get(
-                    NASA_SEARCH_URL,
-                    params={"q": query, "media_type": current_type, "page": page},
-                    timeout=20,
-                )
-                if resp.status_code != 200:
-                    continue
-                items = resp.json().get("collection", {}).get("items", [])
+                key = (query, current_type, page)
+                if key not in _NASA_SEARCH_CACHE:
+                    resp = session.get(
+                        NASA_SEARCH_URL,
+                        params={"q": query, "media_type": current_type, "page": page},
+                        timeout=20,
+                    )
+                    if resp.status_code != 200:
+                        continue
+                    _NASA_SEARCH_CACHE[key] = resp.json().get("collection", {}).get("items", [])
+                items = _NASA_SEARCH_CACHE[key]
                 if not items:
                     break
-                for item in items[:30]:
+                for item in items:
                     data_list = item.get("data", [])
                     if not data_list:
                         continue
@@ -474,6 +478,7 @@ def _fetch_media_candidate(
     cache_dir: Path,
     used_ids: set[str] | None = None,
     record_usage: bool = True,
+    nasa_only: bool = False,
 ) -> tuple[Path, str]:
     """
     Download a Public Domain / CC video or image matching `query`, skipping any asset ID in `used_ids`.
@@ -487,6 +492,11 @@ def _fetch_media_candidate(
 
     session = requests.Session()
     session.headers.update({"User-Agent": "yt-space-auto/1.0"})
+    if nasa_only:
+        result = _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session)
+        if result is None:
+            raise RuntimeError(f"No unused NASA media for {query!r}")
+        return result
 
     if _is_ocean_query(query):
         providers = [
@@ -544,7 +554,7 @@ def similar_image(signature: str, exclusions: set[str]) -> bool:
                for old in exclusions if old.startswith("dhash:"))
 
 
-def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=True, *, strict=False):
+def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=True, *, strict=False, nasa_only=False):
     """Reserve globally unique sources by provider ID, file name and content hash.
 
     Strict documentary renders stop when real sources are exhausted. They never
@@ -556,7 +566,10 @@ def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=T
         if used_ids is not None:
             excluded.update(used_ids)
         for _ in range(40):
-            path, kind = _fetch_media_candidate(query, media_type, cache_dir, excluded, False)
+            if nasa_only:
+                path, kind = _fetch_media_candidate(query, media_type, cache_dir, excluded, False, nasa_only=True)
+            else:
+                path, kind = _fetch_media_candidate(query, media_type, cache_dir, excluded, False)
             if "fallback" in path.name:
                 if strict:
                     raise RuntimeError(f"No unused real documentary media available for {query!r}")
