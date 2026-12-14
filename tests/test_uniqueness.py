@@ -1,0 +1,60 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from drift_beyond.infrastructure import media
+from drift_beyond.application.duplicates import check_episode_uniqueness
+
+
+class UniquenessTests(unittest.TestCase):
+    def test_history_loaded_even_with_explicit_empty_set(self):
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            (cache / 'used_nasa_ids.json').write_text('["old-id"]')
+            asset = cache / 'new.jpg'
+            asset.write_bytes(b'new photo')
+            def provider(query, kind, folder, ids, record):
+                self.assertIn('old-id', ids)
+                ids.add('new-id')
+                return asset, 'image'
+            with patch.object(media, '_fetch_media_candidate', side_effect=provider):
+                media.fetch_nasa_media('moon', 'image', cache, used_ids=set(), strict=True)
+            stored = media.load_used_nasa_ids(cache / 'used_nasa_ids.json')
+            self.assertTrue({'old-id', 'new-id', 'file:new.jpg'} <= stored)
+            self.assertTrue(any(i.startswith('sha256:') for i in stored))
+
+    def test_same_bytes_under_new_id_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            first, duplicate, fresh = [cache / n for n in ('first.jpg', 'renamed.jpg', 'fresh.jpg')]
+            first.write_bytes(b'same image')
+            duplicate.write_bytes(b'same image')
+            fresh.write_bytes(b'new image')
+            with patch.object(media, '_fetch_media_candidate', return_value=(first, 'image')):
+                media.fetch_nasa_media('moon', 'image', cache)
+            with patch.object(media, '_fetch_media_candidate', side_effect=[(duplicate, 'image'), (fresh, 'image')]):
+                selected, _ = media.fetch_nasa_media('moon', 'image', cache)
+            self.assertEqual(selected, fresh)
+
+    def test_strict_render_rejects_generated_fallback(self):
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            with patch.object(media, '_fetch_media_candidate', return_value=(cache / 'starfield_fallback.png', 'image')):
+                with self.assertRaisesRegex(RuntimeError, 'No unused real'):
+                    media.fetch_nasa_media('moon', 'image', cache, strict=True)
+
+    def test_narration_checked_across_short_and_long_archives(self):
+        with tempfile.TemporaryDirectory() as temp:
+            queue = Path(temp)
+            (queue / 'long/done').mkdir(parents=True)
+            candidate = queue / 'new.json'
+            narration = 'This old scientific sentence contains many distinctive words. Another scientific sentence explains many more unusual details.'
+            candidate.write_text(json.dumps({'title': 'New title', 'scenes': [{'narration': narration}]}))
+            (queue / 'long/done/old.json').write_text(json.dumps({'title': 'Different title', 'scenes': [{'narration': narration}]}))
+            self.assertTrue(any('REPEATED_NARRATION' in i for i in check_episode_uniqueness(candidate, queue)))
+
+
+if __name__ == '__main__':
+    unittest.main()

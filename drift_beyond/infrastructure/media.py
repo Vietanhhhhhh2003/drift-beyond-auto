@@ -1,0 +1,584 @@
+"""Fetch royalty-free Public Domain space videos & images from NASA's official API without repeating used assets."""
+
+from __future__ import annotations
+
+
+import hashlib
+import json
+import os
+import random
+import threading
+
+_MEDIA_LOCK = threading.RLock()
+from pathlib import Path
+
+import requests
+from PIL import Image, ImageDraw
+
+NASA_SEARCH_URL = "https://images-api.nasa.gov/search"
+WIKIMEDIA_API_URL = "https://commons.wikimedia.org/w/api.php"
+OPENVERSE_API_URL = "https://api.openverse.org/v1/images/"
+
+OCEAN_KEYWORDS = (
+    "ocean", "sea", "deep sea", "marine", "anglerfish", "jellyfish",
+    "bioluminescen", "squid", "whale", "hydrothermal", "coral", "shark",
+    "mariana", "trench", "submarine", "plankton", "abyss", "underwater",
+    "eel", "octopus", "crustacean", "nautilus", "nemo", "pacific",
+    "bathypelagic", "midnight zone", "gulper", "lanternfish", "tube worm",
+    "seafloor", "seabed", "shipwreck", "brine pool", "comb jelly",
+)
+
+
+def _is_ocean_query(query: str) -> bool:
+    q = query.lower()
+    return any(kw in q for kw in OCEAN_KEYWORDS)
+
+
+def _slug_hash(text: str) -> str:
+    return hashlib.md5(text.encode("utf-8")).hexdigest()[:10]
+
+
+def load_used_nasa_ids(registry_path: Path) -> set[str]:
+    """Load previously used NASA asset IDs so different videos never reuse the same clip/photo."""
+    if not registry_path.is_file():
+        return set()
+    try:
+        data = json.loads(registry_path.read_text(encoding="utf-8"))
+        return set(data) if isinstance(data, list) else set()
+    except Exception as exc:
+        raise RuntimeError(f"Cannot read media history safely: {registry_path}") from exc
+
+
+def save_used_nasa_ids(registry_path: Path, used_ids: set[str]) -> None:
+    registry_path.parent.mkdir(parents=True, exist_ok=True)
+    existing = load_used_nasa_ids(registry_path)
+    temporary = registry_path.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(sorted(existing | used_ids), indent=2), encoding="utf-8")
+    temporary.replace(registry_path)
+
+
+def create_starfield_fallback(out_path: Path, seed_text: str, width: int = 1920, height: int = 1080) -> Path:
+    """Generate a dark deep-space starfield PNG if NASA download is unavailable."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(seed_text)
+    img = Image.new("RGB", (width, height), (4, 6, 14))
+    draw = ImageDraw.Draw(img)
+
+    for _ in range(450):
+        x = rng.randint(0, width - 1)
+        y = rng.randint(0, height - 1)
+        brightness = rng.randint(110, 255)
+        tint = rng.choice([
+            (brightness, brightness, brightness),
+            (brightness - 20, brightness - 10, brightness),
+            (brightness, brightness - 15, brightness - 30),
+        ])
+        r = 1 if rng.random() < 0.85 else 2
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=tint)
+
+    img.save(out_path, "PNG")
+    return out_path
+
+
+def create_abyss_fallback(out_path: Path, seed_text: str, width: int = 1920, height: int = 1080) -> Path:
+    """Generate a deep-ocean abyssal gradient with soft marine snow if downloads fail."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(seed_text)
+    img = Image.new("RGB", (width, height), (2, 10, 24))
+    draw = ImageDraw.Draw(img)
+
+    for y in range(height):
+        ratio = y / max(1, height - 1)
+        r = int(4 * (1 - ratio) + 1)
+        g = int(24 * (1 - ratio) + 5)
+        b = int(52 * (1 - ratio) + 14)
+        draw.line([(0, y), (width, y)], fill=(r, g, b))
+
+    for _ in range(280):
+        x = rng.randint(0, width - 1)
+        y = rng.randint(0, height - 1)
+        brightness = rng.randint(80, 190)
+        tint = (brightness // 2, int(brightness * 0.85), brightness)
+        rad = 1 if rng.random() < 0.78 else 2
+        draw.ellipse((x - rad, y - rad, x + rad, y + rad), fill=tint)
+
+    img.save(out_path, "PNG")
+    return out_path
+
+
+def _pick_asset_url(nasa_id: str, media_type: str, session: requests.Session) -> str | None:
+    resp = session.get(f"https://images-api.nasa.gov/asset/{nasa_id}", timeout=20)
+    if resp.status_code != 200:
+        return None
+    items = resp.json().get("collection", {}).get("items", [])
+    hrefs = [item.get("href", "") for item in items if item.get("href")]
+
+    if media_type == "video":
+        for suffix in ("~medium.mp4", "~large.mp4", "~small.mp4", "~orig.mp4", ".mp4"):
+            for h in hrefs:
+                if h.lower().endswith(suffix):
+                    return h
+    else:
+        for suffix in ("~large.jpg", "~medium.jpg", "~orig.jpg", ".jpg", ".png"):
+            for h in hrefs:
+                if h.lower().endswith(suffix):
+                    return h
+    return None
+
+
+def _fetch_wikimedia_media(
+    query: str,
+    cache_dir: Path,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    session: requests.Session,
+) -> tuple[Path, str] | None:
+    """Search Wikimedia Commons for high-res Public Domain/CC bitmap images (great for Deep Sea/Ocean)."""
+    search_queries = [query]
+    words = [w for w in query.split() if len(w) > 2]
+    if len(words) > 2:
+        search_queries.append(" ".join(words[:2]))
+    if _is_ocean_query(query):
+        search_queries.append("deep sea ocean NOAA")
+
+    for q in search_queries:
+        try:
+            resp = session.get(
+                WIKIMEDIA_API_URL,
+                params={
+                    "action": "query",
+                    "generator": "search",
+                    "gsrsearch": f"{q} filetype:bitmap",
+                    "gsrnamespace": 6,
+                    "gsrlimit": 20,
+                    "prop": "imageinfo",
+                    "iiprop": "url|size|mime",
+                    "iiurlwidth": 1920,
+                    "format": "json",
+                },
+                timeout=20,
+            )
+            if resp.status_code != 200:
+                continue
+            pages = resp.json().get("query", {}).get("pages", {})
+            if not pages:
+                continue
+            for page_id, page in pages.items():
+                wiki_id = f"wiki_{page_id}"
+                if wiki_id in used_ids:
+                    continue
+                infos = page.get("imageinfo", [])
+                if not infos:
+                    continue
+                info = infos[0]
+                mime = info.get("mime", "")
+                if mime not in ("image/jpeg", "image/png"):
+                    continue
+                w = info.get("width", 0)
+                h = info.get("height", 0)
+                if w < 900 or h < 500 or (w < h * 0.85):
+                    continue
+                url = info.get("thumburl") or info.get("url")
+                if not url:
+                    continue
+                ext = ".png" if mime == "image/png" else ".jpg"
+                out_file = cache_dir / f"wiki_{page_id}{ext}"
+                if f"file:{out_file.name}" in used_ids:
+                    continue
+                if not (out_file.is_file() and out_file.stat().st_size > 15_000):
+                    with session.get(url, stream=True, timeout=60) as dl:
+                        if dl.status_code != 200:
+                            continue
+                        with out_file.open("wb") as f:
+                            for chunk in dl.iter_content(chunk_size=65536):
+                                if chunk:
+                                    f.write(chunk)
+                if out_file.is_file() and out_file.stat().st_size > 15_000:
+                    used_ids.add(wiki_id)
+                    if record_usage:
+                        save_used_nasa_ids(registry_path, used_ids)
+                    return out_file, "image"
+        except Exception:
+            continue
+    return None
+
+
+def _fetch_nasa_only(
+    query: str,
+    media_type: str,
+    cache_dir: Path,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    session: requests.Session,
+) -> tuple[Path, str] | None:
+    search_order = [media_type] if media_type == "image" else ["video", "image"]
+
+    for current_type in search_order:
+        for page in (1, 2):
+            try:
+                resp = session.get(
+                    NASA_SEARCH_URL,
+                    params={"q": query, "media_type": current_type, "page": page},
+                    timeout=20,
+                )
+                if resp.status_code != 200:
+                    continue
+                items = resp.json().get("collection", {}).get("items", [])
+                if not items:
+                    break
+                for item in items[:30]:
+                    data_list = item.get("data", [])
+                    if not data_list:
+                        continue
+                    nasa_id = data_list[0].get("nasa_id")
+                    if not nasa_id or nasa_id in used_ids:
+                        continue
+                    url = _pick_asset_url(nasa_id, current_type, session)
+                    if not url:
+                        continue
+
+                    out_ext = ".mp4" if current_type == "video" else ".jpg"
+                    out_file = cache_dir / f"nasa_{_slug_hash(nasa_id)}{out_ext}"
+                    if f"file:{out_file.name}" in used_ids:
+                        continue
+                    if not (out_file.is_file() and out_file.stat().st_size > 10_000):
+                        with session.get(url, stream=True, timeout=60) as dl:
+                            if dl.status_code != 200:
+                                continue
+                            with out_file.open("wb") as f:
+                                for chunk in dl.iter_content(chunk_size=65536):
+                                    if chunk:
+                                        f.write(chunk)
+                    if out_file.stat().st_size > 10_000:
+                        used_ids.add(nasa_id)
+                        if record_usage:
+                            save_used_nasa_ids(registry_path, used_ids)
+                        return out_file, current_type
+            except Exception:
+                continue
+    return None
+
+
+def _download_and_register(
+    session: requests.Session,
+    url: str,
+    out_file: Path,
+    asset_id: str,
+    resolved_type: str,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    min_bytes: int = 15_000,
+) -> tuple[Path, str] | None:
+    if f"file:{out_file.name}" in used_ids:
+        return None
+    if not (out_file.is_file() and out_file.stat().st_size > min_bytes):
+        with session.get(url, stream=True, timeout=60) as dl:
+            if dl.status_code != 200:
+                return None
+            with out_file.open("wb") as f:
+                for chunk in dl.iter_content(chunk_size=65536):
+                    if chunk:
+                        f.write(chunk)
+    if out_file.is_file() and out_file.stat().st_size > min_bytes:
+        used_ids.add(asset_id)
+        if record_usage:
+            save_used_nasa_ids(registry_path, used_ids)
+        return out_file, resolved_type
+    return None
+
+
+def _fetch_openverse_media(
+    query: str,
+    cache_dir: Path,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    session: requests.Session,
+) -> tuple[Path, str] | None:
+    """Search Openverse (Flickr CC, Smithsonian, NASA, StockSnap, Rawpixel) without API key."""
+    words = [w for w in query.split() if len(w) > 2]
+    search_queries = [query]
+    if len(words) > 2:
+        search_queries.append(" ".join(words[:3]))
+
+    for q in search_queries:
+        try:
+            resp = session.get(
+                OPENVERSE_API_URL,
+                params={
+                    "q": q,
+                    "license_type": "commercial",
+                    "aspect_ratio": "wide",
+                    "page_size": 20,
+                },
+                timeout=20,
+            )
+            if resp.status_code != 200:
+                continue
+            for item in resp.json().get("results", []):
+                ov_raw_id = str(item.get("id", ""))
+                if not ov_raw_id:
+                    continue
+                ov_id = f"ov_{_slug_hash(ov_raw_id)}"
+                if ov_id in used_ids:
+                    continue
+                w = item.get("width") or 0
+                h = item.get("height") or 0
+                if w < 900 or h < 480:
+                    continue
+                url = item.get("url")
+                if not url:
+                    continue
+                ext = ".png" if url.lower().endswith(".png") else ".jpg"
+                out_file = cache_dir / f"{ov_id}{ext}"
+                res = _download_and_register(
+                    session, url, out_file, ov_id, "image", used_ids, registry_path, record_usage
+                )
+                if res is not None:
+                    return res
+        except Exception:
+            continue
+    return None
+
+
+def _fetch_pexels_media(
+    query: str,
+    media_type: str,
+    cache_dir: Path,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    session: requests.Session,
+) -> tuple[Path, str] | None:
+    """Optional Pexels API source (videos & photos) when PEXELS_API_KEY is set."""
+    api_key = os.getenv("PEXELS_API_KEY", "").strip()
+    if not api_key:
+        return None
+    headers = {"Authorization": api_key, "User-Agent": "yt-space-auto/1.0"}
+    try:
+        if media_type == "video":
+            resp = session.get(
+                "https://api.pexels.com/videos/search",
+                params={"query": query, "orientation": "landscape", "per_page": 15},
+                headers=headers,
+                timeout=20,
+            )
+            if resp.status_code == 200:
+                for vid in resp.json().get("videos", []):
+                    pid = f"pexels_v_{vid.get('id')}"
+                    if pid in used_ids:
+                        continue
+                    files = [
+                        f for f in vid.get("video_files", [])
+                        if f.get("width", 0) >= 1280 and f.get("file_type") == "video/mp4"
+                    ]
+                    files.sort(key=lambda x: x.get("width", 0))
+                    if not files:
+                        continue
+                    out_file = cache_dir / f"{pid}.mp4"
+                    res = _download_and_register(
+                        session, files[0]["link"], out_file, pid, "video", used_ids, registry_path, record_usage
+                    )
+                    if res is not None:
+                        return res
+        resp = session.get(
+            "https://api.pexels.com/v1/search",
+            params={"query": query, "orientation": "landscape", "per_page": 15},
+            headers=headers,
+            timeout=20,
+        )
+        if resp.status_code == 200:
+            for photo in resp.json().get("photos", []):
+                pid = f"pexels_i_{photo.get('id')}"
+                if pid in used_ids:
+                    continue
+                url = photo.get("src", {}).get("large2x") or photo.get("src", {}).get("original")
+                if not url:
+                    continue
+                out_file = cache_dir / f"{pid}.jpg"
+                res = _download_and_register(
+                    session, url, out_file, pid, "image", used_ids, registry_path, record_usage
+                )
+                if res is not None:
+                    return res
+    except Exception:
+        pass
+    return None
+
+
+def _fetch_pixabay_media(
+    query: str,
+    media_type: str,
+    cache_dir: Path,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    session: requests.Session,
+) -> tuple[Path, str] | None:
+    """Optional Pixabay API source (videos & photos) when PIXABAY_API_KEY is set."""
+    api_key = os.getenv("PIXABAY_API_KEY", "").strip()
+    if not api_key:
+        return None
+    try:
+        if media_type == "video":
+            resp = session.get(
+                "https://pixabay.com/api/videos/",
+                params={"key": api_key, "q": query, "per_page": 15},
+                timeout=20,
+            )
+            if resp.status_code == 200:
+                for hit in resp.json().get("hits", []):
+                    pid = f"pixabay_v_{hit.get('id')}"
+                    if pid in used_ids:
+                        continue
+                    vids = hit.get("videos", {})
+                    url = (vids.get("large") or vids.get("medium") or {}).get("url")
+                    if not url:
+                        continue
+                    out_file = cache_dir / f"{pid}.mp4"
+                    res = _download_and_register(
+                        session, url, out_file, pid, "video", used_ids, registry_path, record_usage
+                    )
+                    if res is not None:
+                        return res
+        resp = session.get(
+            "https://pixabay.com/api/",
+            params={"key": api_key, "q": query, "image_type": "photo", "orientation": "horizontal", "per_page": 15},
+            timeout=20,
+        )
+        if resp.status_code == 200:
+            for hit in resp.json().get("hits", []):
+                pid = f"pixabay_i_{hit.get('id')}"
+                if pid in used_ids:
+                    continue
+                url = hit.get("largeImageURL")
+                if not url:
+                    continue
+                out_file = cache_dir / f"{pid}.jpg"
+                res = _download_and_register(
+                    session, url, out_file, pid, "image", used_ids, registry_path, record_usage
+                )
+                if res is not None:
+                    return res
+    except Exception:
+        pass
+    return None
+
+
+def _fetch_media_candidate(
+    query: str,
+    media_type: str,
+    cache_dir: Path,
+    used_ids: set[str] | None = None,
+    record_usage: bool = True,
+) -> tuple[Path, str]:
+    """
+    Download a Public Domain / CC video or image matching `query`, skipping any asset ID in `used_ids`.
+    Combines NASA Images API, Wikimedia Commons, Openverse, and optional Pexels/Pixabay keys.
+    Returns (local_path, resolved_media_type) where resolved_media_type is 'video' or 'image'.
+    """
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    registry_path = cache_dir / "used_nasa_ids.json"
+    if used_ids is None:
+        used_ids = load_used_nasa_ids(registry_path)
+
+    session = requests.Session()
+    session.headers.update({"User-Agent": "yt-space-auto/1.0"})
+
+    if _is_ocean_query(query):
+        providers = [
+            lambda: _fetch_pexels_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: _fetch_pixabay_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: _fetch_wikimedia_media(query, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: _fetch_openverse_media(query, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        ]
+        for fetch_fn in providers:
+            res = fetch_fn()
+            if res is not None:
+                return res
+        fallback = cache_dir / f"{_slug_hash(f'{query}:{len(used_ids)}')}_abyss_fallback.png"
+        return create_abyss_fallback(fallback, f"{query}:{len(used_ids)}"), "image"
+
+    providers = [
+        lambda: _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: _fetch_pexels_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: _fetch_pixabay_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: _fetch_openverse_media(query, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: _fetch_wikimedia_media(query, cache_dir, used_ids, registry_path, record_usage, session),
+    ]
+    for fetch_fn in providers:
+        res = fetch_fn()
+        if res is not None:
+            return res
+
+    fallback = cache_dir / f"{_slug_hash(f'{query}:{len(used_ids)}')}_fallback.png"
+    return create_starfield_fallback(fallback, f"{query}:{len(used_ids)}"), "image"
+
+
+def _media_digest(path: Path) -> str:
+    with path.open("rb") as stream:
+        return "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def image_signature(path: Path) -> str | None:
+    """A 256-bit difference hash for detecting resized copies of an image."""
+    try:
+        with Image.open(path) as source:
+            pixels = list(source.convert("L").resize((17, 16), Image.Resampling.LANCZOS).getdata())
+        value = 0
+        for row in range(16):
+            for column in range(16):
+                value = (value << 1) | (pixels[row * 17 + column] > pixels[row * 17 + column + 1])
+        return f"dhash:{value:064x}"
+    except (OSError, ValueError):
+        return None
+
+
+def similar_image(signature: str, exclusions: set[str]) -> bool:
+    value = int(signature.split(":", 1)[1], 16)
+    return any((value ^ int(old.split(":", 1)[1], 16)).bit_count() <= 8
+               for old in exclusions if old.startswith("dhash:"))
+
+
+def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=True, *, strict=False):
+    """Reserve globally unique sources by provider ID, file name and content hash.
+
+    Strict documentary renders stop when real sources are exhausted. They never
+    substitute generated starfields or silently reuse an old source.
+    """
+    with _MEDIA_LOCK:
+        registry = cache_dir / "used_nasa_ids.json"
+        excluded = load_used_nasa_ids(registry)
+        if used_ids is not None:
+            excluded.update(used_ids)
+        for _ in range(40):
+            path, kind = _fetch_media_candidate(query, media_type, cache_dir, excluded, False)
+            if "fallback" in path.name:
+                if strict:
+                    raise RuntimeError(f"No unused real documentary media available for {query!r}")
+                digest = _media_digest(path)
+                if digest in excluded:
+                    excluded.add("fallback:" + path.name)
+                    continue
+            else:
+                digest = _media_digest(path)
+                if digest in excluded:
+                    excluded.add("file:" + path.name)
+                    continue
+            signature = image_signature(path) if kind == "image" else None
+            if signature and similar_image(signature, excluded):
+                excluded.add("file:" + path.name)
+                continue
+            excluded.update((digest, "file:" + path.name))
+            if signature:
+                excluded.add(signature)
+            if used_ids is not None:
+                used_ids.update(excluded)
+            if record_usage:
+                save_used_nasa_ids(registry, excluded)
+            return path, kind
+        raise RuntimeError(f"Media providers returned duplicate content for {query!r}")
