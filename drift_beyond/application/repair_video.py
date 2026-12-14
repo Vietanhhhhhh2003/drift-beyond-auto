@@ -16,6 +16,12 @@ def replace_upload(video: Path, original_id: str, state_path: Path) -> str:
     """Resume from saved state; keep the original public until its replacement works."""
     service = get_youtube_service(PROJECT_ROOT / 'client_secrets.json', PROJECT_ROOT / 'youtube_token.json')
     original = service.videos().list(part='snippet,status', id=original_id).execute()['items'][0]
+    preserved_status = {
+        'license': original['status'].get('license', 'youtube'),
+        'embeddable': original['status'].get('embeddable', True),
+        'publicStatsViewable': original['status'].get('publicStatsViewable', True),
+        'selfDeclaredMadeForKids': original['status'].get('selfDeclaredMadeForKids', False),
+    }
     state = json.loads(state_path.read_text(encoding='utf-8')) if state_path.exists() else {'original_id': original_id}
     if state['original_id'] != original_id:
         raise ValueError('Repair state belongs to another video')
@@ -64,10 +70,10 @@ def replace_upload(video: Path, original_id: str, state_path: Path) -> str:
         if time.monotonic() > deadline:
             raise TimeoutError('Replacement is still processing; original remains public')
         time.sleep(20)
-    service.videos().update(part='status', body={'id': replacement, 'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False}}).execute()
+    service.videos().update(part='status', body={'id': replacement, 'status': {**preserved_status, 'privacyStatus': 'public'}}).execute()
     state['stage'] = 'replacement_public'
     save()
-    service.videos().update(part='status', body={'id': original_id, 'status': {'privacyStatus': 'unlisted'}}).execute()
+    service.videos().update(part='status', body={'id': original_id, 'status': {**preserved_status, 'privacyStatus': 'unlisted'}}).execute()
     state['stage'] = 'complete'
     save()
     print(f'REPLACEMENT_PUBLIC https://youtu.be/{replacement}', flush=True)

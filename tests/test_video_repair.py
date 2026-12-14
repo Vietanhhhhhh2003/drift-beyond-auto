@@ -26,6 +26,8 @@ class VideoRepairTests(unittest.TestCase):
             calls = service.videos.return_value.update.call_args_list
             self.assertEqual([c.kwargs['body']['id'] for c in calls], ['replacement', 'original'])
             self.assertEqual([c.kwargs['body']['status']['privacyStatus'] for c in calls], ['public', 'unlisted'])
+            self.assertTrue(all(c.kwargs['body']['status']['embeddable'] for c in calls))
+            self.assertTrue(all(c.kwargs['body']['status']['publicStatsViewable'] for c in calls))
             self.assertEqual(json.loads(state.read_text())['stage'], 'complete')
 
     def test_failed_replacement_keeps_original_public(self):
