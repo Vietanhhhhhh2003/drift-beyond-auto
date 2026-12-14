@@ -7,14 +7,12 @@ def _parse_srt_time(ts: str) -> float:
     return h * 3600 + m * 60 + s + int(ms) / 1000.0
 
 
-
 def _format_srt_time(seconds: float) -> str:
     ms_total = max(0, int(round(seconds * 1000)))
     h, rem = divmod(ms_total, 3_600_000)
     m, rem = divmod(rem, 60_000)
     s, ms = divmod(rem, 1000)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
-
 
 
 def shift_srt_entries(
@@ -84,10 +82,8 @@ def shift_srt_entries(
     return out_blocks, idx, last_end
 
 
-
 def format_yt_timestamp(seconds: float) -> str:
     total = int(seconds)
     m, s = divmod(total, 60)
     h, m = divmod(m, 60)
     return f"{h}:{m:02d}:{s:02d}" if h > 0 else f"{m:02d}:{s:02d}"
-

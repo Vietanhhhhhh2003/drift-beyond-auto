@@ -115,7 +115,6 @@ def create_part_visual_loop(
     return out_mp4
 
 
-
 def create_part_overlay_png(part_num: int, total_parts: int, title: str, next_title: str | None, out_png: Path) -> Path:
     """Create a dim, eye-friendly top-left status card showing which part is currently playing."""
     img = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))

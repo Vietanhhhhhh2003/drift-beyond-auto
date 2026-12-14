@@ -10,7 +10,6 @@ def run_cmd(cmd: list[str]) -> subprocess.CompletedProcess[str]:
     return proc
 
 
-
 def get_media_duration(ffmpeg_exe: str, media_path: Path) -> float:
     """Parse duration in seconds from ffmpeg -i stderr output."""
     proc = subprocess.run(
@@ -25,4 +24,3 @@ def get_media_duration(ffmpeg_exe: str, media_path: Path) -> float:
         raise RuntimeError(f"Could not determine duration for {media_path}")
     h, m, s = int(match.group(1)), int(match.group(2)), float(match.group(3))
     return h * 3600 + m * 60 + s
-

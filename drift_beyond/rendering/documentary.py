@@ -59,18 +59,6 @@ def _get_fast_vcodec_args(ffmpeg_exe: str) -> list[str]:
         return list(args)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 def create_chapter_overlay(chapter_title: str, out_png: Path) -> Path:
     """Create a transparent 1920x1080 PNG with clean chapter badge."""
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -575,8 +563,6 @@ def append_audio_sample(
     ])
 
 
-
-
 def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Path:
     data = json.loads(episode_path.read_text(encoding="utf-8-sig"))
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", episode_path.stem).strip("_")
@@ -847,4 +833,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

@@ -11,15 +11,6 @@ import re
 from pathlib import Path
 
 
-
-
-
-
-
-
-
-
-
 def main() -> None:
     queue_dir = PROJECT_ROOT / "queue"
     files = [p for p in sorted(queue_dir.glob("*.json")) if p.name != "published_history.json"]

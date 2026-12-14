@@ -25,4 +25,3 @@ async def synthesize_tts(text: str, voice: str, rate: str, mp3_out: Path, srt_ou
             print(f"TTS retry {attempt}/4 after error ({exc}); waiting {wait_sec}s...")
             await asyncio.sleep(wait_sec)
     raise RuntimeError(f"Edge-TTS failed after 4 attempts: {last_exc}")
-

@@ -13,10 +13,8 @@ def load_published_titles(history_path: Path) -> set[str]:
         return set()
 
 
-
 def save_published_titles(history_path: Path, titles: set[str]) -> None:
     history_path.write_text(json.dumps(sorted(titles), indent=2, ensure_ascii=False), encoding="utf-8")
-
 
 
 def cleanup_uploaded_files(slug: str, out_dir: Path, work_root: Path) -> None:
@@ -29,4 +27,3 @@ def cleanup_uploaded_files(slug: str, out_dir: Path, work_root: Path) -> None:
     for work_sub in work_root.glob(f"{slug}*"):
         if work_sub.is_dir():
             shutil.rmtree(work_sub, ignore_errors=True)
-

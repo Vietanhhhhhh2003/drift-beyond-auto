@@ -3,12 +3,24 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from PIL import Image, ImageDraw
 
 from drift_beyond.infrastructure import media
 from drift_beyond.application.duplicates import check_episode_uniqueness
 
 
 class UniquenessTests(unittest.TestCase):
+    def test_resized_copy_has_same_visual_signature(self):
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            photo = Image.new('RGB', (320, 240), 'navy')
+            ImageDraw.Draw(photo).ellipse((55, 45, 175, 190), fill='white')
+            photo.save(cache / 'original.png')
+            photo.resize((640, 480)).save(cache / 'resized.png')
+            signature = media.image_signature(cache / 'original.png')
+            resized = media.image_signature(cache / 'resized.png')
+            self.assertTrue(media.similar_image(resized, {signature}))
+
     def test_history_loaded_even_with_explicit_empty_set(self):
         with tempfile.TemporaryDirectory() as temp:
             cache = Path(temp)
