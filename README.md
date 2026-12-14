@@ -49,7 +49,8 @@ use the same environment variables as the GitHub workflows.
 Both long documentaries and sleep compilations use `rendering/sleep.py`. Each
 narrated part now uses a fresh source approximately every 32 seconds, without
 looping the montage. Provider IDs, filenames and SHA-256 content hashes are checked
-against persistent history. Strict documentary renders stop if real unused sources
+against persistent history. Image difference hashes also reject resized copies.
+Strict documentary renders stop if real unused sources
 are exhausted. A source manifest is saved alongside the video and under
 `queue/media_history/`. Source reservations survive failed renders so retries err
 on the side of excluding too much rather than recycling a published source.

@@ -46,6 +46,9 @@ jobs:
           sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
           pip install -r requirements.txt
 
+      - name: Check architecture and publishing safeguards
+        run: python -m unittest discover -s tests -v
+
       - name: Restore YouTube OAuth credentials from Secrets
         id: youtube_credentials
         env:
