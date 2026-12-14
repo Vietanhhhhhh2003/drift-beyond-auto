@@ -392,6 +392,7 @@ def _render_scheduled_parts(
     run_cmd([ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(out_mp4)])
     history = PROJECT_ROOT / "queue" / "media_history"
     history.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     (history / f"{out_mp4.stem}.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return chapters_meta, thumb_bg_frame
 

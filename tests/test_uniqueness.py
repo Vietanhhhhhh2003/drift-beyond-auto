@@ -82,6 +82,18 @@ class UniquenessTests(unittest.TestCase):
             (queue / 'long/done/old.json').write_text(json.dumps({'title': 'Different title', 'scenes': [{'narration': narration}]}))
             self.assertTrue(any('REPEATED_NARRATION' in i for i in check_episode_uniqueness(candidate, queue)))
 
+    def test_original_episode_archive_is_also_checked(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            queue = root / 'queue'
+            queue.mkdir()
+            (root / 'episodes').mkdir()
+            data = {'title': 'An old documentary title', 'scenes': [{'narration': 'An old scientific narration with many distinctive words.'}]}
+            candidate = queue / 'new.json'
+            candidate.write_text(json.dumps(data))
+            (root / 'episodes/old.json').write_text(json.dumps(data))
+            self.assertTrue(any('EXACT_TITLE_DUP' in i for i in check_episode_uniqueness(candidate, queue)))
+
 
 if __name__ == '__main__':
     unittest.main()

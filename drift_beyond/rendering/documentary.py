@@ -690,7 +690,7 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
                 scene.get("media_type", "video"),
                 cache_dir,
                 used_ids=used_nasa_ids,
-                record_usage=not bool(scene.get("is_outro")),
+                record_usage=True,
             )
         with print_lock:
             print(f"[{idx}/{len(scenes)}] {chapter or scene['query']} ({resolved_type}: {media_path.name})")

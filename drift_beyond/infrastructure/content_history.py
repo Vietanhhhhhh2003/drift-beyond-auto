@@ -13,7 +13,7 @@ def check_episode_uniqueness(candidate_path: Path, queue_dir: Path) -> list[str]
     cand_kw = _keywords(cand_title)
     cand_sents = _sentences(cand)
 
-    compare_files = sorted(queue_dir.rglob("*.json"))
+    compare_files = sorted(queue_dir.rglob("*.json")) + sorted((queue_dir.parent / "episodes").glob("*.json"))
     for other_path in compare_files:
         if other_path.name == "published_history.json" or other_path.resolve() == candidate_path.resolve():
             continue
