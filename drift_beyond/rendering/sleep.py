@@ -7,7 +7,6 @@ from drift_beyond.paths import PROJECT_ROOT
 import argparse
 import asyncio
 import json
-import math
 import random
 import re
 import shutil
@@ -27,10 +26,13 @@ from drift_beyond.rendering.thumbnail import generate_thumbnail
 from drift_beyond.infrastructure.content_history import check_episode_uniqueness
 from drift_beyond.infrastructure.queue import load_published_titles
 from drift_beyond.domain.media_selection import is_earth_moon_query
+from drift_beyond.rendering.settings import FPS
+from drift_beyond.rendering.editorial import STYLE_VERSION, TRANSITION_SECONDS, footage_plan, archive_label, sentence_cues, text_card
+from drift_beyond.infrastructure.media import _NASA_SELECTED_METADATA
 
 WIDTH = 1280
 HEIGHT = 720
-FPS = 10  # Low framerate for dim/black-screen sleep videos = fast render & tiny file size
+VISUAL_STYLE_VERSION = STYLE_VERSION
 
 
 def _load_font(size: int, bold: bool = True) -> ImageFont.ImageFont:
@@ -72,44 +74,86 @@ def create_part_visual_loop(
     overlay_png: Path,
     out_mp4: Path,
     duration: float = 16.0,
+    *,
+    chapter_opening: bool = True,
+    archive_caption: str = "ARCHIVE IMAGE",
+    text_cues: list[dict] | None = None,
 ) -> Path:
-    """Render a 16-second eye-friendly dimmed animated space/ocean loop with mascot, watermark & part card."""
-    half_sec = duration / 2
-    half_frames = max(1, round(half_sec * FPS))
-
+    """Render forward footage or an uncropped, stationary archive photo."""
     if resolved_type == "video":
+        source_duration = get_media_duration(ffmpeg_exe, media_path)
+        if source_duration + 1 / FPS < duration:
+            raise RuntimeError(f"Footage {media_path.name} is shorter than the {duration:.2f}s shot; looping is disabled")
         bg_chain = (
-            f"[0:v]trim=duration={half_sec},setpts=PTS-STARTPTS,"
-            f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},fps={FPS},"
-            "eq=brightness=-0.20:contrast=0.92:saturation=0.85,vignette=PI/6,split[fwd][rev_in];"
-            "[rev_in]reverse,setpts=PTS-STARTPTS[rev];"
-            "[fwd][rev]concat=n=2:v=1:a=0[bg]"
+            f"[0:v]trim=duration={duration},setpts=PTS-STARTPTS,"
+            f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={FPS},"
+            "eq=brightness=-0.08:contrast=1.0:saturation=0.95[bg]"
         )
-        input_args = ["-stream_loop", "-1", "-i", str(media_path)]
+        input_args = ["-i", str(media_path)]
     else:
         bg_chain = (
-            f"[0:v]scale=1600:900:force_original_aspect_ratio=increase,crop=1600:900,"
-            f"zoompan=z='min(zoom+0.0018,1.15)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={half_frames}:s={WIDTH}x{HEIGHT}:fps={FPS},"
-            "eq=brightness=-0.20:contrast=0.92:saturation=0.85,vignette=PI/6,split[fwd][rev_in];"
-            "[rev_in]reverse,setpts=PTS-STARTPTS[rev];"
-            "[fwd][rev]concat=n=2:v=1:a=0[bg]"
+            f"[0:v]scale={WIDTH - 88}:{HEIGHT - 150}:force_original_aspect_ratio=decrease,"
+            f"pad={WIDTH}:{HEIGHT}:(ow-iw)/2:36,setsar=1,fps={FPS},"
+            "eq=brightness=-0.08:contrast=1.0:saturation=0.95[bg]"
         )
-        input_args = ["-loop", "1", "-i", str(media_path)]
+        input_args = ["-loop", "1", "-framerate", str(FPS), "-i", str(media_path)]
 
+    # A brief fade through black keeps each shot's duration and narration intact.
+    fade = min(TRANSITION_SECONDS, duration / 4)
+    bg_chain = bg_chain.replace("[bg]", f",fade=t=in:d={fade:.4f},fade=t=out:st={duration-fade:.4f}:d={fade:.4f}[bg]")
+    title_end = min(6.0, duration - fade)
+    title_fade = max(fade, title_end - 0.5)
+    graph = [bg_chain]
+    current = "[bg]"
+    if chapter_opening:
+        graph.extend([
+            f"[1:v]fps={FPS},scale=100:-1,colorchannelmixer=aa=0.45,fade=t=in:d=0.5:alpha=1,fade=t=out:st={title_fade:.4f}:d=0.5:alpha=1[mas]",
+            f"{current}[mas]overlay=W-w-22:H-h-20:enable='lt(t,{title_end:.4f})'[vmas]",
+        ])
+        current = "[vmas]"
+    else:
+        graph.append("[1:v]nullsink")
+    graph.append(f"{current}[2:v]overlay=0:0[vwm]")
+    current = "[vwm]"
+    if chapter_opening:
+        graph.extend([
+            f"[3:v]format=rgba,fade=t=in:d=0.5:alpha=1,fade=t=out:st={title_fade:.4f}:d=0.5:alpha=1[title]",
+            f"{current}[title]overlay=x=0:y='6*(1-min(t/0.6,1))':enable='lt(t,{title_end:.4f})'[vt]",
+        ])
+        current = "[vt]"
+    else:
+        graph.append("[3:v]nullsink")
+    extra_inputs = []
+    next_input = 4
+    if resolved_type != "video":
+        label = archive_label(out_mp4.with_suffix(".archive.png"), archive_caption)
+        extra_inputs.extend(["-loop", "1", "-i", str(label)])
+        graph.append(f"{current}[{next_input}:v]overlay=0:0[archive]")
+        current = "[archive]"
+        next_input += 1
+    for index, cue in enumerate(text_cues or []):
+        start, end = max(0.0, cue["start"]), min(duration, cue["end"])
+        if end - start < 1.0:
+            continue
+        png = text_card(cue["text"], out_mp4.with_suffix(f".cue{index}.png"))
+        extra_inputs.extend(["-loop", "1", "-i", str(png)])
+        graph.extend([
+            f"[{next_input}:v]format=rgba,fade=t=in:st={start:.4f}:d=0.4:alpha=1,fade=t=out:st={max(start,end-0.4):.4f}:d=0.4:alpha=1[cue{index}]",
+            f"{current}[cue{index}]overlay=x=0:y='4*(1-min(max((t-{start:.4f})/0.5,0),1))':enable='between(t,{start:.4f},{end:.4f})'[vc{index}]",
+        ])
+        current = f"[vc{index}]"
+        next_input += 1
     run_cmd([
         ffmpeg_exe, "-y",
         *input_args,
         "-stream_loop", "-1", "-i", str(mascot_mov),
         "-loop", "1", "-i", str(wm_png),
         "-loop", "1", "-i", str(overlay_png),
+        *extra_inputs,
         "-filter_complex",
-        f"{bg_chain};"
-        f"[1:v]fps={FPS},scale=135:-1,colorchannelmixer=rr=0.72:gg=0.76:bb=0.82:aa=0.68[mas];"
-        "[bg][mas]overlay=x='W-w-22':y='H-h-20+4*sin(t*0.785)':shortest=1[v1];"
-        "[v1][2:v]overlay=0:0:shortest=1[v2];"
-        "[v2][3:v]overlay=0:0:shortest=1[vout]",
-        "-map", "[vout]",
-        "-t", f"{half_sec * 2:.2f}",
+        ";".join(graph),
+        "-map", current,
+        "-t", f"{duration:.2f}",
         "-c:v", "libx264", "-preset", "ultrafast", "-g", str(FPS), "-crf", "24", "-pix_fmt", "yuv420p",
         str(out_mp4),
     ])
@@ -284,8 +328,9 @@ def _render_scheduled_parts(
     work: Path,
     cache_dir: Path,
     out_mp4: Path,
-    visual_seconds: float = 32.0,
+    visual_seconds: float = 16.0,
     resume: bool = False,
+    cues_by_part: dict[int, list[dict]] | None = None,
 ) -> tuple[list[str], Path | None]:
     """Render a montage of distinct visuals for each narrated part."""
     if visual_seconds <= 0:
@@ -302,7 +347,7 @@ def _render_scheduled_parts(
     used_media_ids: set[str] = set()
     thumb_bg_frame: Path | None = None
     manifest: list[dict] = []
-    exhausted_queries: set[str] = set()
+    exhausted_queries: set[tuple[str, bool]] = set()
     manifest_path = out_mp4.with_suffix(".visuals.json")
     previous = json.loads(manifest_path.read_text(encoding="utf-8")) if resume and manifest_path.exists() else []
     previous = {(entry["part"], entry["visual"]): entry for entry in previous}
@@ -314,12 +359,16 @@ def _render_scheduled_parts(
         overlay_png = create_part_overlay_png(p_idx, total_parts, ep_title, next_title, work / f"part_ov_{p_idx:02d}.png")
         visual_clips: list[Path] = []
         part_media: set[Path] = set()
-        visuals_per_part = max(2, math.ceil(use_dur / visual_seconds))
-        for visual_idx in range(1, visuals_per_part + 1):
+        plan = footage_plan(use_dur, visual_seconds)
+        visuals_per_part = len(plan)
+        for visual_idx, (planned_type, planned_duration) in enumerate(plan, start=1):
             prior = previous.get((p_idx, visual_idx))
             visual_clip = work / f"part_{p_idx:02d}_visual_{visual_idx:02d}.mp4"
-            shot_duration = math.ceil(use_dur / visuals_per_part * FPS) / FPS
-            if prior and abs(prior["duration"] - shot_duration) < 0.01 and visual_clip.is_file():
+            shot_duration = (round(visual_idx * planned_duration * FPS) - round((visual_idx - 1) * planned_duration * FPS)) / FPS
+            require_video = planned_type == "video"
+            if (prior and prior.get("style_version") == VISUAL_STYLE_VERSION
+                    and prior.get("media_type") == planned_type
+                    and abs(prior["duration"] - shot_duration) < 0.01 and visual_clip.is_file()):
                 actual = get_media_duration(ffmpeg_exe, visual_clip)
                 if abs(actual - shot_duration) < 0.2:
                     visual_clips.append(visual_clip)
@@ -332,17 +381,22 @@ def _render_scheduled_parts(
             if lunar:
                 queries.extend(["Apollo Moon", "lunar surface", "Moon geology"])
             for query in queries:
-                if query in exhausted_queries:
+                query_key = (query, require_video)
+                if query_key in exhausted_queries:
                     continue
                 try:
                     media_path, resolved_type = fetch_nasa_media(
-                        query, "image", cache_dir,
+                        query, "video" if require_video else "image", cache_dir,
                         used_ids=used_media_ids, record_usage=True, strict=True,
                         nasa_only=lunar,
+                        require_video=require_video,
+                        min_duration=shot_duration if require_video else 0.0,
                     )
+                    if resolved_type != planned_type:
+                        raise RuntimeError(f"Expected {planned_type}, received {resolved_type}")
                     break
                 except RuntimeError:
-                    exhausted_queries.add(query)
+                    exhausted_queries.add(query_key)
             else:
                 raise RuntimeError(f"Unused documentary sources exhausted for {part_query!r}")
             if media_path.resolve() in part_media:
@@ -351,10 +405,20 @@ def _render_scheduled_parts(
             used_media_ids.add(f"local:{media_path.resolve()}")
             print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{visuals_per_part}] "
                   f"{ep_title} ({resolved_type}: {media_path.name})")
-            create_part_visual_loop(ffmpeg_exe, media_path, resolved_type, mascot_mov, wm_png, overlay_png, visual_clip, duration=shot_duration)
+            shot_start = round((visual_idx - 1) * planned_duration * FPS) / FPS
+            cues = [dict(cue, start=cue["start"] - shot_start, end=cue["end"] - shot_start)
+                    for cue in (cues_by_part or {}).get(p_idx, [])
+                    if shot_start <= cue["start"] and cue["end"] <= shot_start + shot_duration]
+            metadata = _NASA_SELECTED_METADATA.get(media_path.name, {})
+            caption = "ARCHIVE IMAGE"
+            if metadata:
+                caption = "NASA ARCHIVE  /  " + str(metadata.get("title", metadata.get("nasa_id", "")))
+            create_part_visual_loop(ffmpeg_exe, media_path, resolved_type, mascot_mov, wm_png, overlay_png, visual_clip,
+                                    duration=shot_duration, chapter_opening=(visual_idx == 1), archive_caption=caption, text_cues=cues)
             visual_clips.append(visual_clip)
             manifest.append({"part": p_idx, "visual": visual_idx, "query": query,
-                             "source": media_path.name, "duration": shot_duration})
+                             "source": media_path.name, "duration": shot_duration,
+                             "media_type": resolved_type, "style_version": VISUAL_STYLE_VERSION})
             out_mp4.with_suffix(".visuals.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         visual_list = work / f"part_{p_idx:02d}_visuals.txt"
         visual_list.write_text("\n".join(f"file '{p.name}'" for p in visual_clips), encoding="utf-8")
@@ -427,7 +491,13 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
         dur = get_media_duration(ffmpeg_exe, mp3)
         scheduled.append((ch_title, part_query, mp3, dur))
 
-    chapters_meta, _ = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4, resume=resume)
+    cues_by_part = {}
+    elapsed = 0.0
+    for idx, (_, _, _, duration) in enumerate(scheduled, start=1):
+        # The listening/sleep portion stays quiet: no statistic animations after minute three.
+        cues_by_part[idx] = sentence_cues(work / f"ch_{idx:02d}.srt", before=max(0.0, 180.0 - elapsed))
+        elapsed += duration
+    chapters_meta, _ = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4, resume=resume, cues_by_part=cues_by_part)
 
     title = str(data.get("title", slug)).strip()[:100]
     desc = str(data.get("description", f"Drift into deep sleep with {title}.")).strip()

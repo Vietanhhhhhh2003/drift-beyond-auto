@@ -46,9 +46,27 @@ use the same environment variables as the GitHub workflows.
 
 ## Sleep documentary visuals
 
+Approved on 2026-12-15 as the default for future long documentaries and sleep
+compilations: archival mixed media with minimal text animation. Reference style:
+`archive-mixed-media-v2` (40-second preview reviewed by the channel owner).
+
 Both long documentaries and sleep compilations use `rendering/sleep.py`. Each
-narrated part now uses a fresh source approximately every 32 seconds, without
-looping the montage. Provider IDs, filenames and SHA-256 content hashes are checked
+narrated part uses a fresh source at most every 16 seconds, without
+looping the montage. The visual plan allocates 80% of narration time to footage
+and 20% to archive imagery. Footage runs forward at 30 fps. Sources shorter than
+their planned shot are skipped; missing footage stops production rather than
+substituting photos. Archive images and charts stay stationary and fit completely
+inside the frame, with a separate source caption when metadata is available.
+Parallax is disabled for documentary sources; any future use must be restricted
+to explicitly identified illustrations.
+
+Shots use 0.25-second fades through black, preserving narration and chapter timing.
+Chapter titles and the mascot appear only during the first six seconds of a chapter.
+Up to two statistic captions follow their spoken sentences during the opening
+three minutes; later listening/sleep sections have no statistic animations.
+Old visual-style renders are invalidated on resume.
+
+Provider IDs, filenames and SHA-256 content hashes are checked
 against persistent history. Image difference hashes also reject resized copies.
 Strict documentary renders stop if real unused sources
 are exhausted. A source manifest is saved alongside the video and under

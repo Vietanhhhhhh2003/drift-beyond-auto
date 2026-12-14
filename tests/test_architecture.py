@@ -40,7 +40,8 @@ class ArchitectureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             work = Path(temp)
             commands = []
-            assets = [(work / f'asset_{i}.mp4', 'video') for i in range(12)]
+            assets = [(work / f'asset_{i}.jpg' if (i + 1) % 5 == 0 else work / f'asset_{i}.mp4',
+                       'image' if (i + 1) % 5 == 0 else 'video') for i in range(25)]
             with patch.object(sleep, 'ensure_space_mascot', return_value=work / 'mascot.mov'), \
                  patch.object(sleep, 'PROJECT_ROOT', work), \
                  patch.object(sleep, 'create_watermark_png', return_value=work / 'watermark.png'), \
@@ -50,10 +51,11 @@ class ArchitectureTests(unittest.TestCase):
                  patch.object(sleep, 'create_part_visual_loop') as render, \
                  patch.object(sleep, 'run_cmd', side_effect=commands.append):
                 chapters, _ = sleep._render_scheduled_parts('ffmpeg', [('Moon', 'moon', work / 'voice.mp3', 120.0), ('Ice', 'ice', work / 'voice2.mp3', 180.0)], work, work, work / 'out.mp4')
-            self.assertEqual(fetch.call_count, 10)
-            self.assertEqual(render.call_count, 10)
+            self.assertEqual(fetch.call_count, 25)
+            self.assertEqual(render.call_count, 25)
+            self.assertEqual(sum(c.kwargs['require_video'] for c in fetch.call_args_list), 20)
             self.assertEqual(chapters, ['00:00 Part 1: Moon', '02:00 Part 2: Ice'])
-            for index, count in ((1, 4), (2, 6)):
+            for index, count in ((1, 10), (2, 15)):
                 self.assertEqual(len((work / f'part_{index:02d}_visuals.txt').read_text().splitlines()), count)
             mux = [c for c in commands if str(c[-1]).endswith(('part_full_01.mp4', 'part_full_02.mp4'))]
             self.assertEqual([c[c.index('-t') + 1] for c in mux], ['120.00', '180.00'])
@@ -70,11 +72,12 @@ class ArchitectureTests(unittest.TestCase):
         import json
         with tempfile.TemporaryDirectory() as temp:
             work = Path(temp)
-            entries = [{'part': 1, 'visual': i, 'query': 'moon', 'source': f'asset{i}.jpg', 'duration': 2.0} for i in (1, 2)]
+            entries = [{'part': 1, 'visual': i, 'query': 'moon', 'source': f'asset{i}.mp4', 'duration': 0.8,
+                        'style_version': sleep.VISUAL_STYLE_VERSION, 'media_type': 'image' if i == 5 else 'video'} for i in range(1, 6)]
             (work / 'out.visuals.json').write_text(json.dumps(entries))
-            for i in (1, 2):
+            for i in range(1, 6):
                 (work / f'part_01_visual_{i:02d}.mp4').write_bytes(b'completed clip')
-            with patch.object(sleep, 'PROJECT_ROOT', work), patch.object(sleep, 'ensure_space_mascot'), patch.object(sleep, 'create_watermark_png'), patch.object(sleep, 'generate_space_ambient'), patch.object(sleep, 'create_part_overlay_png'), patch.object(sleep, 'get_media_duration', return_value=2.0), patch.object(sleep, 'run_cmd'), patch.object(sleep, 'fetch_nasa_media') as fetch, patch.object(sleep, 'create_part_visual_loop') as render:
+            with patch.object(sleep, 'PROJECT_ROOT', work), patch.object(sleep, 'ensure_space_mascot'), patch.object(sleep, 'create_watermark_png'), patch.object(sleep, 'generate_space_ambient'), patch.object(sleep, 'create_part_overlay_png'), patch.object(sleep, 'get_media_duration', return_value=0.8), patch.object(sleep, 'run_cmd'), patch.object(sleep, 'fetch_nasa_media') as fetch, patch.object(sleep, 'create_part_visual_loop') as render:
                 sleep._render_scheduled_parts('ffmpeg', [('Moon', 'moon', work / 'voice.mp3', 4.0)], work, work, work / 'out.mp4', visual_seconds=2.0, resume=True)
             fetch.assert_not_called()
             render.assert_not_called()

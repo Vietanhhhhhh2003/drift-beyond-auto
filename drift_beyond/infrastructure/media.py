@@ -215,8 +215,9 @@ def _fetch_nasa_only(
     registry_path: Path,
     record_usage: bool,
     session: requests.Session,
+    *, require_video: bool = False,
 ) -> tuple[Path, str] | None:
-    search_order = [media_type] if media_type == "image" else ["video", "image"]
+    search_order = ["video"] if require_video else ([media_type] if media_type == "image" else ["video", "image"])
 
     for current_type in search_order:
         for page in range(1, 11):
@@ -361,6 +362,7 @@ def _fetch_pexels_media(
     registry_path: Path,
     record_usage: bool,
     session: requests.Session,
+    *, require_video: bool = False,
 ) -> tuple[Path, str] | None:
     """Optional Pexels API source (videos & photos) when PEXELS_API_KEY is set."""
     api_key = os.getenv("PEXELS_API_KEY", "").strip()
@@ -393,6 +395,8 @@ def _fetch_pexels_media(
                     )
                     if res is not None:
                         return res
+        if require_video:
+            return None
         resp = session.get(
             "https://api.pexels.com/v1/search",
             params={"query": query, "orientation": "landscape", "per_page": 15},
@@ -426,6 +430,7 @@ def _fetch_pixabay_media(
     registry_path: Path,
     record_usage: bool,
     session: requests.Session,
+    *, require_video: bool = False,
 ) -> tuple[Path, str] | None:
     """Optional Pixabay API source (videos & photos) when PIXABAY_API_KEY is set."""
     api_key = os.getenv("PIXABAY_API_KEY", "").strip()
@@ -453,6 +458,8 @@ def _fetch_pixabay_media(
                     )
                     if res is not None:
                         return res
+        if require_video:
+            return None
         resp = session.get(
             "https://pixabay.com/api/",
             params={"key": api_key, "q": query, "image_type": "photo", "orientation": "horizontal", "per_page": 15},
@@ -484,6 +491,7 @@ def _fetch_media_candidate(
     used_ids: set[str] | None = None,
     record_usage: bool = True,
     nasa_only: bool = False,
+    require_video: bool = False,
 ) -> tuple[Path, str]:
     """
     Download a Public Domain / CC video or image matching `query`, skipping any asset ID in `used_ids`.
@@ -497,6 +505,17 @@ def _fetch_media_candidate(
 
     session = requests.Session()
     session.headers.update({"User-Agent": "yt-space-auto/1.0"})
+    if require_video:
+        providers = [_fetch_nasa_only] if nasa_only else (
+            [_fetch_pexels_media, _fetch_pixabay_media, _fetch_nasa_only]
+            if _is_ocean_query(query) else [_fetch_nasa_only, _fetch_pexels_media, _fetch_pixabay_media]
+        )
+        for provider in providers:
+            result = provider(query, "video", cache_dir, used_ids, registry_path,
+                              record_usage, session, require_video=True)
+            if result is not None and result[1] == "video":
+                return result
+        raise RuntimeError(f"No unused video footage for {query!r}; photo substitution is disabled")
     if nasa_only:
         result = _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session)
         if result is None:
@@ -559,7 +578,7 @@ def similar_image(signature: str, exclusions: set[str]) -> bool:
                for old in exclusions if old.startswith("dhash:"))
 
 
-def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=True, *, strict=False, nasa_only=False):
+def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=True, *, strict=False, nasa_only=False, require_video=False, min_duration=0.0):
     """Reserve globally unique sources by provider ID, file name and content hash.
 
     Strict documentary renders stop when real sources are exhausted. They never
@@ -571,10 +590,26 @@ def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=T
         if used_ids is not None:
             excluded.update(used_ids)
         for _ in range(40):
-            if nasa_only:
+            if require_video:
+                path, kind = _fetch_media_candidate(query, "video", cache_dir, excluded, False,
+                                                   nasa_only=nasa_only, require_video=True)
+                if kind != "video":
+                    raise RuntimeError(f"Video footage required for {query!r}")
+            elif nasa_only:
                 path, kind = _fetch_media_candidate(query, media_type, cache_dir, excluded, False, nasa_only=True)
             else:
                 path, kind = _fetch_media_candidate(query, media_type, cache_dir, excluded, False)
+            if kind == "video" and min_duration > 0:
+                import imageio_ffmpeg
+                from drift_beyond.infrastructure.ffmpeg import get_media_duration
+                try:
+                    source_duration = get_media_duration(imageio_ffmpeg.get_ffmpeg_exe(), path)
+                except RuntimeError:
+                    excluded.add("file:" + path.name)
+                    continue
+                if source_duration + 1 / 30 < min_duration:
+                    excluded.add("file:" + path.name)
+                    continue
             if "fallback" in path.name:
                 if strict:
                     raise RuntimeError(f"No unused real documentary media available for {query!r}")
