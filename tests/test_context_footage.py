@@ -1,0 +1,82 @@
+"""Regression checks for exhausted searches and explicitly approved context footage."""
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import MagicMock, patch
+
+from drift_beyond.infrastructure import media
+from drift_beyond.rendering import sleep
+
+
+class ContextFootageTests(unittest.TestCase):
+    def test_pexels_pages_past_used_results_and_skips_short_clips(self):
+        session = MagicMock()
+        responses = []
+        for payload in (
+            {'videos': [{'id': 1, 'duration': 30}], 'next_page': 'page2'},
+            {'videos': [
+                {'id': 2, 'duration': 2},
+                {'id': 3, 'duration': 30, 'video_files': [
+                    {'width': 1280, 'file_type': 'video/mp4', 'link': 'https://example.invalid/3.mp4'}]},
+            ]},
+        ):
+            response = MagicMock(status_code=200)
+            response.json.return_value = payload
+            responses.append(response)
+        session.get.side_effect = responses
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.dict(os.environ, {'PEXELS_API_KEY': 'test'}), \
+                patch.dict(media._PEXELS_SEARCH_CACHE, {}, clear=True), \
+                patch.object(media, '_download_and_register', return_value=(Path(folder) / '3.mp4', 'video')) as download:
+            root = Path(folder)
+            for _ in range(2):
+                result = media._fetch_pexels_media('star field', 'video', root,
+                    {'pexels_v_1'}, root / 'ids.json', False, session, require_video=True, min_duration=16)
+                self.assertEqual(result[1], 'video')
+            self.assertEqual([call.kwargs['params']['page'] for call in session.get.call_args_list], [1, 2])
+            self.assertTrue(all(call.args[3] == 'pexels_v_3' for call in download.call_args_list))
+
+    def test_context_is_used_only_after_exact_search_fails_and_is_labeled(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            counter = 0
+            def fetch(query, kind, *args, **kwargs):
+                nonlocal counter
+                if query == 'Delta Cephei variable':
+                    raise RuntimeError('No unused footage')
+                counter += 1
+                return root / f'{counter}.{"mp4" if kind == "video" else "jpg"}', kind
+            with patch.object(sleep, 'ensure_space_mascot'), \
+                    patch.object(sleep, 'create_watermark_png'), \
+                    patch.object(sleep, 'generate_space_ambient'), \
+                    patch.object(sleep, 'create_part_overlay_png'), \
+                    patch.object(sleep, 'fetch_nasa_media', side_effect=fetch) as search, \
+                    patch.object(sleep, 'create_part_visual_loop') as render, \
+                    patch.object(sleep, 'run_cmd'):
+                sleep._render_scheduled_parts('ffmpeg', [('Star', 'Delta Cephei variable', root / 'voice.mp3', 60)],
+                    root, root, root / 'out.mp4', context_queries_by_part={1: ['starry night sky']})
+            self.assertEqual(search.call_args_list[0].args[0], 'Delta Cephei variable')
+            self.assertTrue(all(c.kwargs['strict'] for c in search.call_args_list))
+            self.assertTrue(all(c.kwargs['illustration_caption'].startswith('ILLUSTRATIVE') for c in render.call_args_list))
+            entries = json.loads((root / 'out.visuals.json').read_text())
+            self.assertTrue(all(e['illustrative'] for e in entries))
+            self.assertEqual(len({e['source'] for e in entries}), len(entries))
+
+    def test_context_video_caption_is_rendered_without_looping_source(self):
+        with patch.object(sleep, 'get_media_duration', return_value=30), \
+                patch.object(sleep, 'archive_label', return_value=Path('label.png')) as label, \
+                patch.object(sleep, 'run_cmd') as run:
+            sleep.create_part_visual_loop('ffmpeg', Path('stars.mp4'), 'video', Path('mascot.mov'),
+                Path('wm.png'), Path('title.png'), Path('out.mp4'), 16,
+                illustration_caption='ILLUSTRATIVE FOOTAGE / STARRY NIGHT SKY')
+        self.assertEqual(label.call_args.args[1], 'ILLUSTRATIVE FOOTAGE / STARRY NIGHT SKY')
+        command = run.call_args.args[0]
+        self.assertIn('label.png', command)
+        self.assertEqual(command[:4], ['ffmpeg', '-y', '-i', 'stars.mp4'])
+        self.assertNotIn('zoompan', command[command.index('-filter_complex') + 1])
+
+
+if __name__ == '__main__':
+    unittest.main()

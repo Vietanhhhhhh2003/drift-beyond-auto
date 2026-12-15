@@ -78,6 +78,7 @@ def create_part_visual_loop(
     chapter_opening: bool = True,
     archive_caption: str = "ARCHIVE IMAGE",
     text_cues: list[dict] | None = None,
+    illustration_caption: str | None = None,
 ) -> Path:
     """Render forward footage or an uncropped, stationary archive photo."""
     if resolved_type == "video":
@@ -125,8 +126,8 @@ def create_part_visual_loop(
         graph.append("[3:v]nullsink")
     extra_inputs = []
     next_input = 4
-    if resolved_type != "video":
-        label = archive_label(out_mp4.with_suffix(".archive.png"), archive_caption)
+    if resolved_type != "video" or illustration_caption:
+        label = archive_label(out_mp4.with_suffix(".archive.png"), illustration_caption or archive_caption)
         extra_inputs.extend(["-loop", "1", "-i", str(label)])
         graph.append(f"{current}[{next_input}:v]overlay=0:0[archive]")
         current = "[archive]"
@@ -331,6 +332,7 @@ def _render_scheduled_parts(
     visual_seconds: float = 16.0,
     resume: bool = False,
     cues_by_part: dict[int, list[dict]] | None = None,
+    context_queries_by_part: dict[int, list[str]] | None = None,
 ) -> tuple[list[str], Path | None]:
     """Render a montage of distinct visuals for each narrated part."""
     if visual_seconds <= 0:
@@ -376,7 +378,8 @@ def _render_scheduled_parts(
                     part_media.add((cache_dir / prior["source"]).resolve())
                     print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{visuals_per_part}] Reusing verified render")
                     continue
-            queries = [part_query]
+            context_queries = (context_queries_by_part or {}).get(p_idx, [])
+            queries = list(dict.fromkeys([part_query, *context_queries]))
             lunar = is_earth_moon_query(part_query)
             if lunar:
                 queries.extend(["Apollo Moon", "lunar surface", "Moon geology"])
@@ -395,7 +398,8 @@ def _render_scheduled_parts(
                     if resolved_type != planned_type:
                         raise RuntimeError(f"Expected {planned_type}, received {resolved_type}")
                     break
-                except RuntimeError:
+                except RuntimeError as exc:
+                    print(f"No usable {planned_type} for {query!r}: {exc}")
                     exhausted_queries.add(query_key)
             else:
                 raise RuntimeError(f"Unused documentary sources exhausted for {part_query!r}")
@@ -410,15 +414,19 @@ def _render_scheduled_parts(
                     for cue in (cues_by_part or {}).get(p_idx, [])
                     if shot_start <= cue["start"] and cue["end"] <= shot_start + shot_duration]
             metadata = _NASA_SELECTED_METADATA.get(media_path.name, {})
+            illustrative = query != part_query and query in context_queries
+            illustration_caption = ("ILLUSTRATIVE FOOTAGE / " if require_video else "ILLUSTRATIVE IMAGE / ") + query.upper() if illustrative else None
             caption = "ARCHIVE IMAGE"
             if metadata:
                 caption = "NASA ARCHIVE  /  " + str(metadata.get("title", metadata.get("nasa_id", "")))
             create_part_visual_loop(ffmpeg_exe, media_path, resolved_type, mascot_mov, wm_png, overlay_png, visual_clip,
-                                    duration=shot_duration, chapter_opening=(visual_idx == 1), archive_caption=caption, text_cues=cues)
+                                    duration=shot_duration, chapter_opening=(visual_idx == 1), archive_caption=caption, text_cues=cues,
+                                    illustration_caption=illustration_caption)
             visual_clips.append(visual_clip)
             manifest.append({"part": p_idx, "visual": visual_idx, "query": query,
                              "source": media_path.name, "duration": shot_duration,
-                             "media_type": resolved_type, "style_version": VISUAL_STYLE_VERSION})
+                             "media_type": resolved_type, "style_version": VISUAL_STYLE_VERSION,
+                             "illustrative": illustrative, "source_label": illustration_caption or caption})
             out_mp4.with_suffix(".visuals.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         visual_list = work / f"part_{p_idx:02d}_visuals.txt"
         visual_list.write_text("\n".join(f"file '{p.name}'" for p in visual_clips), encoding="utf-8")
@@ -497,7 +505,14 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
         # The listening/sleep portion stays quiet: no statistic animations after minute three.
         cues_by_part[idx] = sentence_cues(work / f"ch_{idx:02d}.srt", before=max(0.0, 180.0 - elapsed))
         elapsed += duration
-    chapters_meta, _ = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4, resume=resume, cues_by_part=cues_by_part)
+    context_queries_by_part = {}
+    for idx, scene in enumerate(scenes, start=1):
+        queries = scene.get("context_visual_queries", [])
+        if not isinstance(queries, list) or any(not isinstance(q, str) or not q.strip() for q in queries):
+            raise ValueError("context_visual_queries must contain non-empty search strings")
+        context_queries_by_part[idx] = [q.strip() for q in queries]
+    chapters_meta, _ = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4, resume=resume, cues_by_part=cues_by_part,
+                                             context_queries_by_part=context_queries_by_part)
 
     title = str(data.get("title", slug)).strip()[:100]
     desc = str(data.get("description", f"Drift into deep sleep with {title}.")).strip()

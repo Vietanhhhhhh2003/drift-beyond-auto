@@ -354,6 +354,9 @@ def _fetch_openverse_media(
     return None
 
 
+_PEXELS_SEARCH_CACHE: dict[tuple[str, int], dict] = {}
+
+
 def _fetch_pexels_media(
     query: str,
     media_type: str,
@@ -362,7 +365,7 @@ def _fetch_pexels_media(
     registry_path: Path,
     record_usage: bool,
     session: requests.Session,
-    *, require_video: bool = False,
+    *, require_video: bool = False, min_duration: float = 0.0,
 ) -> tuple[Path, str] | None:
     """Optional Pexels API source (videos & photos) when PEXELS_API_KEY is set."""
     api_key = os.getenv("PEXELS_API_KEY", "").strip()
@@ -371,14 +374,23 @@ def _fetch_pexels_media(
     headers = {"Authorization": api_key, "User-Agent": "yt-space-auto/1.0"}
     try:
         if media_type == "video":
-            resp = session.get(
-                "https://api.pexels.com/videos/search",
-                params={"query": query, "orientation": "landscape", "per_page": 15},
-                headers=headers,
-                timeout=20,
-            )
-            if resp.status_code == 200:
-                for vid in resp.json().get("videos", []):
+            for page in range(1, 11):
+                cache_key = (query, page)
+                if cache_key not in _PEXELS_SEARCH_CACHE:
+                    resp = session.get(
+                        "https://api.pexels.com/videos/search",
+                        params={"query": query, "orientation": "landscape", "per_page": 80, "page": page},
+                        headers=headers,
+                        timeout=20,
+                    )
+                    if resp.status_code != 200:
+                        print(f"Pexels video search failed ({resp.status_code}) for {query!r}, page {page}")
+                        break
+                    _PEXELS_SEARCH_CACHE[cache_key] = resp.json()
+                payload = _PEXELS_SEARCH_CACHE[cache_key]
+                for vid in payload.get("videos", []):
+                    if float(vid.get("duration") or 0) + 1 / 30 < min_duration:
+                        continue
                     pid = f"pexels_v_{vid.get('id')}"
                     if pid in used_ids:
                         continue
@@ -395,6 +407,8 @@ def _fetch_pexels_media(
                     )
                     if res is not None:
                         return res
+                if not payload.get("next_page"):
+                    break
         if require_video:
             return None
         resp = session.get(
@@ -492,6 +506,7 @@ def _fetch_media_candidate(
     record_usage: bool = True,
     nasa_only: bool = False,
     require_video: bool = False,
+    min_duration: float = 0.0,
 ) -> tuple[Path, str]:
     """
     Download a Public Domain / CC video or image matching `query`, skipping any asset ID in `used_ids`.
@@ -512,7 +527,8 @@ def _fetch_media_candidate(
         )
         for provider in providers:
             result = provider(query, "video", cache_dir, used_ids, registry_path,
-                              record_usage, session, require_video=True)
+                              record_usage, session, require_video=True,
+                              **({"min_duration": min_duration} if provider is _fetch_pexels_media else {}))
             if result is not None and result[1] == "video":
                 return result
         raise RuntimeError(f"No unused video footage for {query!r}; photo substitution is disabled")
@@ -592,7 +608,7 @@ def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=T
         for _ in range(40):
             if require_video:
                 path, kind = _fetch_media_candidate(query, "video", cache_dir, excluded, False,
-                                                   nasa_only=nasa_only, require_video=True)
+                                                   nasa_only=nasa_only, require_video=True, min_duration=min_duration)
                 if kind != "video":
                     raise RuntimeError(f"Video footage required for {query!r}")
             elif nasa_only:

@@ -21,7 +21,19 @@ The weekly sleep workflow is manual and requires a fresh unpublished source scri
 
 Run `49459403413` was dispatched by Windows at 10:59 Vietnam time. It failed during
 rendering with `Unused documentary sources exhausted for 'Delta Cephei variable'`.
-Scheduling changes do not replenish documentary footage. Strict source uniqueness
-and footage requirements remain enforced, so that episode needs sufficient vetted
-unused footage before it can complete. `GEMINI_API_KEY` is also absent from GitHub
+Run `49480797671`, dispatched independently of Windows at 13:37, failed at the
+same query. The exact NASA search has no video results. The Pexels adapter also
+stopped after the first 15 results, making exhaustion premature.
+
+The owner approved relevant illustrative footage on 2026-12-15. The Cepheid script
+now specifies chapter-specific `context_visual_queries` for star fields and
+observatories. Rendering tries the original query first, then those explicit
+queries; contextual shots display an `ILLUSTRATIVE FOOTAGE` or `ILLUSTRATIVE IMAGE`
+caption and are identified in the source manifest. Other scripts retain their
+existing search policy. Pexels video searches paginate up to 800 candidates and
+cache successful search pages within a run to reduce API usage. Short clips are
+filtered by reported duration before download and verified with FFmpeg afterward.
+Strict source uniqueness and footage requirements remain enforced.
+
+`GEMINI_API_KEY` is also absent from GitHub
 Secrets: when the queued scripts run out, the pipeline skips new video production.
