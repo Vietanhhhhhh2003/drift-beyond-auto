@@ -1,4 +1,19 @@
+param(
+    [switch]$EnableLocalFallback
+)
+
 $ErrorActionPreference = 'Stop'
+
+# GitHub schedules production on hosted runners, even while this PC is off.
+# A local missed trigger must not silently dispatch production when the PC starts.
+if (-not $EnableLocalFallback) {
+    $existing = Get-ScheduledTask -TaskName 'DriftBeyond_DailyAuto' -ErrorAction SilentlyContinue
+    if ($existing) {
+        Disable-ScheduledTask -InputObject $existing | Out-Null
+    }
+    Write-Output 'GitHub-hosted scheduling is primary. Windows fallback is disabled.'
+    return
+}
 
 $gh = (Get-Command gh.exe -ErrorAction Stop).Source
 $script = Join-Path $PSScriptRoot 'dispatch_daily_workflow.ps1'
@@ -15,6 +30,6 @@ $task = @{
     )
     Settings = $settings
     Principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive
-    Description = 'Check the daily GitHub workflow at 05:00 and 09:15 and dispatch if needed.'
+    Description = 'Optional local fallback only: dispatch GitHub at 05:00 and 09:15; requires this PC to be on.'
 }
 Register-ScheduledTask @task -Force
