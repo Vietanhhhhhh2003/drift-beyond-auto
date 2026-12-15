@@ -1,0 +1,57 @@
+[
+  {
+    "part": 1,
+    "visual": 1,
+    "query": "starry night sky",
+    "source": "1.mp4",
+    "duration": 12.0,
+    "media_type": "video",
+    "style_version": "archive-mixed-media-v2",
+    "illustrative": true,
+    "source_label": "ILLUSTRATIVE FOOTAGE / STARRY NIGHT SKY"
+  },
+  {
+    "part": 1,
+    "visual": 2,
+    "query": "starry night sky",
+    "source": "2.mp4",
+    "duration": 12.0,
+    "media_type": "video",
+    "style_version": "archive-mixed-media-v2",
+    "illustrative": true,
+    "source_label": "ILLUSTRATIVE FOOTAGE / STARRY NIGHT SKY"
+  },
+  {
+    "part": 1,
+    "visual": 3,
+    "query": "starry night sky",
+    "source": "3.mp4",
+    "duration": 12.0,
+    "media_type": "video",
+    "style_version": "archive-mixed-media-v2",
+    "illustrative": true,
+    "source_label": "ILLUSTRATIVE FOOTAGE / STARRY NIGHT SKY"
+  },
+  {
+    "part": 1,
+    "visual": 4,
+    "query": "starry night sky",
+    "source": "4.mp4",
+    "duration": 12.0,
+    "media_type": "video",
+    "style_version": "archive-mixed-media-v2",
+    "illustrative": true,
+    "source_label": "ILLUSTRATIVE FOOTAGE / STARRY NIGHT SKY"
+  },
+  {
+    "part": 1,
+    "visual": 5,
+    "query": "starry night sky",
+    "source": "5.jpg",
+    "duration": 12.0,
+    "media_type": "image",
+    "style_version": "archive-mixed-media-v2",
+    "illustrative": true,
+    "source_label": "ILLUSTRATIVE IMAGE / STARRY NIGHT SKY"
+  }
+]
