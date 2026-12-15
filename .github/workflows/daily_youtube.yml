@@ -2,9 +2,12 @@ name: Drift Beyond Daily YouTube Auto
 
 on:
   schedule:
-    # Windows checks at 05:00 and 09:15 Vietnam time. GitHub backs it up at 05:07 and 06:37.
+    # GitHub-hosted scheduling; the owner's computer can remain powered off.
+    # UTC -> Vietnam: 05:07, 06:37, 09:17, 12:17.
+    # Later triggers retry missed/failed runs; the YouTube guard prevents duplicate uploads.
     - cron: '7 22 * * *'
     - cron: '37 23 * * *'
+    - cron: '17 2,5 * * *'
   workflow_dispatch:
     inputs:
       force_run:
