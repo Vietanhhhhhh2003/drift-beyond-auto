@@ -1,9 +1,20 @@
 # Nhật ký dự án — Kênh YouTube **Drift Beyond**
 
-**Ngày chốt:** 27/11/2026  
+**Cập nhật gần nhất:** 11/12/2026
+
 **Thư mục gốc:** `D:\yt-space-auto`
 
+## Báo cáo tiến độ ngày 11/12/2026
+
+- **Số liệu kênh.** YouTube ghi nhận **58 người đăng ký, 4.658 lượt xem và 50 video công khai** tại thời điểm báo cáo. Trong kỳ 13/11–11/12, Mỹ dẫn đầu các thị trường có dữ liệu với **1.614 lượt xem và 904 phút xem**, tiếp theo là Ấn Độ (161 lượt xem) và Anh (106). [Kênh Drift Beyond](https://www.youtube.com/@DriftBeyondDocs)
+- **Đã đăng ngày 11/12.** *How Antarctic Ice Moves the Deepest Ocean* (1 giờ 18 phút 41 giây) đạt 2 lượt xem. Hai Shorts đi kèm đạt 49 và 19 lượt xem. GitHub Actions hoàn tất khoảng 11:28 giờ Việt Nam, gồm cả bước cập nhật hàng đợi và bình luận. [Video dài](https://youtu.be/ohBk7wrB3oU) · [Short 1](https://youtu.be/udrlifJ-F5A) · [Short 2](https://youtu.be/gJSw06hWOVs) · [Lần chạy GitHub Actions](https://github.com/Vietanhhhhhh2003/drift-beyond-auto/actions/runs/48710227893)
+- **Kết quả ngày 10/12.** *Why Some Dying Stars Are Turning Into Crystal* đạt 53 lượt xem. Short *Stars Can Freeze While Still Blazing Hot* đạt 385 lượt xem và 15 lượt thích, dẫn đầu trong 25 video gần nhất được truy xuất. [Video dài](https://youtu.be/Q6BCm81b11Q) · [Short](https://youtu.be/d3q0G7WrfKg)
+- **Hàng đợi tháng 12.** Nhánh `main` trên GitHub còn **13 kịch bản phim tài liệu dài** từ 14/12 đến 31/12. Tập kế tiếp trong hàng đợi là *Moonquakes: What Apollo Found Beneath the Dust* (14/12). Workflow bỏ qua bước sản xuất ngày 12–13/12 theo cấu hình dành cho nội dung cuối tuần đã lên lịch. [Hàng đợi trên GitHub](https://github.com/Vietanhhhhhh2003/drift-beyond-auto/tree/main/queue/long)
+- **Lịch vận hành hiện tại.** Pipeline sản xuất một phim dài kèm hai Shorts vào thứ Hai, Ba, Năm, Sáu và Chủ nhật. Bước bình luận chạy hằng ngày khi xác thực YouTube thành công. GitHub Actions có hai mốc kích hoạt dự phòng lúc 05:07 và 06:37 giờ Việt Nam. Workflow Black Screen Sleep 3 giờ hiện được kích hoạt thủ công. [Workflow hằng ngày](.github/workflows/daily_youtube.yml) · [Workflow Black Screen Sleep](.github/workflows/weekly_sleep_3h.yml)
+
 ---
+
+## Mốc khởi động ngày 27/11/2026
 
 ## 1. Thông tin kênh & Nhận diện thương hiệu
 - **Tên kênh:** `Drift Beyond`

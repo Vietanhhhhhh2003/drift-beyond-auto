@@ -68,7 +68,7 @@ def get_youtube_service(secrets_path: Path, token_path: Path):
                 if os.getenv("CI") or os.getenv("GITHUB_ACTIONS"):
                     raise SystemExit(
                         f"YouTube OAuth refresh failed in CI ({exc}). "
-                        "Re-authenticate locally and update YOUTUBE_TOKEN_JSON secret."
+                        "Re-authenticate locally and update YOUTUBE_TOKEN secret."
                     ) from exc
                 print(f"OAuth token expired/revoked ({exc}); starting browser login...")
         if not refreshed:
