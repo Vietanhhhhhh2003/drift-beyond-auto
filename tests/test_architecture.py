@@ -64,7 +64,7 @@ class ArchitectureTests(unittest.TestCase):
     def test_repeated_visual_stops_production(self):
         with tempfile.TemporaryDirectory() as temp:
             work = Path(temp)
-            with patch.object(sleep, 'ensure_space_mascot'), patch.object(sleep, 'create_watermark_png'), patch.object(sleep, 'generate_space_ambient'), patch.object(sleep, 'create_part_overlay_png'), patch.object(sleep, 'create_part_visual_loop'), patch.object(sleep, 'fetch_nasa_media', return_value=(work / 'same.mp4', 'video')):
+            with patch.object(sleep, 'PROJECT_ROOT', work), patch.object(sleep, 'ensure_space_mascot'), patch.object(sleep, 'create_watermark_png'), patch.object(sleep, 'generate_space_ambient'), patch.object(sleep, 'create_part_overlay_png'), patch.object(sleep, 'create_part_visual_loop'), patch.object(sleep, 'fetch_nasa_media', return_value=(work / 'same.mp4', 'video')):
                 with self.assertRaisesRegex(RuntimeError, 'Repeated visual'):
                     sleep._render_scheduled_parts('ffmpeg', [('Moon', 'moon', work / 'voice.mp3', 120.0)], work, work, work / 'out.mp4')
 

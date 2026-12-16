@@ -6,8 +6,8 @@ Updated: 2026-12-16. Operational details: [AUTOMATION.md](AUTOMATION.md).
 - Production runs on GitHub Actions from `main`; the owner's PC may remain off.
 - Vietnam schedule: 05:07, 06:37, 09:17 and 12:17, subject to GitHub delays.
 - Long uploads normally run Monday, Tuesday, Thursday, Friday and Sunday.
-  Wednesday and Saturday run comments only. A manual `force_run` bypasses the
-  rest-day and daily-upload checks; inspect the channel before using it.
+  Wednesday and Saturday run comments only unless publishing is unfinished.
+  A manual `force_run` overrides rest days while retaining duplicate protection.
 - `run_long_pipeline.py` consumes the first pending script in `queue/long/`,
   checks uniqueness, renders a documentary and two Shorts, then uploads publicly.
   Completed scripts move to `queue/long/done/`; history is committed to GitHub.
@@ -26,3 +26,6 @@ Updated: 2026-12-16. Operational details: [AUTOMATION.md](AUTOMATION.md).
 - Root scripts are compatibility entry points. Implementation lives under
   `drift_beyond/application`, `rendering`, `infrastructure` and `domain`.
 - Validation: `python -m unittest discover -s tests -v`.
+- Daily uploads checkpoint intent and IDs under `queue/publishing/`; retries
+  resume missing videos. An uncertain insert blocks until reconciled with YouTube.
+  See `AUTOMATION.md` for cache behavior, recovery and known limits.

@@ -48,7 +48,8 @@ class ContextFootageTests(unittest.TestCase):
                     raise RuntimeError('No unused footage')
                 counter += 1
                 return root / f'{counter}.{"mp4" if kind == "video" else "jpg"}', kind
-            with patch.object(sleep, 'ensure_space_mascot'), \
+            with patch.object(sleep, 'PROJECT_ROOT', root), \
+                    patch.object(sleep, 'ensure_space_mascot'), \
                     patch.object(sleep, 'create_watermark_png'), \
                     patch.object(sleep, 'generate_space_ambient'), \
                     patch.object(sleep, 'create_part_overlay_png'), \

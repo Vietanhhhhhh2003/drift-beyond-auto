@@ -9,9 +9,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
-import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 from drift_beyond.infrastructure.queue import cleanup_uploaded_files, load_published_titles, save_published_titles
@@ -19,9 +16,108 @@ from drift_beyond.application.content_generation import collect_existing_titles,
 from drift_beyond.rendering.shorts import build_short
 from drift_beyond.rendering.sleep import build_long_from_episode
 from drift_beyond.infrastructure.content_history import check_episode_uniqueness
+from drift_beyond.infrastructure.publishing import PublishJournal, file_hash, unfinished_episodes, publisher_lock
+from drift_beyond.infrastructure.youtube import UploadOptions, upload_video, get_youtube_service, find_uploaded_video
+
+
+def render_version(root: Path) -> str:
+    import hashlib
+    digest = hashlib.sha256()
+    paths = sorted((root / "drift_beyond" / "rendering").glob("*.py"))
+    paths += sorted((root / "drift_beyond" / "infrastructure").glob("*.py"))
+    for path in paths + [root / "requirements.txt", root / "requirements.lock"]:
+        if path.is_file():
+            digest.update(path.name.encode())
+            digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def publish_slot(journal: PublishJournal, slot: str, options: UploadOptions, render, youtube) -> str:
+    known = journal.video_id(slot)
+    if known:
+        print(f"Keeping uploaded {slot}: https://youtu.be/{known}")
+        return known
+    marker = journal.marker(slot)
+    found = find_uploaded_video(youtube, marker)
+    if found:
+        journal.uploaded(slot, found)
+        print(f"Recovered uploaded {slot}: https://youtu.be/{found}")
+        return found
+    entry = journal.data["slots"][slot]
+    if entry.get("phase") == "uploading":
+        raise RuntimeError(f"Upload outcome is uncertain for {slot} ({marker}). "
+                           "No matching video is visible yet. Check YouTube and reconcile the journal before retrying; "
+                           "automatic re-upload is blocked.")
+    version = render_version(journal.root)
+    files = entry.get("rendered_files", {})
+    reusable = (entry.get("render_version") == version and options.video.name in files
+                and all(Path(name).name == name and (options.video.parent / name).is_file()
+                        and file_hash(options.video.parent / name) == digest for name, digest in files.items()))
+    if not reusable:
+        result = render()
+        if result != options.video or not result.is_file() or result.stat().st_size == 0:
+            raise RuntimeError(f"Render did not produce the expected video: {options.video}")
+        companions = [options.video, options.video.with_suffix(".srt"),
+                      options.video.with_name(options.video.stem + "_youtube_meta.txt"),
+                      options.video.with_name(options.video.stem + "_thumbnail.jpg")]
+        entry["rendered_files"] = {path.name: file_hash(path) for path in companions if path.is_file()}
+        entry["render_version"] = version
+        entry["phase"] = "rendered"
+        journal.save()
+    # An intent is durably pushed BEFORE starting the external side effect.
+    entry["phase"] = "uploading"
+    journal.save()
+    options.marker = marker
+    video_id = upload_video(options, on_uploaded=lambda value: journal.uploaded(slot, value))
+    if journal.video_id(slot) != video_id:
+        raise RuntimeError("Uploader did not persist its returned video ID")
+    return video_id
+
+
+def publish_episode(ep_path: Path, out: Path, *, privacy: str, root: Path, keep_files: bool = False) -> None:
+    data = json.loads(ep_path.read_text(encoding="utf-8-sig"))
+    journal = PublishJournal(ep_path, root)
+    journal.save()
+    out.mkdir(parents=True, exist_ok=True)
+    youtube = get_youtube_service(root / "client_secrets.json", root / "youtube_token.json")
+    long_mp4 = out / f"{ep_path.stem}.mp4"
+    long_id = publish_slot(journal, "long", UploadOptions(
+        video=long_mp4, privacy=privacy, localize=True,
+        secrets=root / "client_secrets.json", token=root / "youtube_token.json",
+        auto_comment="Welcome to Drift Beyond! Which space or ocean mystery should we explore next?\n\n"
+                     "Support Drift Beyond: https://ko-fi.com/driftbeyond"),
+        lambda: build_long_from_episode(ep_path, long_mp4, resume=True), youtube)
+    for part in (1, 2):
+        slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", ep_path.stem).strip("_")
+        short_mp4 = out / f"{slug}_short_{part:02d}.mp4"
+        publish_slot(journal, f"short_{part}", UploadOptions(
+            video=short_mp4, privacy=privacy, related_url=f"https://youtu.be/{long_id}",
+            secrets=root / "client_secrets.json", token=root / "youtube_token.json",
+            auto_comment=f'Find "{data["title"]}" on Drift Beyond. Which mystery should we explore next?'),
+            lambda part=part: build_short(ep_path, out, part=part), youtube)
+    history = root / "queue" / "published_history.json"
+    titles = load_published_titles(history)
+    titles.add(data["title"].strip().lower())
+    save_published_titles(history, titles)
+    done = root / "queue" / "long" / "done" / ep_path.name
+    done.parent.mkdir(parents=True, exist_ok=True)
+    if ep_path.resolve() != done.resolve():
+        if done.exists():
+            raise RuntimeError(f"Archive already exists: {done}")
+        shutil.move(str(ep_path), str(done))
+    journal.data["completed"] = True
+    journal.save()
+    if not keep_files:
+        cleanup_uploaded_files(ep_path.stem, out, root / "work")
+        shutil.rmtree(root / "work" / f"long_{ep_path.stem}", ignore_errors=True)
 
 
 def main() -> None:
+    with publisher_lock(PROJECT_ROOT):
+        run_cli()
+
+
+def run_cli() -> None:
     base_dir = PROJECT_ROOT
     parser = argparse.ArgumentParser(description="Build & upload 1-3h documentary + 2 funnel Shorts.")
     parser.add_argument("--out", type=Path, default=base_dir / "output")
@@ -40,12 +136,12 @@ def main() -> None:
     existing_titles = collect_existing_titles(base_dir)
 
     pending = sorted(p for p in long_dir.iterdir() if p.is_file() and p.suffix.lower() == ".json")
-    ep_path: Path | None = None
-    for cand in pending:
-        try:
-            t = str(json.loads(cand.read_text(encoding="utf-8-sig")).get("title", "")).strip()
-        except Exception:
-            t = ""
+    unfinished = unfinished_episodes(base_dir)
+    if len(unfinished) > 1:
+        raise RuntimeError("Multiple unfinished episodes require reconciliation before publishing")
+    ep_path: Path | None = unfinished[0] if unfinished else None
+    for cand in ([] if ep_path else pending):
+        t = str(json.loads(cand.read_text(encoding="utf-8-sig")).get("title", "")).strip()
         if t and (t.lower() in published_titles or is_duplicate_title(t, [x for x in existing_titles if x.lower() != t.lower()])):
             print(f"Skipping duplicate queued long episode '{t}' ({cand.name})")
             shutil.move(str(cand), str(long_done / f"dup_{cand.name}"))
@@ -60,58 +156,10 @@ def main() -> None:
             return
         ep_path = generate_long_episode(api_key, base_dir, long_dir, parts_count=args.parts)
 
-    ep_data = json.loads(ep_path.read_text(encoding="utf-8-sig"))
-    ep_title = str(ep_data.get("title", ep_path.stem)).strip()
     issues = check_episode_uniqueness(ep_path, base_dir / "queue")
     if issues:
         raise RuntimeError("Content uniqueness check failed: " + "; ".join(issues))
-
-    args.out.mkdir(parents=True, exist_ok=True)
-    long_mp4 = args.out / f"{ep_path.stem}.mp4"
-    build_long_from_episode(ep_path, long_mp4)
-    short_mp4s = [build_short(ep_path, args.out, part=part) for part in (1, 2)]
-
-    py = sys.executable
-    uploader = base_dir / "upload_youtube.py"
-    long_cmd = [
-        py, "-u", str(uploader),
-        "--video", str(long_mp4),
-        "--privacy", args.privacy,
-        "--localize",
-        "--auto-comment",
-        "💤 Welcome to Drift Beyond! How long did you stay awake before drifting off? "
-        "Tell us which space or ocean mystery you want next! 👇\n\n"
-        "☕ Support Drift Beyond: https://ko-fi.com/driftbeyond",
-    ]
-    long_proc = subprocess.run(long_cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
-    print(long_proc.stdout, end="")
-    if long_proc.returncode != 0:
-        raise SystemExit(f"Upload failed for {long_mp4}")
-
-    m = re.search(r"Uploaded!\s+Video ID:\s*([A-Za-z0-9_-]+)", long_proc.stdout)
-    long_url = f"https://youtu.be/{m.group(1)}" if m else None
-
-    for short_mp4 in short_mp4s:
-        cmd = [py, "-u", str(uploader), "--video", str(short_mp4), "--privacy", args.privacy]
-        if long_url:
-            cmd.extend([
-                "--related-url", long_url,
-                "--auto-comment",
-                f'🌌 Find "{ep_title}" on Drift Beyond. Which mystery should we explore next?',
-            ])
-        short_proc = subprocess.run(cmd)
-        if short_proc.returncode != 0:
-            raise SystemExit(f"Upload failed for {short_mp4}")
-
-    if ep_title:
-        published_titles.add(ep_title.lower())
-        save_published_titles(history_path, published_titles)
-    shutil.move(str(ep_path), str(long_done / ep_path.name))
-    print(f"Moved completed long episode -> {long_done / ep_path.name}")
-
-    if not args.keep_files:
-        cleanup_uploaded_files(ep_path.stem, args.out, base_dir / "work")
-        shutil.rmtree(base_dir / "work" / f"long_{ep_path.stem}", ignore_errors=True)
+    publish_episode(ep_path, args.out, privacy=args.privacy, root=base_dir, keep_files=args.keep_files)
 
 
 if __name__ == "__main__":

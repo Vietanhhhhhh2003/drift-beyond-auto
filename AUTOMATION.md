@@ -17,6 +17,58 @@ that local fallback. `dispatch_daily_workflow.ps1` also remains available manual
 
 The weekly sleep workflow is manual and requires a fresh unpublished source script.
 
+## Publishing recovery
+
+The daily pipeline records the documentary and each Short separately under
+`queue/publishing/<episode>.json`. It calls the uploader directly and receives a
+video ID, rather than parsing console output. Intent is committed and pushed
+before each YouTube insert; the returned ID is saved and pushed before caption,
+thumbnail, comment or translation work. A failed checkpoint push stops progress.
+Unfinished episodes resume even on rest days or when today's documentary already
+exists. Finished uploads are skipped; only missing videos are rendered/uploaded.
+The script's SHA-256 fingerprint prevents silent reuse after a script edit.
+
+Interrupted inserts are reconciled against exact marker tags in the authenticated
+channel's uploads, including private videos. A missing match after an `uploading`
+intent is **uncertain**, not proof that the upload failed: publishing stops instead
+of inserting again. Retry later to allow YouTube to expose a completed upload.
+If still blocked, an operator must inspect YouTube Studio and the marker tag:
+
+- If the video exists, record its verified ID and `phase: uploaded` for that slot.
+- Only after confirming no video was created, reset that slot to `phase: rendered`
+  and retry. Keep the fingerprint, render hashes and other slots unchanged.
+- Commit/push the resolved journal to `main` before dispatching again. Never
+  delete the journal simply to bypass an uncertain upload.
+
+GitHub serializes publishing workflows. A process lock also prevents concurrent
+daily publishers on one machine. These locks do not coordinate publishers on
+different machines; run production exclusively through GitHub Actions.
+`PUBLISH_CHECKPOINT_GIT=true` enables remote journal checkpoints in the daily
+workflow. Local runs save journals on disk unless explicitly configured otherwise.
+
+Actions caches `output/` and `work/` across attempts with a code/dependency-specific
+key. Finished renders are reused only when their SHA-256 hashes match the journal.
+Long renders also resume existing chapter/shot checkpoints. Cache retention is
+best effort: eviction or abrupt runner loss can require rendering again, while
+the separately committed upload journal still prevents blind re-upload.
+
+Daily duplicate checks now live in `application/publishing_policy.py`. API errors
+stop new production, including forced runs. `force_run` overrides rest days only;
+it keeps daily duplicate protection. The unused `publish_at` workflow input was
+removed because it previously bypassed checks without scheduling the pipeline.
+The standalone uploader retains its explicit `--publish-at` option.
+
+Captions, thumbnails, comments and translations are best effort after an upload
+receipt; they do not cause another video insert. Automatically repairing missing
+optional metadata is not part of this recovery mechanism. The Actions summary
+lists journal progress and video URLs. The weekly sleep workflow does not yet use
+this per-video journal; its recovery behavior is unchanged.
+
+Production and the separate Python validation workflow use `requirements.lock`.
+Validation runs on code pushes and pull requests, without YouTube credentials or
+publishing. A code deployment changes future runs; a running job keeps its loaded
+pipeline until completion.
+
 ## Last diagnosed production failure (2026-12-15)
 
 Run `49459403413` was dispatched by Windows at 10:59 Vietnam time. It failed during

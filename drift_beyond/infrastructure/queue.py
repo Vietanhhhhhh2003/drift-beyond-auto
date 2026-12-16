@@ -2,19 +2,19 @@
 import json
 import shutil
 from pathlib import Path
+from drift_beyond.infrastructure.publishing import atomic_json
 
 def load_published_titles(history_path: Path) -> set[str]:
     if not history_path.is_file():
         return set()
-    try:
-        data = json.loads(history_path.read_text(encoding="utf-8"))
-        return {str(t).strip().lower() for t in data} if isinstance(data, list) else set()
-    except Exception:
-        return set()
+    data = json.loads(history_path.read_text(encoding="utf-8"))
+    if not isinstance(data, list) or any(not isinstance(title, str) for title in data):
+        raise ValueError(f"Invalid published history: {history_path}")
+    return {title.strip().lower() for title in data}
 
 
 def save_published_titles(history_path: Path, titles: set[str]) -> None:
-    history_path.write_text(json.dumps(sorted(titles), indent=2, ensure_ascii=False), encoding="utf-8")
+    atomic_json(history_path, sorted(titles))
 
 
 def cleanup_uploaded_files(slug: str, out_dir: Path, work_root: Path) -> None:

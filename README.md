@@ -40,6 +40,14 @@ python auto_daily.py --dry-run
 python -m unittest discover -s tests -v
 ```
 
+Production and CI install `requirements.lock`, which pins the tested dependency
+versions. Regenerate it deliberately when upgrading dependencies, and validate
+the resulting environment on Python 3.12/Linux as well as local development.
+
+Daily publishing records each video's intent and YouTube ID in
+`queue/publishing/`. Retries finish an interrupted episode before selecting a new
+script. See [recovery and deployment details](AUTOMATION.md#publishing-recovery).
+
 Production pipeline commands render and upload publicly by default. Use `--help`
 to inspect options before running them. Media providers and generation services
 use the same environment variables as the GitHub workflows.

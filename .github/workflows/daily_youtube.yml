@@ -11,13 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       force_run:
-        description: 'Skip the Vietnam calendar-day duplicate guard'
+        description: 'Run on a rest day; duplicate protection stays enabled'
         type: boolean
         default: false
-      publish_at:
-        description: 'Optional UTC ISO-8601 schedule time (e.g. 2026-12-08T02:30:00Z) for pre-scheduled upload'
-        type: string
-        default: ''
 
 concurrency:
   group: daily-youtube-publish
@@ -43,11 +39,12 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
+          cache-dependency-path: requirements.lock
 
       - name: Install dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
-          pip install -r requirements.txt
+          pip install -r requirements.lock
 
       - name: Check architecture and publishing safeguards
         run: python -m unittest discover -s tests -v
@@ -75,57 +72,43 @@ jobs:
 
       - name: Check if today's episode was already published or is a rest day
         id: check_dup
-        if: inputs.force_run != true && inputs.publish_at == ''
+        env:
+          FORCE_RUN: ${{ inputs.force_run }}
         run: |
-          python - <<'EOF'
-          import os, re
-          from datetime import datetime, timezone, timedelta
-          from google.oauth2.credentials import Credentials
-          from googleapiclient.discovery import build
+          args=()
+          if [ "$FORCE_RUN" = "true" ]; then args+=(--force); fi
+          python -m drift_beyond.application.publishing_policy "${args[@]}"
 
-          skip = "false"
-          vietnam_time = timezone(timedelta(hours=7))
-          today = datetime.now(vietnam_time).date()
-
-          # Skip Dec 12 & Dec 13, 2026 because pre-scheduled videos are already queued on YouTube
-          if today.isoformat() in ("2026-12-12", "2026-12-13"):
-              print(f"Skipping {today.isoformat()}: pre-scheduled weekend episode already on YouTube.")
-              skip = "true"
-          # 5 long videos/week schedule: Mon(0), Tue(1), Thu(3), Fri(4), Sun(6); Wed(2) & Sat(5) are comment/rest days
-          elif today.weekday() in (2, 5):
-              print(f"Skipping {today.isoformat()} ({today.strftime('%A')}): 5x/week schedule rest day (comments still run).")
-              skip = "true"
-          else:
-              try:
-                  creds = Credentials.from_authorized_user_file("youtube_token.json")
-                  yt = build("youtube", "v3", credentials=creds)
-                  upl = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-                  items = yt.playlistItems().list(part="snippet", playlistId=upl, maxResults=6).execute().get("items", [])
-                  vids = [i["snippet"]["resourceId"]["videoId"] for i in items]
-                  if vids:
-                      for v in yt.videos().list(part="snippet,contentDetails", id=",".join(vids)).execute().get("items", []):
-                          pub = datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
-                          dur = v["contentDetails"]["duration"]
-                          m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", dur)
-                          secs = (int(m.group(1) or 0)*3600 + int(m.group(2) or 0)*60 + int(m.group(3) or 0)) if m else 0
-                          if pub.astimezone(vietnam_time).date() == today and secs >= 180:
-                              print(f"Already published today: {v['id']} ({v['snippet']['title']}) at {pub.isoformat()}")
-                              skip = "true"
-                              break
-              except Exception as exc:
-                  print("Duplicate check warning (continuing):", exc)
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"skip={skip}\n")
-          EOF
+      - name: Restore render checkpoints
+        id: render_cache
+        if: steps.check_dup.outputs.skip == 'false'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            output/
+            work/
+          key: render-${{ runner.os }}-${{ hashFiles('drift_beyond/**/*.py', 'requirements.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            render-${{ runner.os }}-${{ hashFiles('drift_beyond/**/*.py', 'requirements.lock') }}-
 
       - name: Run 1-3h Long Documentary + 2 Funnel Shorts pipeline
-        if: steps.check_dup.outputs.skip != 'true'
+        if: steps.check_dup.outputs.skip == 'false'
         env:
+          PUBLISH_CHECKPOINT_GIT: 'true'
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python -u run_long_pipeline.py --out output --privacy public --parts 6
+
+      - name: Save render checkpoints for retries
+        if: ${{ always() && steps.render_cache.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            output/
+            work/
+          key: ${{ steps.render_cache.outputs.cache-primary-key }}
 
       - name: Auto-reply & seed comments (runs daily)
         if: ${{ !cancelled() && steps.youtube_credentials.outcome == 'success' }}
@@ -150,3 +133,9 @@ jobs:
           else
             echo "No queue changes to commit."
           fi
+
+      - name: Publishing summary
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: python -m drift_beyond.application.publishing_report

@@ -11,6 +11,10 @@ import re
 import socket
 import threading
 from pathlib import Path
+from dataclasses import dataclass
+from typing import Callable
+import httplib2
+from google_auth_httplib2 import AuthorizedHttp
 
 from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
@@ -72,6 +76,8 @@ def get_youtube_service(secrets_path: Path, token_path: Path):
                     ) from exc
                 print(f"OAuth token expired/revoked ({exc}); starting browser login...")
         if not refreshed:
+            if os.getenv("CI") or os.getenv("GITHUB_ACTIONS"):
+                raise SystemExit("No refreshable YouTube credentials in CI. Re-authenticate locally and update YOUTUBE_TOKEN.")
             if not secrets_path.is_file():
                 raise SystemExit(
                     f"Missing OAuth client secrets file: {secrets_path}\n"
@@ -81,7 +87,46 @@ def get_youtube_service(secrets_path: Path, token_path: Path):
             creds = flow.run_local_server(port=0)
         token_path.write_text(creds.to_json(), encoding="utf-8")
 
-    return build("youtube", "v3", credentials=creds)
+    return build("youtube", "v3", http=AuthorizedHttp(creds, http=httplib2.Http(timeout=120)))
+
+
+@dataclass
+class UploadOptions:
+    video: Path
+    meta: Path | None = None
+    srt: Path | None = None
+    thumbnail: Path | None = None
+    related_url: str | None = None
+    add_to_playlist: str | None = None
+    auto_comment: str | None = None
+    localize: bool = False
+    privacy: str = "private"
+    publish_at: str | None = None
+    category_id: str = "28"
+    secrets: Path = PROJECT_ROOT / "client_secrets.json"
+    token: Path = PROJECT_ROOT / "youtube_token.json"
+    marker: str | None = None
+
+
+def find_uploaded_video(youtube, marker: str) -> str | None:
+    """Reconcile an interrupted insert using a stable, exact marker tag."""
+    playlist = youtube.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    page = None
+    matches = []
+    while True:
+        result = youtube.playlistItems().list(part="contentDetails", playlistId=playlist,
+                                             maxResults=50, pageToken=page).execute()
+        ids = [item["contentDetails"]["videoId"] for item in result.get("items", [])]
+        if ids:
+            videos = youtube.videos().list(part="snippet", id=",".join(ids)).execute()
+            matches.extend(v["id"] for v in videos.get("items", [])
+                           if marker in v["snippet"].get("tags", []))
+        page = result.get("nextPageToken")
+        if not page:
+            break
+    if len(matches) > 1:
+        raise RuntimeError(f"Multiple YouTube videos have publishing marker {marker}")
+    return matches[0] if matches else None
 
 
 def main() -> None:
@@ -100,8 +145,12 @@ def main() -> None:
     base_dir = PROJECT_ROOT
     parser.add_argument("--secrets", type=Path, default=base_dir / "client_secrets.json")
     parser.add_argument("--token", type=Path, default=base_dir / "youtube_token.json")
-    args = parser.parse_args()
+    options = UploadOptions(**vars(parser.parse_args()))
+    upload_video(options)
 
+
+def upload_video(args: UploadOptions, *, on_uploaded: Callable[[str], None] | None = None) -> str:
+    """Upload once and persist the returned ID before optional metadata work."""
     if not args.video.is_file():
         raise SystemExit(f"Video not found: {args.video}")
 
@@ -113,6 +162,9 @@ def main() -> None:
         title, description, tags = parse_meta_file(meta_path)
     else:
         title, description, tags = args.video.stem.replace("_", " ").title(), "", []
+
+    if args.marker:
+        tags = tags + [args.marker]
 
     if args.related_url:
         description = f"▶ Watch the full documentary: {args.related_url}\n\n{description}".strip()
@@ -171,30 +223,38 @@ def main() -> None:
     media = MediaFileUpload(str(args.video), chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
 
-    response = None
-    while response is None:
-        status, response = request.next_chunk()
-        if status:
-            print(f"Upload progress: {int(status.progress() * 100)}%")
+    try:
+        response = None
+        while response is None:
+            status, response = request.next_chunk(num_retries=3)
+            if status:
+                print(f"Upload progress: {int(status.progress() * 100)}%")
+    finally:
+        media.stream().close()
 
     video_id = response["id"]
+    if on_uploaded is not None:
+        on_uploaded(video_id)
     print(f"Uploaded! Video ID: {video_id} (https://youtu.be/{video_id})")
 
     if srt_path.is_file():
-        print(f"Uploading English captions: {srt_path.name}...")
-        youtube.captions().insert(
-            part="snippet",
-            body={
-                "snippet": {
-                    "videoId": video_id,
-                    "language": "en",
-                    "name": "English",
-                    "isDraft": False,
-                }
-            },
-            media_body=MediaFileUpload(str(srt_path), mimetype="application/x-subrip"),
-        ).execute()
-        print("Captions uploaded!")
+        try:
+            print(f"Uploading English captions: {srt_path.name}...")
+            youtube.captions().insert(
+                part="snippet",
+                body={
+                    "snippet": {
+                        "videoId": video_id,
+                        "language": "en",
+                        "name": "English",
+                        "isDraft": False,
+                    }
+                },
+                media_body=MediaFileUpload(str(srt_path), mimetype="application/x-subrip"),
+            ).execute()
+            print("Captions uploaded!")
+        except Exception as exc:
+            print(f"Captions skipped for existing upload {video_id}: {exc}")
 
     if thumb_path.is_file():
         print(f"Uploading thumbnail: {thumb_path.name}...")
@@ -271,6 +331,8 @@ def main() -> None:
         loc_thread.join(timeout=180)
         if loc_thread.is_alive():
             print("Localization timed out after 180s; continuing.")
+
+    return video_id
 
 
 if __name__ == "__main__":
