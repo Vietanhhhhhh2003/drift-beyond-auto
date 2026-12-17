@@ -4,7 +4,15 @@
   "fingerprint": "a790b04dfca81613426bd27386950d1278a4f6bf21384d1c98be26414412930d",
   "completed": false,
   "slots": {
-    "long": {},
+    "long": {
+      "rendered_files": {
+        "long_20261218_how_an_asteroid_moves_using_its_own_warmth.mp4": "3b221b4d1db403c731f5558e849ea9c919432bc3924a8aef1ac524bca426fa69",
+        "long_20261218_how_an_asteroid_moves_using_its_own_warmth_youtube_meta.txt": "fa5b989897e180b30fc58b7775479cfc99d22f775bcc85c09d2d995288e375aa",
+        "long_20261218_how_an_asteroid_moves_using_its_own_warmth_thumbnail.jpg": "cf7b7cf299c9126b82be33aa47e2a25487f03526ead054b98827ced252237bd3"
+      },
+      "render_version": "4f9ed746439ccfb7c9ab90adf703a5f8f43f21b4608c4214240be6e30cdc1497",
+      "phase": "rendered"
+    },
     "short_1": {},
     "short_2": {}
   }
