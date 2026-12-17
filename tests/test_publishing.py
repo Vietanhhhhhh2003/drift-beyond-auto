@@ -15,6 +15,22 @@ from drift_beyond.infrastructure.queue import load_published_titles
 from drift_beyond.infrastructure.youtube import UploadOptions, upload_video, find_uploaded_video, get_youtube_service
 
 
+class RenderVersionTests(unittest.TestCase):
+    def test_upload_fixes_keep_renders_but_visual_rules_invalidate_them(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ('rendering/sleep.py', 'domain/media_selection.py', 'infrastructure/media.py',
+                         'infrastructure/youtube.py'):
+                path = root / 'drift_beyond' / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('original')
+            original = pipeline.render_version(root)
+            (root / 'drift_beyond/infrastructure/youtube.py').write_text('upload fix')
+            self.assertEqual(pipeline.render_version(root), original)
+            (root / 'drift_beyond/domain/media_selection.py').write_text('new visual policy')
+            self.assertNotEqual(pipeline.render_version(root), original)
+
+
 class PublishingTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()

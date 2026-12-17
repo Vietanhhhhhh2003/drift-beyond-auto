@@ -24,10 +24,12 @@ def render_version(root: Path) -> str:
     import hashlib
     digest = hashlib.sha256()
     paths = sorted((root / "drift_beyond" / "rendering").glob("*.py"))
-    paths += sorted((root / "drift_beyond" / "infrastructure").glob("*.py"))
+    paths += sorted((root / "drift_beyond" / "domain").glob("*.py"))
+    paths += [root / "drift_beyond" / "infrastructure" / name for name in
+              ("ffmpeg.py", "media.py", "speech.py", "content_history.py", "queue.py")]
     for path in paths + [root / "requirements.txt", root / "requirements.lock"]:
         if path.is_file():
-            digest.update(path.name.encode())
+            digest.update(path.relative_to(root).as_posix().encode())
             digest.update(path.read_bytes())
     return digest.hexdigest()
 
@@ -64,6 +66,8 @@ def publish_slot(journal: PublishJournal, slot: str, options: UploadOptions, ren
         entry["render_version"] = version
         entry["phase"] = "rendered"
         journal.save()
+    else:
+        print(f"Reusing hash-verified render for {slot}: {options.video.name}")
     # An intent is durably pushed BEFORE starting the external side effect.
     entry["phase"] = "uploading"
     journal.save()

@@ -21,6 +21,7 @@ from drift_beyond.infrastructure.speech import synthesize_tts
 from drift_beyond.domain.subtitles import shift_srt_entries
 from drift_beyond.rendering.mascot import detect_mascot_theme, ensure_space_mascot
 from drift_beyond.infrastructure.media import fetch_nasa_media, load_used_nasa_ids
+from drift_beyond.domain.media_selection import broader_visual_queries
 
 SHORT_W = 1080
 SHORT_H = 1920
@@ -233,10 +234,26 @@ def build_short(
         if offset + dur > max_seconds and clips:
             break
 
-        media = [
-            fetch_nasa_media(query, scene.get("media_type", "video"), cache_dir, used_ids=used_nasa_ids, strict=True)
-            for query in (scene.get("visual_queries") or [scene["query"]])
-        ]
+        media = []
+        illustrative = False
+        for query in (scene.get("visual_queries") or [scene.get("visual_query") or scene["query"]]):
+            candidates = [query, *broader_visual_queries(query)]
+            for candidate in candidates:
+                try:
+                    visual = fetch_nasa_media(candidate, scene.get("media_type", "video"), cache_dir,
+                                              used_ids=used_nasa_ids, strict=True)
+                    media.append(visual)
+                    illustrative = illustrative or candidate != query
+                    break
+                except RuntimeError as exc:
+                    print(f"Short visual search {candidate!r}: {exc}")
+            else:
+                raise RuntimeError(f"Unused Short sources exhausted for {query!r}")
+        if illustrative:
+            with Image.open(hook_png) as overlay:
+                ImageDraw.Draw(overlay).text((48, 1130), "ILLUSTRATIVE VISUALS", fill=(210, 230, 255, 230),
+                                             font=ImageFont.load_default(size=24))
+                overlay.save(hook_png)
         media = list(dict.fromkeys(media))
         print(f"[Short {part}, scene {idx}] Visuals: {', '.join(path.name for path, _ in media)}")
         clip_path = work_dir / f"s_{idx:02d}.mp4"

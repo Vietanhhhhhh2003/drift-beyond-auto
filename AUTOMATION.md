@@ -48,8 +48,11 @@ different machines; run production exclusively through GitHub Actions.
 `PUBLISH_CHECKPOINT_GIT=true` enables remote journal checkpoints in the daily
 workflow. Local runs save journals on disk unless explicitly configured otherwise.
 
-Actions caches `output/` and `work/` across attempts with a code/dependency-specific
-key. Finished renders are reused only when their SHA-256 hashes match the journal.
+Actions caches `output/`, chapter narration/subtitles and individual visual shots
+across attempts with a rendering/dependency-specific key. It omits duplicate
+chapter concatenations, mixed audio and ambient WAV files to reduce cache size.
+Upload-only code changes keep the render cache valid. Finished renders are reused
+only when their SHA-256 hashes match the journal.
 Long renders also resume existing chapter/shot checkpoints. Cache retention is
 best effort: eviction or abrupt runner loss can require rendering again, while
 the separately committed upload journal still prevents blind re-upload.
@@ -72,6 +75,21 @@ publishing. A code deployment changes future runs; a running job keeps its loade
 pipeline until completion.
 
 ## Last diagnosed production failure (2026-12-17)
+
+Later retries `49967277967` and `49967943563` failed on an image search for
+`NASA Yarkovsky animation`. The upload fix changed the old all-code cache key,
+and the original 10.48 GB cache was no longer present when inspected. Retrying
+therefore selected new sources rather than uploading the completed documentary.
+
+The owner requested broader searches. Long documentaries and Shorts now remove
+provider/format words from specialist queries and expand asteroid topics to
+asteroid, Bennu, OSIRIS REx, asteroid belt and solar system context. Documentary
+context is labeled illustrative; Shorts using context carry an illustrative label.
+Pexels photo searches now paginate up to 800 candidates, with search responses
+cached within each run. Provider failures report HTTP status or exception type;
+missing API keys are reported without exposing secrets. Only PEXELS_API_KEY is
+configured among the optional stock providers; PIXABAY_API_KEY remains absent.
+Source uniqueness, real-footage requirements and uncertain-upload blocking remain.
 
 Run `49957955194` rendered the 82.8-minute asteroid documentary, then failed on
 the first resumable upload chunk with `httplib2.error.RedirectMissingLocation`.
@@ -103,8 +121,8 @@ The owner approved relevant illustrative footage on 2026-12-15. The Cepheid scri
 now specifies chapter-specific `context_visual_queries` for star fields and
 observatories. Rendering tries the original query first, then those explicit
 queries; contextual shots display an `ILLUSTRATIVE FOOTAGE` or `ILLUSTRATIVE IMAGE`
-caption and are identified in the source manifest. Other scripts retain their
-existing search policy. Pexels video searches paginate up to 800 candidates and
+caption and are identified in the source manifest. Searches now also broaden
+specialist asteroid topics as described above. Pexels video searches paginate up to 800 candidates and
 cache successful search pages within a run to reduce API usage. Short clips are
 filtered by reported duration before download and verified with FFmpeg afterward.
 Strict source uniqueness and footage requirements remain enforced.

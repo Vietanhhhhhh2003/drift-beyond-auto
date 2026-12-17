@@ -12,6 +12,7 @@ import threading
 _MEDIA_LOCK = threading.RLock()
 _NASA_SEARCH_CACHE: dict[tuple[str, str, int], list] = {}
 _NASA_SELECTED_METADATA: dict[str, dict] = {}
+_MISSING_PROVIDER_KEYS: set[str] = set()
 from pathlib import Path
 
 import requests
@@ -39,6 +40,14 @@ def _is_ocean_query(query: str) -> bool:
 
 def _slug_hash(text: str) -> str:
     return hashlib.md5(text.encode("utf-8")).hexdigest()[:10]
+
+
+def _provider_key(name: str) -> str:
+    value = os.getenv(name, "").strip()
+    if not value and name not in _MISSING_PROVIDER_KEYS:
+        print(f"Media provider disabled: {name} is not configured")
+        _MISSING_PROVIDER_KEYS.add(name)
+    return value
 
 
 def load_used_nasa_ids(registry_path: Path) -> set[str]:
@@ -163,6 +172,7 @@ def _fetch_wikimedia_media(
                 timeout=20,
             )
             if resp.status_code != 200:
+                print(f"Wikimedia search failed ({resp.status_code}) for {q!r}")
                 continue
             pages = resp.json().get("query", {}).get("pages", {})
             if not pages:
@@ -202,7 +212,8 @@ def _fetch_wikimedia_media(
                     if record_usage:
                         save_used_nasa_ids(registry_path, used_ids)
                     return out_file, "image"
-        except Exception:
+        except Exception as exc:
+            print(f"Wikimedia request failed for {q!r}: {type(exc).__name__}")
             continue
     return None
 
@@ -230,7 +241,8 @@ def _fetch_nasa_only(
                         timeout=20,
                     )
                     if resp.status_code != 200:
-                        continue
+                        print(f"NASA {current_type} search failed ({resp.status_code}) for {query!r}")
+                        break
                     _NASA_SEARCH_CACHE[key] = resp.json().get("collection", {}).get("items", [])
                 items = _NASA_SEARCH_CACHE[key]
                 if not items:
@@ -266,7 +278,8 @@ def _fetch_nasa_only(
                         if record_usage:
                             save_used_nasa_ids(registry_path, used_ids)
                         return out_file, current_type
-            except Exception:
+            except Exception as exc:
+                print(f"NASA {current_type} request failed for {query!r}: {type(exc).__name__}")
                 continue
     return None
 
@@ -327,6 +340,7 @@ def _fetch_openverse_media(
                 timeout=20,
             )
             if resp.status_code != 200:
+                print(f"Openverse search failed ({resp.status_code}) for {q!r}")
                 continue
             for item in resp.json().get("results", []):
                 ov_raw_id = str(item.get("id", ""))
@@ -349,12 +363,13 @@ def _fetch_openverse_media(
                 )
                 if res is not None:
                     return res
-        except Exception:
+        except Exception as exc:
+            print(f"Openverse request failed for {q!r}: {type(exc).__name__}")
             continue
     return None
 
 
-_PEXELS_SEARCH_CACHE: dict[tuple[str, int], dict] = {}
+_PEXELS_SEARCH_CACHE: dict[tuple, dict] = {}
 
 
 def _fetch_pexels_media(
@@ -368,7 +383,7 @@ def _fetch_pexels_media(
     *, require_video: bool = False, min_duration: float = 0.0,
 ) -> tuple[Path, str] | None:
     """Optional Pexels API source (videos & photos) when PEXELS_API_KEY is set."""
-    api_key = os.getenv("PEXELS_API_KEY", "").strip()
+    api_key = _provider_key("PEXELS_API_KEY")
     if not api_key:
         return None
     headers = {"Authorization": api_key, "User-Agent": "yt-space-auto/1.0"}
@@ -411,14 +426,21 @@ def _fetch_pexels_media(
                     break
         if require_video:
             return None
-        resp = session.get(
-            "https://api.pexels.com/v1/search",
-            params={"query": query, "orientation": "landscape", "per_page": 15},
-            headers=headers,
-            timeout=20,
-        )
-        if resp.status_code == 200:
-            for photo in resp.json().get("photos", []):
+        for page in range(1, 11):
+            cache_key = ("image", query, page)
+            if cache_key not in _PEXELS_SEARCH_CACHE:
+                resp = session.get(
+                    "https://api.pexels.com/v1/search",
+                    params={"query": query, "orientation": "landscape", "per_page": 80, "page": page},
+                    headers=headers,
+                    timeout=20,
+                )
+                if resp.status_code != 200:
+                    print(f"Pexels image search failed ({resp.status_code}) for {query!r}, page {page}")
+                    break
+                _PEXELS_SEARCH_CACHE[cache_key] = resp.json()
+            payload = _PEXELS_SEARCH_CACHE[cache_key]
+            for photo in payload.get("photos", []):
                 pid = f"pexels_i_{photo.get('id')}"
                 if pid in used_ids:
                     continue
@@ -431,8 +453,10 @@ def _fetch_pexels_media(
                 )
                 if res is not None:
                     return res
-    except Exception:
-        pass
+            if not payload.get("next_page"):
+                break
+    except Exception as exc:
+        print(f"Pexels {media_type} request failed for {query!r}: {type(exc).__name__}")
     return None
 
 
@@ -447,7 +471,7 @@ def _fetch_pixabay_media(
     *, require_video: bool = False,
 ) -> tuple[Path, str] | None:
     """Optional Pixabay API source (videos & photos) when PIXABAY_API_KEY is set."""
-    api_key = os.getenv("PIXABAY_API_KEY", "").strip()
+    api_key = _provider_key("PIXABAY_API_KEY")
     if not api_key:
         return None
     try:
@@ -457,6 +481,8 @@ def _fetch_pixabay_media(
                 params={"key": api_key, "q": query, "per_page": 15},
                 timeout=20,
             )
+            if resp.status_code != 200:
+                print(f"Pixabay video search failed ({resp.status_code}) for {query!r}")
             if resp.status_code == 200:
                 for hit in resp.json().get("hits", []):
                     pid = f"pixabay_v_{hit.get('id')}"
@@ -479,6 +505,8 @@ def _fetch_pixabay_media(
             params={"key": api_key, "q": query, "image_type": "photo", "orientation": "horizontal", "per_page": 15},
             timeout=20,
         )
+        if resp.status_code != 200:
+            print(f"Pixabay image search failed ({resp.status_code}) for {query!r}")
         if resp.status_code == 200:
             for hit in resp.json().get("hits", []):
                 pid = f"pixabay_i_{hit.get('id')}"
@@ -493,8 +521,8 @@ def _fetch_pixabay_media(
                 )
                 if res is not None:
                     return res
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"Pixabay {media_type} request failed for {query!r}: {type(exc).__name__}")
     return None
 
 
@@ -520,31 +548,39 @@ def _fetch_media_candidate(
 
     session = requests.Session()
     session.headers.update({"User-Agent": "yt-space-auto/1.0"})
+
+    def attempt(provider, *args, **kwargs):
+        result = provider(*args, **kwargs)
+        if result is None:
+            name = getattr(provider, '__name__', 'provider').removeprefix('_fetch_').removesuffix('_media').removesuffix('_only')
+            print(f"Media search: {name}, {media_type}, {query!r}: no usable unused candidate")
+        return result
+
     if require_video:
         providers = [_fetch_nasa_only] if nasa_only else (
             [_fetch_pexels_media, _fetch_pixabay_media, _fetch_nasa_only]
             if _is_ocean_query(query) else [_fetch_nasa_only, _fetch_pexels_media, _fetch_pixabay_media]
         )
         for provider in providers:
-            result = provider(query, "video", cache_dir, used_ids, registry_path,
+            result = attempt(provider, query, "video", cache_dir, used_ids, registry_path,
                               record_usage, session, require_video=True,
                               **({"min_duration": min_duration} if provider is _fetch_pexels_media else {}))
             if result is not None and result[1] == "video":
                 return result
         raise RuntimeError(f"No unused video footage for {query!r}; photo substitution is disabled")
     if nasa_only:
-        result = _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session)
+        result = attempt(_fetch_nasa_only, query, media_type, cache_dir, used_ids, registry_path, record_usage, session)
         if result is None:
             raise RuntimeError(f"No unused NASA media for {query!r}")
         return result
 
     if _is_ocean_query(query):
         providers = [
-            lambda: _fetch_pexels_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
-            lambda: _fetch_pixabay_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
-            lambda: _fetch_wikimedia_media(query, cache_dir, used_ids, registry_path, record_usage, session),
-            lambda: _fetch_openverse_media(query, cache_dir, used_ids, registry_path, record_usage, session),
-            lambda: _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: attempt(_fetch_pexels_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: attempt(_fetch_pixabay_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: attempt(_fetch_wikimedia_media, query, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: attempt(_fetch_openverse_media, query, cache_dir, used_ids, registry_path, record_usage, session),
+            lambda: attempt(_fetch_nasa_only, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
         ]
         for fetch_fn in providers:
             res = fetch_fn()
@@ -554,11 +590,11 @@ def _fetch_media_candidate(
         return create_abyss_fallback(fallback, f"{query}:{len(used_ids)}"), "image"
 
     providers = [
-        lambda: _fetch_nasa_only(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
-        lambda: _fetch_pexels_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
-        lambda: _fetch_pixabay_media(query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
-        lambda: _fetch_openverse_media(query, cache_dir, used_ids, registry_path, record_usage, session),
-        lambda: _fetch_wikimedia_media(query, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: attempt(_fetch_nasa_only, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: attempt(_fetch_pexels_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: attempt(_fetch_pixabay_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: attempt(_fetch_openverse_media, query, cache_dir, used_ids, registry_path, record_usage, session),
+        lambda: attempt(_fetch_wikimedia_media, query, cache_dir, used_ids, registry_path, record_usage, session),
     ]
     for fetch_fn in providers:
         res = fetch_fn()

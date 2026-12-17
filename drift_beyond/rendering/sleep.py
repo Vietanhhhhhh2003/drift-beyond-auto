@@ -25,7 +25,7 @@ from drift_beyond.infrastructure.media import fetch_nasa_media
 from drift_beyond.rendering.thumbnail import generate_thumbnail
 from drift_beyond.infrastructure.content_history import check_episode_uniqueness
 from drift_beyond.infrastructure.queue import load_published_titles
-from drift_beyond.domain.media_selection import is_earth_moon_query
+from drift_beyond.domain.media_selection import is_earth_moon_query, broader_visual_queries
 from drift_beyond.rendering.settings import FPS
 from drift_beyond.rendering.editorial import STYLE_VERSION, TRANSITION_SECONDS, footage_plan, archive_label, sentence_cues, text_card
 from drift_beyond.infrastructure.media import _NASA_SELECTED_METADATA
@@ -378,7 +378,10 @@ def _render_scheduled_parts(
                     part_media.add((cache_dir / prior["source"]).resolve())
                     print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{visuals_per_part}] Reusing verified render")
                     continue
-            context_queries = (context_queries_by_part or {}).get(p_idx, [])
+            context_queries = list(dict.fromkeys([
+                *(context_queries_by_part or {}).get(p_idx, []),
+                *broader_visual_queries(part_query),
+            ]))
             queries = list(dict.fromkeys([part_query, *context_queries]))
             lunar = is_earth_moon_query(part_query)
             if lunar:

@@ -2,6 +2,16 @@
 import re
 
 
+def broader_visual_queries(query: str) -> list[str]:
+    """Search related context after a specialist phrase runs out of sources."""
+    simplified = re.sub(r'\b(NASA|NOAA|animation|animations|footage|tracking)\b', '', query, flags=re.I)
+    simplified = ' '.join(simplified.split())
+    queries = [simplified] if simplified and simplified.casefold() != query.casefold() else []
+    if re.search(r'asteroid|yarkovsky|bennu|osiris[ -]?rex', query, re.I):
+        queries.extend(['asteroid', 'Bennu', 'OSIRIS REx', 'asteroid belt', 'solar system'])
+    return list(dict.fromkeys(q for q in queries if q.casefold() != query.casefold()))
+
+
 def is_earth_moon_query(query: str) -> bool:
     query = query.lower()
     if 'apollo' in query or 'lunar' in query:

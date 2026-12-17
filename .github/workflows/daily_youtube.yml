@@ -86,10 +86,23 @@ jobs:
         with:
           path: |
             output/
-            work/
-          key: render-${{ runner.os }}-${{ hashFiles('drift_beyond/**/*.py', 'requirements.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
+            work/**/ch_*.mp3
+            work/**/ch_*.srt
+            work/**/part_*_visual_*.mp4
+          key: render-v2-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            render-${{ runner.os }}-${{ hashFiles('drift_beyond/**/*.py', 'requirements.lock') }}-
+            render-v2-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-
+
+      - name: Restore checkpoints from the previous cache layout
+        if: steps.check_dup.outputs.skip == 'false' && steps.render_cache.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            output/
+            work/
+          key: render-${{ runner.os }}-legacy-${{ github.run_id }}
+          restore-keys: |
+            render-${{ runner.os }}-
 
       - name: Run 1-3h Long Documentary + 2 Funnel Shorts pipeline
         if: steps.check_dup.outputs.skip == 'false'
@@ -107,7 +120,9 @@ jobs:
         with:
           path: |
             output/
-            work/
+            work/**/ch_*.mp3
+            work/**/ch_*.srt
+            work/**/part_*_visual_*.mp4
           key: ${{ steps.render_cache.outputs.cache-primary-key }}
 
       - name: Auto-reply & seed comments (runs daily)

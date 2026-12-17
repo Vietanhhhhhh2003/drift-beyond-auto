@@ -11,6 +11,25 @@ from drift_beyond.rendering import sleep
 
 
 class ContextFootageTests(unittest.TestCase):
+    def test_pexels_photos_paginate_and_reuse_search_responses(self):
+        session = MagicMock()
+        first = MagicMock(status_code=200)
+        first.json.return_value = {'photos': [{'id': 1}], 'next_page': 'page2'}
+        second = MagicMock(status_code=200)
+        second.json.return_value = {'photos': [{'id': 2, 'src': {'original': 'https://example.invalid/2.jpg'}}]}
+        session.get.side_effect = [first, second]
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.dict(os.environ, {'PEXELS_API_KEY': 'test'}), \
+                patch.dict(media._PEXELS_SEARCH_CACHE, {}, clear=True), \
+                patch.object(media, '_download_and_register', return_value=(Path(folder) / '2.jpg', 'image')) as download:
+            root = Path(folder)
+            for _ in range(2):
+                result = media._fetch_pexels_media('asteroid', 'image', root,
+                    {'pexels_i_1'}, root / 'ids.json', False, session)
+                self.assertEqual(result[1], 'image')
+            self.assertEqual([c.kwargs['params']['page'] for c in session.get.call_args_list], [1, 2])
+            self.assertTrue(all(c.args[3] == 'pexels_i_2' for c in download.call_args_list))
+
     def test_pexels_pages_past_used_results_and_skips_short_clips(self):
         session = MagicMock()
         responses = []
@@ -64,6 +83,32 @@ class ContextFootageTests(unittest.TestCase):
             entries = json.loads((root / 'out.visuals.json').read_text())
             self.assertTrue(all(e['illustrative'] for e in entries))
             self.assertEqual(len({e['source'] for e in entries}), len(entries))
+
+    def test_specialist_asteroid_query_automatically_broadens_and_labels(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            counter = 0
+            def fetch(query, kind, *args, **kwargs):
+                nonlocal counter
+                if query != 'asteroid':
+                    raise RuntimeError('No unused media')
+                counter += 1
+                return root / f'{counter}.{"mp4" if kind == "video" else "jpg"}', kind
+            with patch.object(sleep, 'PROJECT_ROOT', root), \
+                    patch.object(sleep, 'ensure_space_mascot'), \
+                    patch.object(sleep, 'create_watermark_png'), \
+                    patch.object(sleep, 'generate_space_ambient'), \
+                    patch.object(sleep, 'create_part_overlay_png'), \
+                    patch.object(sleep, 'fetch_nasa_media', side_effect=fetch) as search, \
+                    patch.object(sleep, 'create_part_visual_loop') as render, \
+                    patch.object(sleep, 'run_cmd'):
+                sleep._render_scheduled_parts('ffmpeg', [('Warmth', 'NASA Yarkovsky animation', root / 'voice.mp3', 60)],
+                    root, root, root / 'out.mp4')
+            self.assertEqual(search.call_args_list[0].args[0], 'NASA Yarkovsky animation')
+            self.assertTrue(all(c.kwargs['strict'] for c in search.call_args_list))
+            self.assertTrue(all(c.kwargs['illustration_caption'].startswith('ILLUSTRATIVE') for c in render.call_args_list))
+            entries = json.loads((root / 'out.visuals.json').read_text())
+            self.assertTrue(all(e['query'] == 'asteroid' and e['illustrative'] for e in entries))
 
     def test_context_video_caption_is_rendered_without_looping_source(self):
         with patch.object(sleep, 'get_media_duration', return_value=30), \
