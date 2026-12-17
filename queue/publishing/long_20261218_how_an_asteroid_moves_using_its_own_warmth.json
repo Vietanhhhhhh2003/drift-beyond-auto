@@ -14,7 +14,15 @@
       "phase": "uploaded",
       "video_id": "AyBTFoBxWz4"
     },
-    "short_1": {},
+    "short_1": {
+      "rendered_files": {
+        "long_20261218_how_an_asteroid_moves_using_its_own_warmth_short_01.mp4": "f15ccf8a37890b3a41d99ec90c480f752e94aee88176068d037c7d2eca35fb00",
+        "long_20261218_how_an_asteroid_moves_using_its_own_warmth_short_01.srt": "42790ae16e65eae1b76d6063387666da96957ce412324d39cdd610d8b8482ede",
+        "long_20261218_how_an_asteroid_moves_using_its_own_warmth_short_01_youtube_meta.txt": "6dc9a45e67fc1326517aed3e4ee2ca1ee946c214834f4d3fac73883bd89974f5"
+      },
+      "render_version": "60e57078cea6b4cd64789c8a27df967aea771d9bb77cda3ba1feed526c7c1748",
+      "phase": "rendered"
+    },
     "short_2": {}
   }
 }
