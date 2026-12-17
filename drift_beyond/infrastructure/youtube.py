@@ -87,7 +87,11 @@ def get_youtube_service(secrets_path: Path, token_path: Path):
             creds = flow.run_local_server(port=0)
         token_path.write_text(creds.to_json(), encoding="utf-8")
 
-    return build("youtube", "v3", http=AuthorizedHttp(creds, http=httplib2.Http(timeout=120)))
+    http = httplib2.Http(timeout=120)
+    # YouTube uses 308 for resumable-upload progress, without a Location header.
+    # Match googleapiclient.http.build_http even with our custom timeout.
+    http.redirect_codes = http.redirect_codes - {308}
+    return build("youtube", "v3", http=AuthorizedHttp(creds, http=http))
 
 
 @dataclass
@@ -118,15 +122,22 @@ def find_uploaded_video(youtube, marker: str) -> str | None:
                                              maxResults=50, pageToken=page).execute()
         ids = [item["contentDetails"]["videoId"] for item in result.get("items", [])]
         if ids:
-            videos = youtube.videos().list(part="snippet", id=",".join(ids)).execute()
-            matches.extend(v["id"] for v in videos.get("items", [])
+            videos = youtube.videos().list(part="snippet,status", id=",".join(ids)).execute()
+            matches.extend(v for v in videos.get("items", [])
                            if marker in v["snippet"].get("tags", []))
         page = result.get("nextPageToken")
         if not page:
             break
     if len(matches) > 1:
         raise RuntimeError(f"Multiple YouTube videos have publishing marker {marker}")
-    return matches[0] if matches else None
+    if not matches:
+        return None
+    video = matches[0]
+    if video.get("status", {}).get("uploadStatus") != "processed":
+        raise RuntimeError(f"YouTube video {video['id']} with publishing marker {marker} "
+                           "is not processed. It may be an incomplete upload; "
+                           "inspect YouTube before resolving its journal.")
+    return video["id"]
 
 
 def main() -> None:

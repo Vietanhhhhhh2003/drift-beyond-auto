@@ -12,7 +12,7 @@ from drift_beyond.application import long_pipeline as pipeline
 from drift_beyond.application.publishing_policy import should_produce, published_today
 from drift_beyond.infrastructure.publishing import PublishJournal, unfinished_episodes, publisher_lock
 from drift_beyond.infrastructure.queue import load_published_titles
-from drift_beyond.infrastructure.youtube import UploadOptions, upload_video, find_uploaded_video
+from drift_beyond.infrastructure.youtube import UploadOptions, upload_video, find_uploaded_video, get_youtube_service
 
 
 class PublishingTests(unittest.TestCase):
@@ -203,6 +203,40 @@ class PolicyTests(unittest.TestCase):
 
 
 class UploaderTests(unittest.TestCase):
+    def test_authenticated_transport_returns_308_upload_progress_without_redirect(self):
+        import httplib2
+        with tempfile.TemporaryDirectory() as folder:
+            token = Path(folder) / "token.json"
+            token.write_text("{}")
+            credentials = MagicMock(valid=True)
+            with patch("drift_beyond.infrastructure.youtube.Credentials.from_authorized_user_file", return_value=credentials), \
+                 patch("drift_beyond.infrastructure.youtube.build") as build:
+                get_youtube_service(Path(folder) / "secrets.json", token)
+            http = build.call_args.kwargs["http"].http
+            self.assertEqual(http.timeout, 120)
+            # Exercise httplib2's redirect handling using a real 308 response
+            # and a fake connection; no Location header is part of this protocol.
+            response = httplib2.Response({"status": "308", "range": "bytes=0-8388607"})
+            with patch.object(http, "_conn_request", return_value=(response, b"")):
+                actual, _ = http._request(MagicMock(), "example.invalid",
+                    "https://example.invalid/upload", "/upload", "PUT", b"chunk", {}, 5, None)
+            self.assertEqual(actual.status, 308)
+            self.assertIn(301, http.redirect_codes)
+
+    def test_reconciliation_accepts_only_processed_uploads(self):
+        youtube = MagicMock()
+        youtube.channels.return_value.list.return_value.execute.return_value = {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "uploads"}}}]}
+        youtube.playlistItems.return_value.list.return_value.execute.return_value = {"items": [{"contentDetails": {"videoId": "one"}}]}
+        for status in ("uploaded", "failed", "rejected", "deleted", None, "processed"):
+            with self.subTest(status=status):
+                video = {"id": "one", "snippet": {"tags": ["marker"]}, "status": {"uploadStatus": status}}
+                youtube.videos.return_value.list.return_value.execute.return_value = {"items": [video]}
+                if status == "processed":
+                    self.assertEqual(find_uploaded_video(youtube, "marker"), "one")
+                else:
+                    with self.assertRaisesRegex(RuntimeError, "not processed"):
+                        find_uploaded_video(youtube, "marker")
+
     def test_receipt_is_written_before_optional_caption_failure(self):
         with tempfile.TemporaryDirectory() as folder:
             video = Path(folder) / "video.mp4"

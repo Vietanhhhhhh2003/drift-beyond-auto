@@ -29,7 +29,9 @@ exists. Finished uploads are skipped; only missing videos are rendered/uploaded.
 The script's SHA-256 fingerprint prevents silent reuse after a script edit.
 
 Interrupted inserts are reconciled against exact marker tags in the authenticated
-channel's uploads, including private videos. A missing match after an `uploading`
+channel's uploads, including private videos. A match is accepted only when YouTube
+reports `uploadStatus: processed`; incomplete, processing or failed videos block
+recovery for operator inspection. A missing match after an `uploading`
 intent is **uncertain**, not proof that the upload failed: publishing stops instead
 of inserting again. Retry later to allow YouTube to expose a completed upload.
 If still blocked, an operator must inspect YouTube Studio and the marker tag:
@@ -69,7 +71,27 @@ Validation runs on code pushes and pull requests, without YouTube credentials or
 publishing. A code deployment changes future runs; a running job keeps its loaded
 pipeline until completion.
 
-## Last diagnosed production failure (2026-12-15)
+## Last diagnosed production failure (2026-12-17)
+
+Run `49957955194` rendered the 82.8-minute asteroid documentary, then failed on
+the first resumable upload chunk with `httplib2.error.RedirectMissingLocation`.
+The custom authenticated HTTP transport treated YouTube's `308 Resume Incomplete`
+response as a redirect. It now excludes 308 from redirect codes, matching Google's
+client transport while keeping the 120-second timeout.
+
+Authenticated inspection found video `RJHiOzgbZdU` with the exact publishing marker,
+zero duration, `uploadStatus: uploaded` and `processingStatus: processing`. This is
+not a verified completed documentary. The journal remains `uploading`; do not mark
+it uploaded merely because the marker exists. If it becomes processed, retrying
+can recover its ID. Otherwise inspect/remove the incomplete video with owner
+approval, confirm no matching upload remains, reset only the long slot to
+`rendered`, commit the journal, and retry. Both Shorts have not started. The failed
+run saved its output/work cache; code changes can invalidate cache/render versions.
+
+The fix and conservative reconciliation behavior pass all 47 local tests,
+including a real httplib2 308 response without a Location header.
+
+## Earlier rendering failure (2026-12-15)
 
 Run `49459403413` was dispatched by Windows at 10:59 Vietnam time. It failed during
 rendering with `Unused documentary sources exhausted for 'Delta Cephei variable'`.
