@@ -10,6 +10,10 @@ on:
     - cron: '17 2,5 * * *'
   workflow_dispatch:
     inputs:
+      verify_only:
+        description: 'Verify credentials, scheduling guard and queue selection without publishing'
+        type: boolean
+        default: false
       force_run:
         description: 'Run on a rest day; duplicate protection stays enabled'
         type: boolean
@@ -79,9 +83,13 @@ jobs:
           if [ "$FORCE_RUN" = "true" ]; then args+=(--force); fi
           python -m drift_beyond.application.publishing_policy "${args[@]}"
 
+      - name: Verify queue selection
+        if: inputs.verify_only == true
+        run: python -u run_long_pipeline.py --dry-run --privacy public
+
       - name: Restore render checkpoints
         id: render_cache
-        if: steps.check_dup.outputs.skip == 'false'
+        if: inputs.verify_only != true && steps.check_dup.outputs.skip == 'false'
         uses: actions/cache/restore@v4
         with:
           path: |
@@ -89,12 +97,16 @@ jobs:
             work/**/ch_*.mp3
             work/**/ch_*.srt
             work/**/part_*_visual_*.mp4
-          key: render-v2-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-${{ github.run_id }}-${{ github.run_attempt }}
+            work/*_short_*/**/s_*.mp3
+            work/*_short_*/**/s_*.srt
+            work/*_short_*/**/s_*.mp4
+            !work/**/*.tmp.mp4
+          key: render-v3-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            render-v2-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-
+            render-v3-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-
 
       - name: Restore checkpoints from the previous cache layout
-        if: steps.check_dup.outputs.skip == 'false' && steps.render_cache.outputs.cache-matched-key == ''
+        if: inputs.verify_only != true && steps.check_dup.outputs.skip == 'false' && steps.render_cache.outputs.cache-matched-key == ''
         uses: actions/cache/restore@v4
         with:
           path: |
@@ -102,20 +114,21 @@ jobs:
             work/
           key: render-${{ runner.os }}-legacy-${{ github.run_id }}
           restore-keys: |
+            render-v2-${{ runner.os }}-
             render-${{ runner.os }}-
 
       - name: Run 1-3h Long Documentary + 2 Funnel Shorts pipeline
-        if: steps.check_dup.outputs.skip == 'false'
+        if: inputs.verify_only != true && steps.check_dup.outputs.skip == 'false'
         env:
           PUBLISH_CHECKPOINT_GIT: 'true'
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python -u run_long_pipeline.py --out output --privacy public --parts 6
+          python -u run_long_pipeline.py --out output --privacy public --parts 6 --cleanup
 
       - name: Save render checkpoints for retries
-        if: ${{ always() && steps.render_cache.outcome == 'success' }}
+        if: ${{ always() && inputs.verify_only != true && steps.render_cache.outcome == 'success' }}
         uses: actions/cache/save@v4
         with:
           path: |
@@ -123,11 +136,17 @@ jobs:
             work/**/ch_*.mp3
             work/**/ch_*.srt
             work/**/part_*_visual_*.mp4
+            work/*_short_*/**/s_*.mp3
+            work/*_short_*/**/s_*.srt
+            work/*_short_*/**/s_*.mp4
+            !work/**/*.tmp.mp4
           key: ${{ steps.render_cache.outputs.cache-primary-key }}
 
       - name: Auto-reply & seed comments (runs daily)
-        if: ${{ !cancelled() && steps.youtube_credentials.outcome == 'success' }}
+        if: ${{ !cancelled() && inputs.verify_only != true && steps.youtube_credentials.outcome == 'success' }}
         continue-on-error: true
+        env:
+          PUBLISH_CHECKPOINT_GIT: 'true'
         run: |
           python -u reply_comments.py --max-videos 30 --max-replies 15
 
@@ -136,7 +155,7 @@ jobs:
         run: rm -f client_secrets.json youtube_token.json
 
       - name: Commit updated queue and anti-duplicate history
-        if: ${{ !cancelled() && steps.youtube_credentials.outcome == 'success' }}
+        if: ${{ !cancelled() && inputs.verify_only != true && steps.youtube_credentials.outcome == 'success' }}
         run: |
           git config user.name "drift-beyond-bot"
           git config user.email "bot@users.noreply.github.com"
@@ -154,3 +173,12 @@ jobs:
         env:
           JOB_STATUS: ${{ job.status }}
         run: python -m drift_beyond.application.publishing_report
+
+      - name: Upload publishing metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publishing-metrics-${{ github.run_attempt }}
+          path: .runtime/publishing-events.jsonl
+          include-hidden-files: true
+          if-no-files-found: ignore

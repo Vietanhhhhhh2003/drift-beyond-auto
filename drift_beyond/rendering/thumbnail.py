@@ -1,15 +1,15 @@
 """Generate high-CTR 1280x720 YouTube Thumbnails for Drift Beyond episodes."""
 
 from __future__ import annotations
+from drift_beyond.domain.schemas import load_episode
 from drift_beyond.paths import PROJECT_ROOT
 
 
 import argparse
-import json
 import re
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
 from drift_beyond.infrastructure.media import fetch_nasa_media
 
@@ -31,7 +31,7 @@ def _load_font(size: int) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
 
 
 def _wrap_all_lines(
-    draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_w: int, uppercase: bool = True
+    draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont | ImageFont.FreeTypeFont, max_w: int, uppercase: bool = True
 ) -> list[str]:
     words = (text.upper() if uppercase else text).split()
     lines: list[str] = []
@@ -64,7 +64,7 @@ def _fit_headline(
 
 
 def generate_thumbnail(episode_path: Path, out_dir: Path, *, cache_dir: Path | None = None) -> Path:
-    data = json.loads(episode_path.read_text(encoding="utf-8-sig"))
+    data = load_episode(episode_path)
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", episode_path.stem).strip("_")
     channel_name = str(data.get("channel_name", "Drift Beyond")).strip()
     thumb_text = (

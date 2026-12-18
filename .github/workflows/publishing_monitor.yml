@@ -1,0 +1,36 @@
+﻿name: Publishing monitor
+
+on:
+  workflow_run:
+    workflows:
+      - Drift Beyond Daily YouTube Auto
+      - Drift Beyond Weekly 3h Black Screen Sleep
+    branches: [main]
+    types: [completed]
+  schedule:
+    - cron: '43 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  publishing-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install -r requirements.lock
+      - name: Check publishing health
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m drift_beyond.application.publishing_monitor

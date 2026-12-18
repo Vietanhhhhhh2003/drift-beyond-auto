@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 from drift_beyond.application.repair_video import replace_upload
+from drift_beyond.infrastructure.runtime_state import RuntimeState
 
 
 class VideoRepairTests(unittest.TestCase):
@@ -28,7 +29,7 @@ class VideoRepairTests(unittest.TestCase):
             self.assertEqual([c.kwargs['body']['status']['privacyStatus'] for c in calls], ['public', 'unlisted'])
             self.assertTrue(all(c.kwargs['body']['status']['embeddable'] for c in calls))
             self.assertTrue(all(c.kwargs['body']['status']['publicStatsViewable'] for c in calls))
-            self.assertEqual(json.loads(state.read_text())['stage'], 'complete')
+            self.assertEqual(RuntimeState(Path(folder)).read(state)['stage'], 'complete')
 
     def test_failed_replacement_keeps_original_public(self):
         with tempfile.TemporaryDirectory() as folder:

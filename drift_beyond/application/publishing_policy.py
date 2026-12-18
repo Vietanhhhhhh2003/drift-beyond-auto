@@ -9,7 +9,7 @@ from pathlib import Path
 
 from drift_beyond.paths import PROJECT_ROOT
 from drift_beyond.infrastructure.publishing import unfinished_episodes
-from drift_beyond.infrastructure.youtube import get_youtube_service
+from drift_beyond.infrastructure.youtube import get_youtube_service, playlist_video_ids
 
 VIETNAM = timezone(timedelta(hours=7))
 
@@ -19,9 +19,9 @@ def published_today(youtube, now: datetime) -> bool:
     playlist = youtube.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     page = None
     while True:
-        result = youtube.playlistItems().list(part="contentDetails", playlistId=playlist,
+        result = youtube.playlistItems().list(part="contentDetails,snippet,status", playlistId=playlist,
                                              maxResults=50, pageToken=page).execute()
-        ids = [item["contentDetails"]["videoId"] for item in result.get("items", [])]
+        ids = playlist_video_ids(result)
         if ids:
             videos = youtube.videos().list(part="snippet,contentDetails,status", id=",".join(ids)).execute()["items"]
             if {video["id"] for video in videos} != set(ids):

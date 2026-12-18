@@ -3,12 +3,9 @@
 from __future__ import annotations
 
 from drift_beyond.paths import PROJECT_ROOT
-from drift_beyond.domain.content import STOPWORDS, _keywords, _jaccard, _sentences
+from drift_beyond.domain.content import STOPWORDS as STOPWORDS, _keywords as _keywords, _jaccard as _jaccard, _sentences as _sentences
 from drift_beyond.infrastructure.content_history import check_episode_uniqueness
 
-import json
-import re
-from pathlib import Path
 
 
 def main() -> None:

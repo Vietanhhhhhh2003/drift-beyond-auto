@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from drift_beyond.domain.schemas import load_episode
 from drift_beyond.paths import PROJECT_ROOT
 
 import argparse
 import asyncio
+import hashlib
 import json
+import math
 import random
 import re
 import shutil
@@ -18,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from drift_beyond.rendering.ambient import generate_space_ambient
 from drift_beyond.domain.subtitles import format_yt_timestamp
+from drift_beyond.infrastructure.runtime_state import atomic_json
 from drift_beyond.infrastructure.ffmpeg import get_media_duration, run_cmd
 from drift_beyond.infrastructure.speech import synthesize_tts
 from drift_beyond.rendering.mascot import ensure_space_mascot
@@ -27,7 +31,7 @@ from drift_beyond.infrastructure.content_history import check_episode_uniqueness
 from drift_beyond.infrastructure.queue import load_published_titles
 from drift_beyond.domain.media_selection import is_earth_moon_query, broader_visual_queries
 from drift_beyond.rendering.settings import FPS
-from drift_beyond.rendering.editorial import STYLE_VERSION, TRANSITION_SECONDS, footage_plan, archive_label, sentence_cues, text_card
+from drift_beyond.rendering.editorial import SentenceCue, STYLE_VERSION, TRANSITION_SECONDS, footage_plan, archive_label, sentence_cues, text_card
 from drift_beyond.infrastructure.media import _NASA_SELECTED_METADATA
 
 WIDTH = 1280
@@ -35,7 +39,7 @@ HEIGHT = 720
 VISUAL_STYLE_VERSION = STYLE_VERSION
 
 
-def _load_font(size: int, bold: bool = True) -> ImageFont.ImageFont:
+def _load_font(size: int, bold: bool = True) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
     candidates = (
         ("C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
         if bold
@@ -77,7 +81,7 @@ def create_part_visual_loop(
     *,
     chapter_opening: bool = True,
     archive_caption: str = "ARCHIVE IMAGE",
-    text_cues: list[dict] | None = None,
+    text_cues: list[SentenceCue] | None = None,
     illustration_caption: str | None = None,
 ) -> Path:
     """Render forward footage or an uncropped, stationary archive photo."""
@@ -202,32 +206,34 @@ def build_sleep_3h(
     hours: float = 3.0,
     sources: list[Path] | None = None,
     title: str | None = None,
+    *,
+    resume: bool = False,
 ) -> Path:
     base = PROJECT_ROOT
+    if not math.isfinite(hours) or hours <= 1 / 3600:
+        raise ValueError("Sleep renders must be longer than one second")
     if not sources:
         raise ValueError("Provide fresh unpublished scripts with --source; recycling published narrations is disabled.")
     published = load_published_titles(base / "queue" / "published_history.json")
-    for source in sources:
-        episode = json.loads(source.read_text(encoding="utf-8-sig"))
+    raw_episodes = [load_episode(source) for source in sources]
+    for source, episode in zip(sources, raw_episodes, strict=True):
         if str(episode.get("title", "")).strip().lower() in published or "done" in source.parts:
             raise ValueError(f"Published narration cannot be reused: {source.name}")
         issues = check_episode_uniqueness(source, base / "queue")
         if issues:
             raise ValueError("Repeated sleep documentary content: " + "; ".join(issues))
-    done_files = sources
-    work = base / "work" / "sleep_3h" / out_mp4.stem
+    source_hash = hashlib.sha256()
+    for source in sources:
+        source_hash.update(hashlib.sha256(source.read_bytes()).digest())
+    work = base / "work" / "sleep_3h" / f"{out_mp4.stem}_{source_hash.hexdigest()[:16]}"
     cache_dir = base / "assets_cache"
     work.mkdir(parents=True, exist_ok=True)
     cache_dir.mkdir(parents=True, exist_ok=True)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
 
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    mascot_mov = ensure_space_mascot(ffmpeg_exe, cache_dir, theme="space")
-    wm_png = create_watermark_png(work)
-
     target_dur = hours * 3600.0
     # Collect episode audio parts until we cover target_dur (reusing from start if needed)
-    raw_episodes = [json.loads(f.read_text(encoding="utf-8-sig")) for f in done_files]
     episodes: list[tuple[str, str, list[str]]] = [
         (
             _clean_episode_title(d.get("title", f"Episode {i}")),
@@ -281,7 +287,7 @@ def build_sleep_3h(
         acc_dur += use_dur
         ep_cursor += 1
 
-    chapters_meta, thumb_bg_frame = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4)
+    chapters_meta, thumb_bg_frame = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4, resume=resume)
     total_parts = len(scheduled)
 
     week_tag = datetime.now(timezone.utc).strftime("%Y-W%W")
@@ -331,7 +337,7 @@ def _render_scheduled_parts(
     out_mp4: Path,
     visual_seconds: float = 16.0,
     resume: bool = False,
-    cues_by_part: dict[int, list[dict]] | None = None,
+    cues_by_part: dict[int, list[SentenceCue]] | None = None,
     context_queries_by_part: dict[int, list[str]] | None = None,
 ) -> tuple[list[str], Path | None]:
     """Render a montage of distinct visuals for each narrated part."""
@@ -413,7 +419,7 @@ def _render_scheduled_parts(
             print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{visuals_per_part}] "
                   f"{ep_title} ({resolved_type}: {media_path.name})")
             shot_start = round((visual_idx - 1) * planned_duration * FPS) / FPS
-            cues = [dict(cue, start=cue["start"] - shot_start, end=cue["end"] - shot_start)
+            cues: list[SentenceCue] = [{"text": cue["text"], "start": cue["start"] - shot_start, "end": cue["end"] - shot_start}
                     for cue in (cues_by_part or {}).get(p_idx, [])
                     if shot_start <= cue["start"] and cue["end"] <= shot_start + shot_duration]
             metadata = _NASA_SELECTED_METADATA.get(media_path.name, {})
@@ -430,7 +436,7 @@ def _render_scheduled_parts(
                              "source": media_path.name, "duration": shot_duration,
                              "media_type": resolved_type, "style_version": VISUAL_STYLE_VERSION,
                              "illustrative": illustrative, "source_label": illustration_caption or caption})
-            out_mp4.with_suffix(".visuals.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+            atomic_json(manifest_path, manifest)
         visual_list = work / f"part_{p_idx:02d}_visuals.txt"
         visual_list.write_text("\n".join(f"file '{p.name}'" for p in visual_clips), encoding="utf-8")
         part_loop = work / f"part_loop_{p_idx:02d}.mp4"
@@ -468,15 +474,15 @@ def _render_scheduled_parts(
     run_cmd([ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(out_mp4)])
     history = PROJECT_ROOT / "queue" / "media_history"
     history.mkdir(parents=True, exist_ok=True)
-    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    (history / f"{out_mp4.stem}.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    atomic_json(manifest_path, manifest)
+    atomic_json(history / f"{out_mp4.stem}.json", manifest)
     return chapters_meta, thumb_bg_frame
 
 
 def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = False) -> Path:
     """Build a 1-3h animated dark-screen documentary from a single multi-chapter episode JSON."""
     base_dir = PROJECT_ROOT
-    data = json.loads(ep_path.read_text(encoding="utf-8-sig"))
+    data = load_episode(ep_path)
     slug = ep_path.stem
     work = base_dir / "work" / f"long_{slug}"
     cache_dir = base_dir / "assets_cache"
@@ -544,7 +550,17 @@ def main() -> None:
     source_group.add_argument("--episode", type=Path, help="Optional single multi-chapter episode JSON to render.")
     source_group.add_argument("--source", type=Path, action="append", help="Episode JSON to include in the compilation, in order. Repeat for multiple episodes.")
     parser.add_argument("--title", help="Optional title for the sleep compilation.")
+    parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    if not math.isfinite(args.hours) or args.hours <= 1 / 3600:
+        parser.error("--hours must represent more than one second")
+    if args.dry_run:
+        for path in ([args.episode] if args.episode else args.source or []):
+            load_episode(path)
+        if not (args.episode or args.source):
+            parser.error("provide --episode or --source")
+        print(f"Dry run: would render {args.out}")
+        return
     if args.episode:
         build_long_from_episode(args.episode, args.out)
     else:

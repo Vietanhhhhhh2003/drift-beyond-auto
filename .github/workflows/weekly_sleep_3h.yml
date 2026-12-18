@@ -54,26 +54,31 @@ jobs:
           printf '%s' "$YOUTUBE_CLIENT_SECRETS" > client_secrets.json
           printf '%s' "$YOUTUBE_TOKEN" > youtube_token.json
 
+      - name: Restore weekly render checkpoints
+        id: sleep_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            output/sleep_*
+            work/sleep_3h/
+          key: sleep-render-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'requirements.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            sleep-render-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'requirements.lock') }}-
+
       - name: Build & upload 3-hour Black Screen Sleep video
         env:
           SOURCE_EPISODE: ${{ inputs.source_episode }}
-        run: |
-          python -u make_sleep_3h.py --source "$SOURCE_EPISODE" --hours 3.0 --out output/sleep_3h_weekly.mp4
-          python -u upload_youtube.py --video output/sleep_3h_weekly.mp4 --privacy public --add-to-playlist "3+ Hour Black Screen Sleep Documentaries" --auto-comment "💤 Poll: Did this 3-hour Black Screen video help you sleep tonight? Reply A (Fell asleep fast!), B (Still drifting!), or C (More Ocean sleep next week!) 👇"
+          PUBLISH_CHECKPOINT_GIT: 'true'
+        run: python -u -m drift_beyond.application.sleep_pipeline --source "$SOURCE_EPISODE" --privacy public
 
-      - name: Archive published narration
-        env:
-          SOURCE_EPISODE: ${{ inputs.source_episode }}
-        run: |
-          python - <<'PY'
-          import os
-          import shutil
-          from pathlib import Path
-          source = Path(os.environ['SOURCE_EPISODE'])
-          done = Path('queue/sleep/done')
-          done.mkdir(parents=True, exist_ok=True)
-          shutil.move(str(source), str(done / source.name))
-          PY
+      - name: Save weekly render checkpoints
+        if: ${{ always() && steps.sleep_cache.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            output/sleep_*
+            work/sleep_3h/
+          key: ${{ steps.sleep_cache.outputs.cache-primary-key }}
 
       - name: Persist reserved sources and completed scripts
         if: ${{ always() && !cancelled() }}
@@ -87,8 +92,22 @@ jobs:
             git push
           fi
 
-      - name: Cleanup credentials & temporary files
+      - name: Cleanup credentials
         if: always()
         run: |
           rm -f client_secrets.json youtube_token.json
-          rm -rf output/sleep_3h_weekly* work/sleep_3h
+
+      - name: Publishing summary
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: python -m drift_beyond.application.publishing_report
+
+      - name: Upload publishing metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publishing-metrics-${{ github.run_attempt }}
+          path: .runtime/publishing-events.jsonl
+          include-hidden-files: true
+          if-no-files-found: ignore

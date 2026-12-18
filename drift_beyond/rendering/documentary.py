@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from drift_beyond.domain.schemas import load_episode
+from drift_beyond.infrastructure.publishing import file_hash
 from drift_beyond.infrastructure.ffmpeg import run_cmd, get_media_duration
 from drift_beyond.infrastructure.speech import synthesize_tts
-from drift_beyond.domain.subtitles import _parse_srt_time, _format_srt_time, shift_srt_entries, format_yt_timestamp
+from drift_beyond.domain.subtitles import _parse_srt_time as _parse_srt_time, _format_srt_time, shift_srt_entries, format_yt_timestamp
 from drift_beyond.rendering.settings import FPS, SCENE_PAUSE_SEC
 from drift_beyond.paths import PROJECT_ROOT
 
@@ -65,7 +67,7 @@ def create_chapter_overlay(chapter_title: str, out_png: Path) -> Path:
     img = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    font = None
+    font: ImageFont.ImageFont | ImageFont.FreeTypeFont | None = None
     for font_candidate in (
         "C:/Windows/Fonts/segoeuib.ttf",
         "C:/Windows/Fonts/arialbd.ttf",
@@ -171,7 +173,7 @@ def create_watermark_overlay(channel_name: str, out_png: Path) -> Path:
     img = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    font = None
+    font: ImageFont.ImageFont | ImageFont.FreeTypeFont | None = None
     for font_candidate in (
         "C:/Windows/Fonts/segoeuib.ttf",
         "C:/Windows/Fonts/arialbd.ttf",
@@ -564,7 +566,7 @@ def append_audio_sample(
 
 
 def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Path:
-    data = json.loads(episode_path.read_text(encoding="utf-8-sig"))
+    data = load_episode(episode_path)
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", episode_path.stem).strip("_")
     title = data["title"]
     voice = data.get("voice", "en-US-AndrewNeural")
@@ -590,7 +592,7 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
         })
 
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    work_dir = out_dir.parent / "work" / slug
+    work_dir = out_dir.parent / "work" / slug / file_hash(episode_path)[:16]
     cache_dir = out_dir.parent / "assets_cache"
     if work_dir.exists() and not resume:
         shutil.rmtree(work_dir, ignore_errors=True)
@@ -686,7 +688,7 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
 
         with media_lock:
             media_path, resolved_type = fetch_nasa_media(
-                scene["query"],
+                scene.get("query") or scene.get("visual_query") or "deep space nebula",
                 scene.get("media_type", "video"),
                 cache_dir,
                 used_ids=used_nasa_ids,
@@ -708,6 +710,7 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
         )
         mascot_mode = "always" if (idx == 1 or scene.get("is_outro")) else ("intro" if is_chapter_start else "none")
 
+        temp_clip = clip_path.with_suffix(".tmp.mp4")
         render_scene_clip(
             ffmpeg_exe=ffmpeg_exe,
             media_path=media_path,
@@ -721,13 +724,14 @@ def build_episode(episode_path: Path, out_dir: Path, resume: bool = False) -> Pa
             duration=scene_dur,
             motion_idx=idx - 1,
             overlay_png=overlay_png,
-            out_mp4=clip_path,
+            out_mp4=temp_clip,
             theme=mascot_theme,
             mascot_mode=mascot_mode,
             pause_sec=pause_sec,
             is_first=(idx == 1),
             is_last=(idx == len(scenes)),
         )
+        temp_clip.replace(clip_path)
         if audio_sample:
             scene_dur = get_media_duration(ffmpeg_exe, clip_path)
         return clip_path, scene_dur

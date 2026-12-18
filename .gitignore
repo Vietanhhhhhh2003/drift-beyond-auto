@@ -13,3 +13,8 @@ assets_cache/*
 !assets_cache/used_nasa_ids.json
 !assets_cache/replied_comment_ids.json
 !assets_cache/auto_commented_ids.json
+
+.runtime/
+.coverage
+coverage.xml
+coverage.json

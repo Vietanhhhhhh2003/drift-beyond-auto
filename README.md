@@ -87,3 +87,8 @@ Long episode publishing checks narration and titles against all pending and arch
 scripts. Sleep compilations require explicit unpublished source scripts; recycling
 old episodes is disabled. ID and exact-byte checks do not establish semantic
 originality or identify every transcoded copy across different providers.
+
+Publishing commands default to private uploads and keep rendered artifacts. Use
+`--dry-run` to preview a publishing command and `--privacy public` to publish
+immediately. See [Automation](AUTOMATION.md) for recovery, the SQLite runtime
+database and CI checks.

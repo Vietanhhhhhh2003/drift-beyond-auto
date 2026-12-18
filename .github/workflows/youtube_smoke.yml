@@ -1,0 +1,41 @@
+﻿name: Verify private YouTube smoke video
+
+on:
+  workflow_dispatch:
+    inputs:
+      smoke_case:
+        description: 'Case used by the private smoke command'
+        required: true
+        type: string
+      expected_id:
+        description: 'Existing private smoke video ID'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify-private:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install -r requirements.lock
+      - name: Verify the deployed workflow can reconcile the private upload
+        env:
+          YOUTUBE_CLIENT_SECRETS: ${{ secrets.YOUTUBE_CLIENT_SECRETS }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+          SMOKE_CASE: ${{ inputs.smoke_case }}
+          EXPECTED_ID: ${{ inputs.expected_id }}
+        run: |
+          umask 077
+          trap 'rm -f client_secrets.json youtube_token.json' EXIT
+          printf '%s' "$YOUTUBE_CLIENT_SECRETS" > client_secrets.json
+          printf '%s' "$YOUTUBE_TOKEN" > youtube_token.json
+          python -m drift_beyond.application.youtube_smoke --case "$SMOKE_CASE" --expect-id "$EXPECTED_ID" --timeout 90

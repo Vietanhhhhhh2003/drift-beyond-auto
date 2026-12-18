@@ -61,7 +61,7 @@ async def synthesize_tts(text: str, voice: str, rate: str, mp3_out: Path, srt_ou
                 # Edge uses 48 kbit/s constant bitrate MP3 and 100 ns subtitle ticks.
                 offset = audio_file.tell() * 8 * 10_000_000 // 48_000
                 for boundary in boundaries:
-                    submaker.feed({**boundary, "offset": boundary["offset"] + offset})
+                    submaker.feed({**boundary, "type": boundary["type"], "offset": boundary["offset"] + offset})
                 audio_file.write(audio)
                 await asyncio.sleep(0.35)
         if audio_path.stat().st_size == 0:

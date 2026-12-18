@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from drift_beyond.paths import PROJECT_ROOT
 
-import math
 import random
 from pathlib import Path
 
@@ -117,7 +116,7 @@ def create_video_watermark_150(out_path: Path) -> Path:
     size = 150
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    cx, cy = size // 2, size // 2
+    cx = size // 2
 
     # Dark semi-transparent rounded badge so it stays visible on bright or dark scenes
     draw.rounded_rectangle(

@@ -6,30 +6,22 @@ from drift_beyond.paths import PROJECT_ROOT
 
 import argparse
 import hashlib
-import json
 import re
 from pathlib import Path
 
-from googleapiclient.discovery import build
 
+from drift_beyond.infrastructure.runtime_state import load_string_set, merge_string_set, registry_root
 from drift_beyond.infrastructure.youtube import get_youtube_service
 
 SPAM_PATTERNS = ("http://", "https://", "t.me/", "whatsapp", "crypto", "forex", "telegram", ".xyz", ".ru")
 
 
 def _load_replied(path: Path) -> set[str]:
-    if not path.is_file():
-        return set()
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return set(data) if isinstance(data, list) else set()
-    except Exception:
-        return set()
+    return load_string_set(path, registry_root(path))
 
 
 def _save_replied(path: Path, ids: set[str]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(sorted(ids), indent=2), encoding="utf-8")
+    merge_string_set(path, registry_root(path), ids)
 
 
 def _pick_variant(seed: str, options: list[str]) -> str:

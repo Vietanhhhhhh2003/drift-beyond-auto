@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from drift_beyond.infrastructure.queue import load_published_titles
+from drift_beyond.domain.schemas import validate_episode
 from drift_beyond.paths import PROJECT_ROOT
 
 import argparse
@@ -118,13 +120,8 @@ def collect_existing_titles(base_dir: Path) -> list[str]:
             seen_lower.add(t_clean.lower())
             titles.append(t_clean)
 
-    hist = base_dir / "queue" / "published_history.json"
-    if hist.is_file():
-        try:
-            for item in json.loads(hist.read_text(encoding="utf-8")):
-                add_title(item)
-        except Exception:
-            pass
+    for title in sorted(load_published_titles(base_dir / "queue" / "published_history.json")):
+        add_title(title)
 
     for folder in (
         base_dir / "queue",
@@ -304,6 +301,7 @@ Rules:
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     out_path = out_dir / f"long_{stamp}_{_slugify(doc_title)}.json"
+    validate_episode(episode, out_path)
     out_path.write_text(json.dumps(episode, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Saved new long episode -> {out_path}")
     return out_path

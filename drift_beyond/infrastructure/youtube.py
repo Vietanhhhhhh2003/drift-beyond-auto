@@ -12,7 +12,9 @@ import socket
 import threading
 from pathlib import Path
 from dataclasses import dataclass
-from typing import Callable
+from datetime import datetime, timezone
+from collections.abc import Callable
+from typing import Any
 import httplib2
 from google_auth_httplib2 import AuthorizedHttp
 
@@ -85,6 +87,8 @@ def get_youtube_service(secrets_path: Path, token_path: Path):
                 )
             flow = InstalledAppFlow.from_client_secrets_file(str(secrets_path), SCOPES)
             creds = flow.run_local_server(port=0)
+        if creds is None:
+            raise RuntimeError("OAuth did not return credentials")
         token_path.write_text(creds.to_json(), encoding="utf-8")
 
     http = httplib2.Http(timeout=120)
@@ -112,29 +116,54 @@ class UploadOptions:
     marker: str | None = None
 
 
+class UploadPending(RuntimeError):
+    """YouTube has accepted the video but is still processing it."""
+
+
+class UploadInventoryIncomplete(RuntimeError):
+    """An uploads playlist entry is temporarily unavailable to videos.list."""
+
+
+def playlist_video_ids(result: dict[str, Any]) -> list[str]:
+    """Ignore deleted playlist tombstones, which have no video resource to check."""
+    ids = []
+    for item in result.get("items", []):
+        tombstone = (item.get("status", {}).get("privacyStatus") == "privacyStatusUnspecified"
+                     and item.get("snippet", {}).get("title") == "Deleted video")
+        if not tombstone:
+            ids.append(item["contentDetails"]["videoId"])
+    return ids
+
+
 def find_uploaded_video(youtube, marker: str) -> str | None:
     """Reconcile an interrupted insert using a stable, exact marker tag."""
     playlist = youtube.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     page = None
-    matches = []
+    matches: list[dict[str, Any]] = []
+    incomplete = False
     while True:
-        result = youtube.playlistItems().list(part="contentDetails", playlistId=playlist,
+        result = youtube.playlistItems().list(part="contentDetails,snippet,status", playlistId=playlist,
                                              maxResults=50, pageToken=page).execute()
-        ids = [item["contentDetails"]["videoId"] for item in result.get("items", [])]
+        ids = playlist_video_ids(result)
         if ids:
             videos = youtube.videos().list(part="snippet,status", id=",".join(ids)).execute()
-            matches.extend(v for v in videos.get("items", [])
-                           if marker in v["snippet"].get("tags", []))
+            items = videos.get("items", [])
+            incomplete = incomplete or {video["id"] for video in items} != set(ids)
+            matches.extend(v for v in items if marker in v["snippet"].get("tags", []))
         page = result.get("nextPageToken")
         if not page:
             break
     if len(matches) > 1:
         raise RuntimeError(f"Multiple YouTube videos have publishing marker {marker}")
+    if incomplete:
+        raise UploadInventoryIncomplete("Cannot verify every video while reconciling the publishing marker")
     if not matches:
         return None
     video = matches[0]
-    if video.get("status", {}).get("uploadStatus") != "processed":
-        raise RuntimeError(f"YouTube video {video['id']} with publishing marker {marker} "
+    upload_status = video.get("status", {}).get("uploadStatus")
+    if upload_status != "processed":
+        error = UploadPending if upload_status == "uploaded" else RuntimeError
+        raise error(f"YouTube video {video['id']} with publishing marker {marker} "
                            "is not processed. It may be an incomplete upload; "
                            "inspect YouTube before resolving its journal.")
     return video["id"]
@@ -156,8 +185,47 @@ def main() -> None:
     base_dir = PROJECT_ROOT
     parser.add_argument("--secrets", type=Path, default=base_dir / "client_secrets.json")
     parser.add_argument("--token", type=Path, default=base_dir / "youtube_token.json")
-    options = UploadOptions(**vars(parser.parse_args()))
-    upload_video(options)
+    parser.add_argument("--dry-run", action="store_true")
+    parsed = vars(parser.parse_args())
+    dry_run = parsed.pop("dry_run")
+    options = UploadOptions(**parsed)
+    if options.publish_at:
+        try:
+            scheduled = datetime.fromisoformat(options.publish_at.replace("Z", "+00:00"))
+            if scheduled.utcoffset() is None:
+                raise ValueError
+            options.publish_at = scheduled.astimezone(timezone.utc).isoformat()
+        except ValueError:
+            parser.error("--publish-at must be an ISO-8601 timestamp with a timezone")
+    if not options.video.is_file() or not options.video.stat().st_size:
+        parser.error(f"Missing or empty video: {options.video}")
+    if dry_run:
+        print(f"Dry run: would upload {options.video.name} ({'scheduled' if options.publish_at else options.privacy})")
+        return
+    publish_existing(options)
+
+
+def publish_existing(options: UploadOptions) -> str:
+    from drift_beyond.infrastructure.publishing import PublishJournal, file_hash, publisher_lock
+    from drift_beyond.infrastructure.resumable_upload import publish_slot
+
+    with publisher_lock(PROJECT_ROOT):
+        journal = PublishJournal(options.video, PROJECT_ROOT, kind="standalone", slots=("long",),
+                                 key=file_hash(options.video))
+        known = journal.video_id("long")
+        if known:
+            print(f"Uploaded! Video ID: {known}")
+            return known
+        defaults = {"privacy": options.privacy, "publish_at": options.publish_at}
+        config = journal.data.setdefault("config", defaults)
+        if config != defaults:
+            raise ValueError("Use the original privacy and schedule to recover this upload")
+        journal.save()
+        youtube = get_youtube_service(options.secrets, options.token)
+        video_id = publish_slot(journal, "long", options, lambda: options.video, youtube)
+        journal.data["completed"] = True
+        journal.save()
+        return video_id
 
 
 def upload_video(args: UploadOptions, *, on_uploaded: Callable[[str], None] | None = None) -> str:

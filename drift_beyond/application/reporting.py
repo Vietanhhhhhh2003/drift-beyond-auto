@@ -5,7 +5,6 @@ from drift_beyond.paths import PROJECT_ROOT
 
 
 from datetime import date, timedelta
-from pathlib import Path
 
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build

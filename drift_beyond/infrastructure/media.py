@@ -4,20 +4,25 @@ from __future__ import annotations
 
 
 import hashlib
-import json
 import os
 import random
 import threading
+from functools import partial
+
+from pathlib import Path
+from collections.abc import Callable
+from typing import Any
+
+import requests
+from PIL import Image, ImageDraw
+from drift_beyond.domain.media_selection import is_lunar_documentary_asset, is_earth_moon_query
+
+from drift_beyond.infrastructure.runtime_state import load_string_set, merge_string_set, registry_root
 
 _MEDIA_LOCK = threading.RLock()
 _NASA_SEARCH_CACHE: dict[tuple[str, str, int], list] = {}
 _NASA_SELECTED_METADATA: dict[str, dict] = {}
 _MISSING_PROVIDER_KEYS: set[str] = set()
-from pathlib import Path
-
-import requests
-from PIL import Image, ImageDraw
-from drift_beyond.domain.media_selection import is_lunar_documentary_asset, is_earth_moon_query
 
 NASA_SEARCH_URL = "https://images-api.nasa.gov/search"
 WIKIMEDIA_API_URL = "https://commons.wikimedia.org/w/api.php"
@@ -52,21 +57,11 @@ def _provider_key(name: str) -> str:
 
 def load_used_nasa_ids(registry_path: Path) -> set[str]:
     """Load previously used NASA asset IDs so different videos never reuse the same clip/photo."""
-    if not registry_path.is_file():
-        return set()
-    try:
-        data = json.loads(registry_path.read_text(encoding="utf-8"))
-        return set(data) if isinstance(data, list) else set()
-    except Exception as exc:
-        raise RuntimeError(f"Cannot read media history safely: {registry_path}") from exc
+    return load_string_set(registry_path, registry_root(registry_path))
 
 
 def save_used_nasa_ids(registry_path: Path, used_ids: set[str]) -> None:
-    registry_path.parent.mkdir(parents=True, exist_ok=True)
-    existing = load_used_nasa_ids(registry_path)
-    temporary = registry_path.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(sorted(existing | used_ids), indent=2), encoding="utf-8")
-    temporary.replace(registry_path)
+    merge_string_set(registry_path, registry_root(registry_path), used_ids)
 
 
 def create_starfield_fallback(out_path: Path, seed_text: str, width: int = 1920, height: int = 1080) -> Path:
@@ -158,7 +153,7 @@ def _fetch_wikimedia_media(
         try:
             resp = session.get(
                 WIKIMEDIA_API_URL,
-                params={
+                params=dict[str, str | int | float]({
                     "action": "query",
                     "generator": "search",
                     "gsrsearch": f"{q} filetype:bitmap",
@@ -168,7 +163,7 @@ def _fetch_wikimedia_media(
                     "iiprop": "url|size|mime",
                     "iiurlwidth": 1920,
                     "format": "json",
-                },
+                }),
                 timeout=20,
             )
             if resp.status_code != 200:
@@ -237,7 +232,7 @@ def _fetch_nasa_only(
                 if key not in _NASA_SEARCH_CACHE:
                     resp = session.get(
                         NASA_SEARCH_URL,
-                        params={"q": query, "media_type": current_type, "page": page},
+                        params=dict[str, str | int | float]({"q": query, "media_type": current_type, "page": page}),
                         timeout=20,
                     )
                     if resp.status_code != 200:
@@ -331,12 +326,12 @@ def _fetch_openverse_media(
         try:
             resp = session.get(
                 OPENVERSE_API_URL,
-                params={
+                params=dict[str, str | int | float]({
                     "q": q,
                     "license_type": "commercial",
                     "aspect_ratio": "wide",
                     "page_size": 20,
-                },
+                }),
                 timeout=20,
             )
             if resp.status_code != 200:
@@ -390,11 +385,11 @@ def _fetch_pexels_media(
     try:
         if media_type == "video":
             for page in range(1, 11):
-                cache_key = (query, page)
+                cache_key: tuple[str, int] | tuple[str, str, int] = (query, page)
                 if cache_key not in _PEXELS_SEARCH_CACHE:
                     resp = session.get(
                         "https://api.pexels.com/videos/search",
-                        params={"query": query, "orientation": "landscape", "per_page": 80, "page": page},
+                        params=dict[str, str | int | float]({"query": query, "orientation": "landscape", "per_page": 80, "page": page}),
                         headers=headers,
                         timeout=20,
                     )
@@ -431,7 +426,7 @@ def _fetch_pexels_media(
             if cache_key not in _PEXELS_SEARCH_CACHE:
                 resp = session.get(
                     "https://api.pexels.com/v1/search",
-                    params={"query": query, "orientation": "landscape", "per_page": 80, "page": page},
+                    params=dict[str, str | int | float]({"query": query, "orientation": "landscape", "per_page": 80, "page": page}),
                     headers=headers,
                     timeout=20,
                 )
@@ -478,7 +473,7 @@ def _fetch_pixabay_media(
         if media_type == "video":
             resp = session.get(
                 "https://pixabay.com/api/videos/",
-                params={"key": api_key, "q": query, "per_page": 15},
+                params=dict[str, str | int | float]({"key": api_key, "q": query, "per_page": 15}),
                 timeout=20,
             )
             if resp.status_code != 200:
@@ -502,7 +497,7 @@ def _fetch_pixabay_media(
             return None
         resp = session.get(
             "https://pixabay.com/api/",
-            params={"key": api_key, "q": query, "image_type": "photo", "orientation": "horizontal", "per_page": 15},
+            params=dict[str, str | int | float]({"key": api_key, "q": query, "image_type": "photo", "orientation": "horizontal", "per_page": 15}),
             timeout=20,
         )
         if resp.status_code != 200:
@@ -549,7 +544,7 @@ def _fetch_media_candidate(
     session = requests.Session()
     session.headers.update({"User-Agent": "yt-space-auto/1.0"})
 
-    def attempt(provider, *args, **kwargs):
+    def attempt(provider: Callable[..., tuple[Path, str] | None], *args: Any, **kwargs: Any) -> tuple[Path, str] | None:
         result = provider(*args, **kwargs)
         if result is None:
             name = getattr(provider, '__name__', 'provider').removeprefix('_fetch_').removesuffix('_media').removesuffix('_only')
@@ -557,11 +552,11 @@ def _fetch_media_candidate(
         return result
 
     if require_video:
-        providers = [_fetch_nasa_only] if nasa_only else (
+        video_providers = [_fetch_nasa_only] if nasa_only else (
             [_fetch_pexels_media, _fetch_pixabay_media, _fetch_nasa_only]
             if _is_ocean_query(query) else [_fetch_nasa_only, _fetch_pexels_media, _fetch_pixabay_media]
         )
-        for provider in providers:
+        for provider in video_providers:
             result = attempt(provider, query, "video", cache_dir, used_ids, registry_path,
                               record_usage, session, require_video=True,
                               **({"min_duration": min_duration} if provider is _fetch_pexels_media else {}))
@@ -576,11 +571,11 @@ def _fetch_media_candidate(
 
     if _is_ocean_query(query):
         providers = [
-            lambda: attempt(_fetch_pexels_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
-            lambda: attempt(_fetch_pixabay_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
-            lambda: attempt(_fetch_wikimedia_media, query, cache_dir, used_ids, registry_path, record_usage, session),
-            lambda: attempt(_fetch_openverse_media, query, cache_dir, used_ids, registry_path, record_usage, session),
-            lambda: attempt(_fetch_nasa_only, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+            partial(attempt, _fetch_pexels_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+            partial(attempt, _fetch_pixabay_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+            partial(attempt, _fetch_wikimedia_media, query, cache_dir, used_ids, registry_path, record_usage, session),
+            partial(attempt, _fetch_openverse_media, query, cache_dir, used_ids, registry_path, record_usage, session),
+            partial(attempt, _fetch_nasa_only, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
         ]
         for fetch_fn in providers:
             res = fetch_fn()
@@ -590,11 +585,11 @@ def _fetch_media_candidate(
         return create_abyss_fallback(fallback, f"{query}:{len(used_ids)}"), "image"
 
     providers = [
-        lambda: attempt(_fetch_nasa_only, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
-        lambda: attempt(_fetch_pexels_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
-        lambda: attempt(_fetch_pixabay_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
-        lambda: attempt(_fetch_openverse_media, query, cache_dir, used_ids, registry_path, record_usage, session),
-        lambda: attempt(_fetch_wikimedia_media, query, cache_dir, used_ids, registry_path, record_usage, session),
+        partial(attempt, _fetch_nasa_only, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        partial(attempt, _fetch_pexels_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        partial(attempt, _fetch_pixabay_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
+        partial(attempt, _fetch_openverse_media, query, cache_dir, used_ids, registry_path, record_usage, session),
+        partial(attempt, _fetch_wikimedia_media, query, cache_dir, used_ids, registry_path, record_usage, session),
     ]
     for fetch_fn in providers:
         res = fetch_fn()

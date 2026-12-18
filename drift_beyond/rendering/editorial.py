@@ -1,5 +1,6 @@
 """Restrained documentary graphics and sentence-aligned text cues."""
 from pathlib import Path
+from typing import TypedDict
 import re
 
 from PIL import Image, ImageDraw, ImageFont
@@ -20,12 +21,18 @@ def footage_plan(duration: float, max_shot: float = 16.0) -> list[tuple[str, flo
     return [("image" if (i + 1) % 5 == 0 else "video", duration / count) for i in range(count)]
 
 
-def sentence_cues(srt_path: Path, *, before: float = 180.0) -> list[dict]:
+class SentenceCue(TypedDict):
+    text: str
+    start: float
+    end: float
+
+
+def sentence_cues(srt_path: Path, *, before: float = 180.0) -> list[SentenceCue]:
     """At most two factual phrases, timed to their spoken sentence, during the opening."""
     from drift_beyond.rendering.documentary import extract_data_callout
     if not srt_path.is_file():
         return []
-    cues = []
+    cues: list[SentenceCue] = []
     for block in re.split(r"\r?\n\r?\n", srt_path.read_text(encoding="utf-8").strip()):
         lines = block.splitlines()
         if len(lines) < 3 or "-->" not in lines[1]:

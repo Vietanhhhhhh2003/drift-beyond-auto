@@ -8,7 +8,8 @@ import tempfile
 import time
 from pathlib import Path
 
-from deep_translator import GoogleTranslator
+import requests
+from bs4 import BeautifulSoup
 from googleapiclient.http import MediaFileUpload
 
 TARGET_LANGUAGES = {
@@ -19,16 +20,25 @@ TARGET_LANGUAGES = {
 }
 
 
+def _request_translation(text: str, lang: str) -> str:
+    if not text.strip() or lang == "en" or len(text) > 5000:
+        return text
+    with requests.get("https://translate.google.com/m", params={"sl": "en", "tl": lang, "q": text},
+                      timeout=15) as response:
+        response.raise_for_status()
+        result = BeautifulSoup(response.text, "html.parser").select_one("div.result-container, div.t0")
+    return result.get_text(strip=True) if result else text
+
+
 def _translate_text(text: str, lang: str) -> str:
     if not text.strip():
         return text
-    translator = GoogleTranslator(source="en", target=lang)
 
     def _call(chunk: str) -> str:
         for attempt in range(3):
             try:
                 time.sleep(1.2)
-                return translator.translate(chunk) or chunk
+                return _request_translation(chunk, lang) or chunk
             except Exception:
                 time.sleep(3 * (attempt + 1))
         return chunk
@@ -63,7 +73,6 @@ def translate_srt(srt_text: str, lang: str) -> str:
 
     # Batch translate joined by unique separator for speed
     sep = "\n|||\n"
-    translator = GoogleTranslator(source="en", target=lang)
     translated_lines: list[str] = []
     batch: list[str] = []
     batch_len = 0
@@ -73,7 +82,7 @@ def translate_srt(srt_text: str, lang: str) -> str:
             return
         joined = sep.join(batch)
         try:
-            res = translator.translate(joined) or joined
+            res = _request_translation(joined, lang) or joined
             split_res = [x.strip() for x in res.split("|||")]
             if len(split_res) == len(batch):
                 translated_lines.extend(split_res)
@@ -83,7 +92,7 @@ def translate_srt(srt_text: str, lang: str) -> str:
         # Fallback item by item
         for item in batch:
             try:
-                translated_lines.append(translator.translate(item) or item)
+                translated_lines.append(_request_translation(item, lang) or item)
             except Exception:
                 translated_lines.append(item)
 

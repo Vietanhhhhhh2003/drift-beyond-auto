@@ -19,60 +19,113 @@ The weekly sleep workflow is manual and requires a fresh unpublished source scri
 
 ## Publishing recovery
 
-The daily pipeline records the documentary and each Short separately under
-`queue/publishing/<episode>.json`. It calls the uploader directly and receives a
-video ID, rather than parsing console output. Intent is committed and pushed
-before each YouTube insert; the returned ID is saved and pushed before caption,
-thumbnail, comment or translation work. A failed checkpoint push stops progress.
-Unfinished episodes resume even on rest days or when today's documentary already
-exists. Finished uploads are skipped; only missing videos are rendered/uploaded.
-The script's SHA-256 fingerprint prevents silent reuse after a script edit.
+The daily, long-form, weekly sleep and standalone upload commands use a shared
+publishing journal. Each slot records its render hashes, upload intent and
+YouTube video ID. Repair uploads also record their intent before inserting a
+replacement. Receipts are saved before captions, thumbnails, comments or
+translations. An unfinished episode can resume on a rest day. A script
+fingerprint prevents reuse of a checkpoint after the script has changed.
 
-Interrupted inserts are reconciled against exact marker tags in the authenticated
-channel's uploads, including private videos. A match is accepted only when YouTube
-reports `uploadStatus: processed`; incomplete, processing or failed videos block
-recovery for operator inspection. A missing match after an `uploading`
-intent is **uncertain**, not proof that the upload failed: publishing stops instead
-of inserting again. Retry later to allow YouTube to expose a completed upload.
-If still blocked, an operator must inspect YouTube Studio and the marker tag:
+Local publishing uses private visibility and retains renders by default.
+`--cleanup` removes the finished episode's artifacts after successful
+archiving. The production workflows explicitly select public visibility.
+`--dry-run` on publishing commands prints the proposed work without moving
+scripts, writing state, rendering or calling external services.
 
-- If the video exists, record its verified ID and `phase: uploaded` for that slot.
-- Only after confirming no video was created, reset that slot to `phase: rendered`
-  and retry. Keep the fingerprint, render hashes and other slots unchanged.
-- Commit/push the resolved journal to `main` before dispatching again. Never
-  delete the journal simply to bypass an uncertain upload.
+If an upload loses its response, retry the same command. The uploader checks
+the authenticated channel for the exact marker, including on private videos.
+Recovery accepts a matching video only after YouTube reports it as processed.
+If the marker is absent, ambiguous or still processing, the pipeline stops.
 
-GitHub serializes publishing workflows. A process lock also prevents concurrent
-daily publishers on one machine. These locks do not coordinate publishers on
-different machines; run production exclusively through GitHub Actions.
-`PUBLISH_CHECKPOINT_GIT=true` enables remote journal checkpoints in the daily
-workflow. Local runs save journals on disk unless explicitly configured otherwise.
+After inspecting YouTube Studio, use the reconciliation command for a publishing
+journal. It checks for a processed match again and records that video's ID.
 
-Actions caches `output/`, chapter narration/subtitles and individual visual shots
-across attempts with a rendering/dependency-specific key. It omits duplicate
-chapter concatenations, mixed audio and ambient WAV files to reduce cache size.
-Upload-only code changes keep the render cache valid. Finished renders are reused
-only when their SHA-256 hashes match the journal.
-Long renders also resume existing chapter/shot checkpoints. Cache retention is
-best effort: eviction or abrupt runner loss can require rendering again, while
-the separately committed upload journal still prevents blind re-upload.
+```sh
+python -m drift_beyond.application.reconcile_upload --journal queue/publishing/EPISODE.json --slot long
+```
 
-Daily duplicate checks now live in `application/publishing_policy.py`. API errors
-stop new production, including forced runs. `force_run` overrides rest days only;
-it keeps daily duplicate protection. The unused `publish_at` workflow input was
-removed because it previously bypassed checks without scheduling the pipeline.
-The standalone uploader retains its explicit `--publish-at` option.
+Use `--confirmed-absent` only after verifying that YouTube did not create a video
+for the marker. This resets the affected slot to rendered. For production
+checkpoints, run from a current checkout of `main` with
+`PUBLISH_CHECKPOINT_GIT=true` so the updated checkpoint reaches Actions before
+the next dispatch. The weekly command can be retried with the original source
+path after it has already moved into `queue/sleep/done`.
 
-Captions, thumbnails, comments and translations are best effort after an upload
-receipt; they do not cause another video insert. Automatically repairing missing
-optional metadata is not part of this recovery mechanism. The Actions summary
-lists journal progress and video URLs. The weekly sleep workflow does not yet use
-this per-video journal; its recovery behavior is unchanged.
+## Runtime state
 
-Production and the separate Python validation workflow use `requirements.lock`.
-Validation runs on code pushes and pull requests, without YouTube credentials or
-publishing. A code deployment changes future runs; a running job keeps its loaded
-pipeline until completion.
+Runtime state lives in `.runtime/state.sqlite3`. It contains publishing and
+repair checkpoints, published titles, media reservations and comment IDs.
+On first read, entries without a database row fall back to their existing JSON
+files. The next write stores them in SQLite. Keep the database when removing
+render output or moving a local workspace. Stop the publisher before copying
+the database for a backup or migration.
+
+Production runs on ephemeral GitHub-hosted runners. With
+`PUBLISH_CHECKPOINT_GIT=true`, SQLite exports compatible JSON snapshots for
+the next runner. The publisher pushes intent and receipts before progressing,
+and checkpoints the completed journal together with the archived script.
+Actions serializes the workflows, and the process lock serializes publishers
+within a workspace on one machine. Every upload intent includes a unique attempt
+ID, so runners competing for the same slot conflict before a second insert.
+Within SQLite, the journal write also checks that the previously read state is
+still current.
+
+Actions caches completed renders and selected intermediate artifacts for
+retries. Cache retention is best effort. The separate publishing checkpoints
+remain available after render cache eviction.
+
+## Validation and metrics
+
+CI runs Ruff, Mypy and the test suite with branch coverage. GitHub Actions reports
+coverage across the package and requires 65% branch coverage for queue selection,
+publishing policy, journal transitions, recovery and alerts. A separate CI job
+scans the production lockfile with pip-audit. To reproduce the checks locally:
+
+```sh
+python -m pip install -r requirements.lock -r requirements-dev.txt
+python -m ruff check .
+python -m mypy
+python -m coverage run -m unittest discover -s tests
+python -m coverage report
+python -m coverage json
+python tests/check_publishing_coverage.py coverage.json
+python -m pip_audit --disable-pip --no-deps -r requirements.lock
+```
+
+Local runs append structured JSON events to
+`.runtime/publishing-events.jsonl`. The daily and weekly Actions summaries
+report successful publishing slots over attempted slots, successful recoveries
+over automatic reconciliation attempts, and mean duration of successful renders.
+Previously uploaded slots are excluded from the success-rate denominator.
+Reused artifacts are excluded from the render-time average. Actions retains
+the JSONL for each run as an artifact.
+
+## Post-deployment verification and alerts
+
+Run the daily workflow with `verify_only=true` to check the deployed credentials,
+duplicate guard and queue selection without publishing. It skips rendering,
+comments and queue commits.
+
+To exercise the real upload boundary, provide a new case ID to the private
+smoke command. It renders a synthetic test clip, uploads it as private, simulates
+a lost receipt, then recovers the exact video by marker. A retry with the same
+case resumes the existing checkpoint. Test videos stay private and are retained
+for inspection.
+
+```sh
+python -m drift_beyond.application.youtube_smoke --case release-001 --create-private
+```
+
+On the deployed branch, dispatch **Verify private YouTube smoke video** with the
+same case and the returned video ID. The workflow queries the actual channel
+and requires the same processed, private, unscheduled video.
+
+**Publishing monitor** runs after daily and weekly jobs and every three hours.
+It surfaces failed, cancelled or timed-out publishing runs, jobs that overrun
+their configured time limits, jobs queued for four hours, a missing daily
+schedule for 36 hours, and unresolved checkpoints older than 24 hours. Alerts
+appear as GitHub Actions error annotations and a failed monitor run. GitHub
+Actions notification settings control delivery outside the run.
 
 ## Last diagnosed production failure (2026-12-17)
 

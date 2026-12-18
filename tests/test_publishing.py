@@ -10,7 +10,7 @@ from unittest.mock import MagicMock, patch
 
 from drift_beyond.application import long_pipeline as pipeline
 from drift_beyond.application.publishing_policy import should_produce, published_today
-from drift_beyond.infrastructure.publishing import PublishJournal, unfinished_episodes, publisher_lock
+from drift_beyond.infrastructure.publishing import PublishJournal, archive_episode, unfinished_episodes, publisher_lock
 from drift_beyond.infrastructure.queue import load_published_titles
 from drift_beyond.infrastructure.youtube import UploadOptions, upload_video, find_uploaded_video, get_youtube_service
 
@@ -167,7 +167,7 @@ class PublishingTests(unittest.TestCase):
         self.episode.write_text(json.dumps({"title": "Changed"}))
         with self.assertRaisesRegex(RuntimeError, "script changed"):
             PublishJournal(self.episode, self.root)
-        journal.path.write_text('{"version": 1}')
+        journal.state.write(journal.path, {"version": 1})
         with self.assertRaisesRegex(RuntimeError, "Invalid publishing journal"):
             unfinished_episodes(self.root)
 
@@ -309,6 +309,19 @@ class GitCheckpointTests(unittest.TestCase):
             self.assertEqual(saved["slots"]["long"]["phase"], "uploading")
             self.assertEqual(git("show", "main:other.txt", cwd=remote), "original")
             self.assertEqual((repo / "other.txt").read_text(), "unrelated local edit")
+            archived = episode.parent / "done" / episode.name
+            with patch.dict(os.environ, {"PUBLISH_CHECKPOINT_GIT": "true"}):
+                for slot in journal.data["slots"]:
+                    journal.data["slots"][slot].update(phase="uploaded", video_id=slot)
+                archive_episode(episode, archived)
+                journal.data["completed"] = True
+                journal.save(extra_paths=(episode, archived))
+            fresh = root / "fresh-runner"
+            git("clone", str(remote), str(fresh))
+            self.assertFalse((fresh / "queue/long/episode.json").exists())
+            restored = PublishJournal(fresh / "queue/long/done/episode.json", fresh)
+            self.assertTrue(restored.data["completed"])
+            self.assertEqual(restored.video_id("long"), "long")
 
 
 if __name__ == "__main__":

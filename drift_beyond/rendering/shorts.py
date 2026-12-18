@@ -1,14 +1,13 @@
 """Generate vertical 9:16 (1080x1920) YouTube Shorts from any episode JSON."""
 
 from __future__ import annotations
+from drift_beyond.domain.schemas import load_episode
 from drift_beyond.paths import PROJECT_ROOT
 
 
 import argparse
 import asyncio
-import json
 import re
-import shutil
 from pathlib import Path
 
 import imageio_ffmpeg
@@ -16,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from drift_beyond.rendering.ambient import generate_space_ambient
 from drift_beyond.rendering.settings import FPS, SCENE_PAUSE_SEC
+from drift_beyond.infrastructure.publishing import file_hash
 from drift_beyond.infrastructure.ffmpeg import get_media_duration, run_cmd
 from drift_beyond.infrastructure.speech import synthesize_tts
 from drift_beyond.domain.subtitles import shift_srt_entries
@@ -33,8 +33,8 @@ def create_short_hook_overlay(hook_text: str, channel_name: str, out_png: Path) 
     img = Image.new("RGBA", (SHORT_W, SHORT_H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    font_title = None
-    font_brand = None
+    font_title: ImageFont.ImageFont | ImageFont.FreeTypeFont | None = None
+    font_brand: ImageFont.ImageFont | ImageFont.FreeTypeFont | None = None
     for candidate in (
         "C:/Windows/Fonts/segoeuib.ttf",
         "C:/Windows/Fonts/arialbd.ttf",
@@ -72,7 +72,7 @@ def create_short_hook_overlay(hook_text: str, channel_name: str, out_png: Path) 
         lines.append(cur)
     lines = lines[:2]
 
-    y = 175
+    y = 175.0
     for line in lines:
         tb = draw.textbbox((0, 0), line, font=font_title)
         lw, lh = tb[2] - tb[0], tb[3] - tb[1]
@@ -173,7 +173,7 @@ def build_short(
     max_seconds: float = 55.0,
     part: int = 1,
 ) -> Path:
-    data = json.loads(episode_path.read_text(encoding="utf-8-sig"))
+    data = load_episode(episode_path)
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", episode_path.stem).strip("_")
     channel_name = str(data.get("channel_name", "Drift Beyond")).strip()
     voice = data.get("voice", "en-US-AndrewNeural")
@@ -210,8 +210,7 @@ def build_short(
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
     work_dir = out_dir.parent / "work" / f"{slug}_{suffix}"
     cache_dir = out_dir.parent / "assets_cache"
-    if work_dir.exists():
-        shutil.rmtree(work_dir)
+    work_dir = work_dir / file_hash(episode_path)[:16]
     work_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -228,44 +227,50 @@ def build_short(
     for idx, scene in enumerate(selected_scenes, start=1):
         mp3_path = work_dir / f"s_{idx:02d}.mp3"
         srt_path = work_dir / f"s_{idx:02d}.srt"
-        asyncio.run(synthesize_tts(scene["narration"], voice, rate, mp3_path, srt_path))
+        if not mp3_path.is_file() or not mp3_path.stat().st_size or not srt_path.is_file() or not srt_path.stat().st_size:
+            asyncio.run(synthesize_tts(scene["narration"], voice, rate, mp3_path, srt_path))
         dur = get_media_duration(ffmpeg_exe, mp3_path) + SCENE_PAUSE_SEC
 
         if offset + dur > max_seconds and clips:
             break
 
-        media = []
-        illustrative = False
-        for query in (scene.get("visual_queries") or [scene.get("visual_query") or scene["query"]]):
-            candidates = [query, *broader_visual_queries(query)]
-            for candidate in candidates:
-                try:
-                    visual = fetch_nasa_media(candidate, scene.get("media_type", "video"), cache_dir,
-                                              used_ids=used_nasa_ids, strict=True)
-                    media.append(visual)
-                    illustrative = illustrative or candidate != query
-                    break
-                except RuntimeError as exc:
-                    print(f"Short visual search {candidate!r}: {exc}")
-            else:
-                raise RuntimeError(f"Unused Short sources exhausted for {query!r}")
-        if illustrative:
-            with Image.open(hook_png) as overlay:
-                ImageDraw.Draw(overlay).text((48, 1130), "ILLUSTRATIVE VISUALS", fill=(210, 230, 255, 230),
-                                             font=ImageFont.load_default(size=24))
-                overlay.save(hook_png)
-        media = list(dict.fromkeys(media))
-        print(f"[Short {part}, scene {idx}] Visuals: {', '.join(path.name for path, _ in media)}")
         clip_path = work_dir / f"s_{idx:02d}.mp4"
-        render_short_scene(
-            ffmpeg_exe=ffmpeg_exe,
-            media=media,
-            audio_path=mp3_path,
-            mascot_mov=mascot_mov,
-            hook_png=hook_png,
-            duration=dur,
-            out_mp4=clip_path,
-        )
+        if not clip_path.is_file() or not clip_path.stat().st_size:
+            media = []
+            illustrative = False
+            for query in (scene.get("visual_queries") or [scene.get("visual_query") or scene.get("query") or "deep space"]):
+                candidates = [query, *broader_visual_queries(query)]
+                for candidate in candidates:
+                    try:
+                        visual = fetch_nasa_media(candidate, scene.get("media_type", "video"), cache_dir,
+                                                  used_ids=used_nasa_ids, strict=True)
+                        media.append(visual)
+                        illustrative = illustrative or candidate != query
+                        break
+                    except RuntimeError as exc:
+                        print(f"Short visual search {candidate!r}: {exc}")
+                else:
+                    raise RuntimeError(f"Unused Short sources exhausted for {query!r}")
+            scene_hook = hook_png
+            if illustrative:
+                scene_hook = work_dir / f"hook_overlay_{idx:02d}.png"
+                with Image.open(hook_png) as overlay:
+                    ImageDraw.Draw(overlay).text((48, 1130), "ILLUSTRATIVE VISUALS", fill=(210, 230, 255, 230),
+                                                 font=ImageFont.load_default(size=24))
+                    overlay.save(scene_hook)
+            media = list(dict.fromkeys(media))
+            print(f"[Short {part}, scene {idx}] Visuals: {', '.join(path.name for path, _ in media)}")
+            temp_clip = clip_path.with_suffix(".tmp.mp4")
+            render_short_scene(
+                ffmpeg_exe=ffmpeg_exe,
+                media=media,
+                audio_path=mp3_path,
+                mascot_mov=mascot_mov,
+                hook_png=scene_hook,
+                duration=dur,
+                out_mp4=temp_clip,
+            )
+            temp_clip.replace(clip_path)
         clips.append(clip_path)
         actual_dur = get_media_duration(ffmpeg_exe, clip_path)
         blocks, srt_idx, srt_last_end = shift_srt_entries(
