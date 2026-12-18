@@ -496,7 +496,7 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
         part_query = sc.get("visual_query") or sc.get("query") or "deep space nebula"
         mp3 = work / f"ch_{idx:02d}.mp3"
         srt = work / f"ch_{idx:02d}.srt"
-        if not mp3.is_file():
+        if not mp3.is_file() or mp3.stat().st_size == 0 or not srt.is_file() or srt.stat().st_size == 0:
             print(f"[TTS {idx}/{len(scenes)}] {ch_title} ({len(sc['narration'].split())} words)")
             asyncio.run(synthesize_tts(sc["narration"], voice_name, "-13%", mp3, srt))
         dur = get_media_duration(ffmpeg_exe, mp3)
