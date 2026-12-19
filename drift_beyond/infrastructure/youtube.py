@@ -137,16 +137,17 @@ def playlist_video_ids(result: dict[str, Any]) -> list[str]:
 
 def find_uploaded_video(youtube, marker: str) -> str | None:
     """Reconcile an interrupted insert using a stable, exact marker tag."""
-    playlist = youtube.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    channel = youtube.channels().list(part="contentDetails", mine=True).execute(num_retries=3)
+    playlist = channel["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     page = None
     matches: list[dict[str, Any]] = []
     incomplete = False
     while True:
         result = youtube.playlistItems().list(part="contentDetails,snippet,status", playlistId=playlist,
-                                             maxResults=50, pageToken=page).execute()
+                                             maxResults=50, pageToken=page).execute(num_retries=3)
         ids = playlist_video_ids(result)
         if ids:
-            videos = youtube.videos().list(part="snippet,status", id=",".join(ids)).execute()
+            videos = youtube.videos().list(part="snippet,status", id=",".join(ids)).execute(num_retries=3)
             items = videos.get("items", [])
             incomplete = incomplete or {video["id"] for video in items} != set(ids)
             matches.extend(v for v in items if marker in v["snippet"].get("tags", []))

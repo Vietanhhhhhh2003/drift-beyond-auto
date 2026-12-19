@@ -79,18 +79,28 @@ def publish_additional_shorts(recipe: Path, out: Path, root: Path, *, dry_run: b
     data = load_episode(recipe)
     if len(data.get("short_clips", [])) != 2:
         raise ValueError("An additional Shorts recipe must contain exactly two clips.")
-    episode = root / "queue" / "long" / "done" / recipe.name.removeprefix(prefix)
+    long_dir = root / "queue" / "long"
+    name = recipe.name.removeprefix(prefix)
+    episode = long_dir / "done" / name
+    if not episode.is_file():
+        episode = long_dir / name
+    if not episode.is_file():
+        raise ValueError(f"No documentary script found for companion recipe: {name}")
     original = PublishJournal(episode, root)
     long_id = original.video_id("long")
-    if not original.data["completed"] or not long_id:
-        raise ValueError("The original documentary and its first two Shorts must have completed publishing.")
+    if not long_id:
+        raise ValueError("Publish the original documentary before requesting additional Shorts.")
     if dry_run:
+        if not original.data["completed"]:
+            print(f"Dry run: would resume the original Shorts for {episode.name}")
         print(f"Dry run: would publish two additional Shorts for https://youtu.be/{long_id}")
         return
+    privacy = original.data["config"]["privacy"]
+    if not original.data["completed"]:
+        publish_episode(episode, out, privacy=privacy, root=root)
     journal = PublishJournal(recipe, root, kind="companion", slots=("short_3", "short_4"))
     if journal.data["completed"]:
         return
-    privacy = original.data["config"]["privacy"]
     journal.data.setdefault("config", {"privacy": privacy})
     journal.save()
     secrets, token = root / "client_secrets.json", root / "youtube_token.json"

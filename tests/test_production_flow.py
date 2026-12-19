@@ -99,6 +99,46 @@ class ProductionFlowTests(unittest.TestCase):
         check.assert_not_called()
         self.assertTrue(pending.exists())
 
+    def test_companion_recipe_resumes_original_shorts_before_publishing_extras(self):
+        source = script(self.root, "queue/long/item.json", "Comets")
+        recipe = script(self.root, "companion_episodes/extra_item.json", "Comets")
+        data = json.loads(recipe.read_text())
+        data["short_clips"] = [{"title": "Clip", "hook": "Comets", "narration": "Companion narration."}] * 2
+        recipe.write_text(json.dumps(data))
+        original = PublishJournal(source, self.root)
+        original.data["config"] = {"privacy": "unlisted"}
+        original.uploaded("long", "original-video")
+
+        def receipt(options, *, on_uploaded):
+            video_id = options.video.stem
+            on_uploaded(video_id)
+            return video_id
+
+        def render_clip(_episode, out, *, part):
+            video = out / f"{_episode.stem}_short_{part:02d}.mp4"
+            video.write_bytes(b"rendered clip")
+            return video
+
+        with patch.object(long, "get_youtube_service") as youtube, \
+             patch.object(long, "build_long_from_episode") as render_long, \
+             patch.object(long, "build_short", side_effect=render_clip), \
+             patch.object(long, "find_uploaded_video", return_value=None), \
+             patch.object(long, "upload_video", side_effect=receipt) as upload:
+            long.publish_additional_shorts(recipe, self.out, self.root, dry_run=True)
+            youtube.assert_not_called()
+            self.assertTrue(source.exists())
+            for _ in range(2):
+                long.publish_additional_shorts(recipe, self.out, self.root, dry_run=False)
+            render_long.assert_not_called()
+
+        archived = source.parent / "done" / source.name
+        self.assertTrue(PublishJournal(archived, self.root).data["completed"])
+        options = [call.args[0] for call in upload.call_args_list]
+        self.assertEqual([item.video.stem for item in options],
+                         ["item_short_01", "item_short_02", "extra_item_short_01", "extra_item_short_02"])
+        self.assertTrue(all(item.privacy == "unlisted" and item.related_url == "https://youtu.be/original-video"
+                            for item in options))
+
     def test_december_campaign_selects_only_extended_episodes_with_four_shorts(self):
         legacy = script(self.root, "queue/long/a.json", "Corals")
         extended = script(self.root, "queue/long/b.json", "Comets")
