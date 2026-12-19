@@ -4,7 +4,15 @@
   "fingerprint": "3d87541d149dd8b7ee9ca1e47c552d8c80668f1291ce4bb6526df23a9bf867f4",
   "completed": false,
   "slots": {
-    "long": {},
+    "long": {
+      "rendered_files": {
+        "long_20261221_what_glows_in_the_space_between_worlds.mp4": "4abdb94137ec9d610921957a68cf66cec92b6d4439b3ae26308b9c0f824290a1",
+        "long_20261221_what_glows_in_the_space_between_worlds_youtube_meta.txt": "31e63cc6499bf3b42522818096cb5a8f10d32d19425c8ed7588e9533914670dd",
+        "long_20261221_what_glows_in_the_space_between_worlds_thumbnail.jpg": "4baa6c05e8000c376dbb0d249c7f7b0fe08de87d370fe17325312dc2439b1bb2"
+      },
+      "render_version": "ae6fedd8b0894f81a785bf1981cdfd05111e1b511e338bd121195e6555808763",
+      "phase": "rendered"
+    },
     "short_1": {},
     "short_2": {}
   },
