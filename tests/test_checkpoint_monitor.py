@@ -96,7 +96,7 @@ class MonitorTests(unittest.TestCase):
         data = [
             self.run_data("completed", timedelta(hours=2), "timed_out"),
             self.run_data("pending", timedelta(hours=5)),
-            self.run_data("in_progress", timedelta(hours=4)),
+            self.run_data("in_progress", monitor.WORKFLOWS["daily_youtube.yml"] + timedelta(minutes=16)),
         ]
         alerts = monitor.workflow_alerts("daily_youtube.yml", data, self.now)
         self.assertEqual(len(alerts), 4)

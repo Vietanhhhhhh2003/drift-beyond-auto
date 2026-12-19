@@ -186,10 +186,15 @@ def generate_long_episode(
     *,
     provider: str = "auto",
     topic: str = "",
-    parts_count: int = 6,
+    parts_count: int | None = None,
     words_per_part: int = 1900,
+    extended: bool = False,
 ) -> Path:
     """Generate a long documentary and two Shorts and save them to out_dir."""
+    if parts_count is None:
+        parts_count = 18 if extended else 6
+    if parts_count < 1 or words_per_part < 1:
+        raise ValueError("Chapter count and words per chapter must be positive.")
     resolved_provider = provider
     if resolved_provider == "auto":
         resolved_provider = "gemini" if api_key else "codex"
@@ -201,7 +206,8 @@ def generate_long_episode(
 
     outline_prompt = f"""You are the head writer for "Drift Beyond", a calm English Space & Deep-Sea sleep documentary YouTube channel.
 
-Create a 100% ORIGINAL, NEVER-BEFORE-COVERED long documentary concept with {parts_count} distinct chapters.
+Create a 100% ORIGINAL, NEVER-BEFORE-COVERED long documentary concept with exactly {parts_count} distinct chapters.
+Give each chapter a different scientific question, observation or discovery. Build on earlier findings without retelling them.
 CRITICAL ANTI-DUPLICATE RULE: Do NOT repeat, paraphrase, or overlap any of these existing channel topics/titles:
 {avoid_list}
 
@@ -218,6 +224,7 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
     {{
       "chapter_title": "Part title (4-8 words)",
       "visual_query": "2-4 word NASA/deep-sea search query for visuals",
+      "context_visual_queries": ["Two or three broader searches for distinct, scientifically relevant illustrative footage"],
       "chapter_focus": "2-sentence outline of what this 15-minute chapter explores"
     }}
   ],
@@ -239,8 +246,12 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
 
     outline: dict | None = None
     for attempt in range(3):
-        raw_outline = _call_llm(resolved_provider, api_key, outline_prompt, temperature=0.85, max_tokens=4096)
+        raw_outline = _call_llm(resolved_provider, api_key, outline_prompt, temperature=0.85,
+                                max_tokens=8192 if extended else 4096)
         parsed = _extract_json_block(raw_outline)
+        if extended and len(parsed.get("parts", [])) != parts_count:
+            print(f"Outline attempt {attempt + 1} did not include {parts_count} chapters; retrying...")
+            continue
         dup = is_duplicate_title(parsed.get("title", ""), existing_titles)
         if not dup:
             outline = parsed
@@ -248,7 +259,7 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
         print(f"Outline attempt {attempt + 1} collided with '{dup}'; retrying...")
 
     if outline is None:
-        raise RuntimeError("Could not generate a non-duplicate documentary outline after 3 attempts.")
+        raise RuntimeError("Could not generate a complete, non-duplicate documentary outline after 3 attempts.")
 
     doc_title = str(outline["title"]).strip()
     if "documentary" not in doc_title.lower():
@@ -272,6 +283,7 @@ Rules:
 - Continuous spoken prose ONLY (no headings, no bullet points, no sound cues, no stage directions, no markdown).
 - Chapter 1 must open in the very first sentence with an unforgettable scale/paradox hook (no "Welcome back" or generic intro).
 - Later chapters flow naturally with gentle, hypnotic pacing, rich sensory imagery, and clear scientific storytelling.
+- Develop only this chapter's focus. Add new observations, evidence and explanations throughout the chapter.
 - Target length: ~{words_per_part} words."""
 
         narration = _call_llm(resolved_provider, api_key, part_prompt, temperature=0.72, max_tokens=8192)
@@ -280,6 +292,7 @@ Rules:
             "chapter_title": ch_title,
             "query": v_query,
             "visual_query": v_query,
+            "context_visual_queries": p.get("context_visual_queries", []),
             "narration": narration,
             "subtitle_text": ch_title,
         })
@@ -297,6 +310,8 @@ Rules:
         "short_clips": outline.get("short_clips", []),
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
+    if extended:
+        episode["extended_runtime"] = True
 
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
@@ -314,8 +329,9 @@ def main() -> None:
     parser.add_argument("--count", type=int, default=1, help="Number of long episodes to generate.")
     parser.add_argument("--provider", choices=["auto", "gemini", "codex"], default="auto")
     parser.add_argument("--topic", default="", help="Optional subject for a single documentary.")
-    parser.add_argument("--parts", type=int, default=6, help="Chapters per episode.")
+    parser.add_argument("--parts", type=int, help="Chapters per episode (default: 6, or 18 with --extended).")
     parser.add_argument("--words-per-part", type=int, default=1900)
+    parser.add_argument("--extended", action="store_true", help="Generate a script for a 3-5 hour documentary.")
     args = parser.parse_args()
     if args.topic and args.count != 1:
         parser.error("--topic requires --count 1.")
@@ -336,6 +352,7 @@ def main() -> None:
             topic=args.topic,
             parts_count=args.parts,
             words_per_part=args.words_per_part,
+            extended=args.extended,
         )
 
 

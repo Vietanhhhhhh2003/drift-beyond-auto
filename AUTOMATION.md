@@ -17,6 +17,14 @@ that local fallback. `dispatch_daily_workflow.ps1` also remains available manual
 
 The weekly sleep workflow is manual and requires a fresh unpublished source script.
 
+To prepare a new 3–5 hour daily documentary, run
+`python generate_long_episode.py --extended` or queue a script with
+`"extended_runtime": true`. The generator starts with 18 chapters. The renderer
+measures the synthesized narration before sourcing visuals and verifies the
+finished video's duration before publication. Existing scripts retain their
+authored length. The pilot combines three previously unpublished astronomy
+scripts into one documentary with two companion Shorts.
+
 ## Publishing recovery
 
 The daily, long-form, weekly sleep and standalone upload commands use a shared

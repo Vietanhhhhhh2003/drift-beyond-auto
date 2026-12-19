@@ -1,4 +1,4 @@
-"""Automated 1-3h Long Documentary + 2 Funnel Shorts pipeline for Drift Beyond."""
+"""Automated long documentaries and two companion Shorts for Drift Beyond."""
 
 from __future__ import annotations
 
@@ -74,17 +74,18 @@ def main() -> None:
 
 def run_cli() -> None:
     base_dir = PROJECT_ROOT
-    parser = argparse.ArgumentParser(description="Build & upload 1-3h documentary + 2 funnel Shorts.")
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=base_dir / "output")
     parser.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
-    parser.add_argument("--parts", type=int, default=6, help="Chapters if generating via Gemini (6 ~= 1.5-2h).")
+    parser.add_argument("--parts", type=int, help="Chapters if generating via Gemini.")
+    parser.add_argument("--extended", action="store_true", help="Generate a 3-5 hour script when the queue is empty.")
     files = parser.add_mutually_exclusive_group()
     files.add_argument("--keep-files", dest="keep_files", action="store_true", default=True)
     files.add_argument("--cleanup", dest="keep_files", action="store_false")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    if args.parts < 1:
+    if args.parts is not None and args.parts < 1:
         parser.error("--parts must be positive")
     with (nullcontext() if args.dry_run else publisher_lock(base_dir)):
         run_queue(base_dir, args)
@@ -123,16 +124,18 @@ def run_queue(base_dir: Path, args: argparse.Namespace) -> None:
             print("No new documentary in queue/long. Skipping today's video upload.")
             return
         if args.dry_run:
-            print("Dry run: would generate a documentary with Gemini")
+            duration = "3-5 hour " if getattr(args, "extended", False) else ""
+            print(f"Dry run: would generate a {duration}documentary with Gemini")
             return
-        ep_path = generate_long_episode(api_key, base_dir, long_dir, parts_count=args.parts)
+        ep_path = generate_long_episode(api_key, base_dir, long_dir, parts_count=args.parts,
+                                        extended=getattr(args, "extended", False))
 
     issues = [] if unfinished else check_episode_uniqueness(ep_path, base_dir / "queue")
     if issues:
         raise RuntimeError("Content uniqueness check failed: " + "; ".join(issues))
     if args.dry_run:
-        load_episode(ep_path)
-        print(f"Dry run: would {'resume' if unfinished else 'publish'} {ep_path.name} ({args.privacy})")
+        label = "3-5 hour documentary, " if load_episode(ep_path).get("extended_runtime") else ""
+        print(f"Dry run: would {'resume' if unfinished else 'publish'} {ep_path.name} ({label}{args.privacy})")
         return
     publish_episode(ep_path, args.out, privacy=args.privacy, root=base_dir, keep_files=args.keep_files)
 

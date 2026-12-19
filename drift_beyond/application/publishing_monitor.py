@@ -14,7 +14,7 @@ from drift_beyond.infrastructure.publishing import validate_journal
 from drift_beyond.infrastructure.runtime_state import RuntimeState
 from drift_beyond.paths import PROJECT_ROOT
 
-WORKFLOWS = {"daily_youtube.yml": timedelta(hours=3), "weekly_sleep_3h.yml": timedelta(minutes=90)}
+WORKFLOWS = {"daily_youtube.yml": timedelta(minutes=350), "weekly_sleep_3h.yml": timedelta(minutes=90)}
 FAILURES = {"failure", "timed_out", "cancelled", "startup_failure", "action_required", "stale"}
 
 

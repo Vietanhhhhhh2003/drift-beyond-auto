@@ -40,6 +40,7 @@ class Episode(BaseModel):
     model_config = ConfigDict(strict=True)
 
     title: NonBlank
+    extended_runtime: bool = False
     scenes: list[Scene] = Field(min_length=1)
     short_clips: list[ShortClip] = Field(default_factory=list)
     voice: NonBlank = "en-US-AndrewNeural"

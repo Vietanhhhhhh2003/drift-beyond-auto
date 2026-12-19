@@ -83,6 +83,7 @@ def create_part_visual_loop(
     archive_caption: str = "ARCHIVE IMAGE",
     text_cues: list[SentenceCue] | None = None,
     illustration_caption: str | None = None,
+    limit_bitrate: bool = False,
 ) -> Path:
     """Render forward footage or an uncropped, stationary archive photo."""
     if resolved_type == "video":
@@ -148,6 +149,7 @@ def create_part_visual_loop(
         ])
         current = f"[vc{index}]"
         next_input += 1
+    bitrate_args = ["-maxrate", "1800k", "-bufsize", "3600k"] if limit_bitrate else []
     run_cmd([
         ffmpeg_exe, "-y",
         *input_args,
@@ -160,6 +162,7 @@ def create_part_visual_loop(
         "-map", current,
         "-t", f"{duration:.2f}",
         "-c:v", "libx264", "-preset", "ultrafast", "-g", str(FPS), "-crf", "24", "-pix_fmt", "yuv420p",
+        *bitrate_args,
         str(out_mp4),
     ])
     return out_mp4
@@ -339,6 +342,7 @@ def _render_scheduled_parts(
     resume: bool = False,
     cues_by_part: dict[int, list[SentenceCue]] | None = None,
     context_queries_by_part: dict[int, list[str]] | None = None,
+    limit_bitrate: bool = False,
 ) -> tuple[list[str], Path | None]:
     """Render a montage of distinct visuals for each narrated part."""
     if visual_seconds <= 0:
@@ -430,7 +434,7 @@ def _render_scheduled_parts(
                 caption = "NASA ARCHIVE  /  " + str(metadata.get("title", metadata.get("nasa_id", "")))
             create_part_visual_loop(ffmpeg_exe, media_path, resolved_type, mascot_mov, wm_png, overlay_png, visual_clip,
                                     duration=shot_duration, chapter_opening=(visual_idx == 1), archive_caption=caption, text_cues=cues,
-                                    illustration_caption=illustration_caption)
+                                    illustration_caption=illustration_caption, limit_bitrate=limit_bitrate)
             visual_clips.append(visual_clip)
             manifest.append({"part": p_idx, "visual": visual_idx, "query": query,
                              "source": media_path.name, "duration": shot_duration,
@@ -439,12 +443,10 @@ def _render_scheduled_parts(
             atomic_json(manifest_path, manifest)
         visual_list = work / f"part_{p_idx:02d}_visuals.txt"
         visual_list.write_text("\n".join(f"file '{p.name}'" for p in visual_clips), encoding="utf-8")
-        part_loop = work / f"part_loop_{p_idx:02d}.mp4"
-        run_cmd([ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", str(visual_list),
-                 "-c", "copy", str(part_loop)])
         if thumb_bg_frame is None:
             thumb_bg_frame = work / "thumb_bg.jpg"
-            run_cmd([ffmpeg_exe, "-y", "-ss", "2", "-i", str(part_loop), "-vframes", "1", str(thumb_bg_frame)])
+            run_cmd([ffmpeg_exe, "-y", "-ss", "2", "-f", "concat", "-safe", "0", "-i", str(visual_list),
+                     "-vframes", "1", str(thumb_bg_frame)])
 
         part_mixed = work / f"part_mixed_{p_idx:02d}.m4a"
         run_cmd([
@@ -460,9 +462,10 @@ def _render_scheduled_parts(
         part_full = work / f"part_full_{p_idx:02d}.mp4"
         run_cmd([
             ffmpeg_exe, "-y",
-            "-i", str(part_loop),
+            "-f", "concat", "-safe", "0", "-i", str(visual_list),
             "-i", str(part_mixed),
             "-t", f"{use_dur:.2f}",
+            "-map", "0:v:0", "-map", "1:a:0",
             "-c:v", "copy", "-c:a", "copy",
             str(part_full),
         ])
@@ -480,7 +483,7 @@ def _render_scheduled_parts(
 
 
 def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = False) -> Path:
-    """Build a 1-3h animated dark-screen documentary from a single multi-chapter episode JSON."""
+    """Build an animated dark-screen documentary from one multi-chapter episode."""
     base_dir = PROJECT_ROOT
     data = load_episode(ep_path)
     slug = ep_path.stem
@@ -508,6 +511,11 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
         dur = get_media_duration(ffmpeg_exe, mp3)
         scheduled.append((ch_title, part_query, mp3, dur))
 
+    total_seconds = sum(duration for _, _, _, duration in scheduled)
+    extended = data.get("extended_runtime", False)
+    if extended and not 3 * 3600 <= total_seconds <= 5 * 3600:
+        raise ValueError(f"Extended documentary needs 3–5 hours of narration; got {total_seconds / 60:.1f} minutes.")
+
     cues_by_part = {}
     elapsed = 0.0
     for idx, (_, _, _, duration) in enumerate(scheduled, start=1):
@@ -521,7 +529,11 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
             raise ValueError("context_visual_queries must contain non-empty search strings")
         context_queries_by_part[idx] = [q.strip() for q in queries]
     chapters_meta, _ = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4, resume=resume, cues_by_part=cues_by_part,
-                                             context_queries_by_part=context_queries_by_part)
+                                             context_queries_by_part=context_queries_by_part, limit_bitrate=extended)
+    if extended:
+        total_seconds = get_media_duration(ffmpeg_exe, out_mp4)
+        if not 3 * 3600 <= total_seconds <= 5 * 3600:
+            raise RuntimeError(f"Extended documentary must render to 3–5 hours; got {total_seconds / 60:.1f} minutes.")
 
     title = str(data.get("title", slug)).strip()[:100]
     desc = str(data.get("description", f"Drift into deep sleep with {title}.")).strip()
@@ -537,7 +549,7 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
     if gen_thumb.is_file() and gen_thumb != target_thumb:
         shutil.move(str(gen_thumb), str(target_thumb))
 
-    total_mins = sum(d for _, _, _, d in scheduled) / 60.0
+    total_mins = total_seconds / 60.0
     print(f"Created {total_mins:.1f}m Long Documentary ({len(scheduled)} chapters) -> {out_mp4}")
     return out_mp4
 

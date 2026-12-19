@@ -61,6 +61,26 @@ class ArchitectureTests(unittest.TestCase):
             self.assertEqual([c[c.index('-t') + 1] for c in mux], ['120.00', '180.00'])
             self.assertTrue(all('-stream_loop' not in c for c in mux))
 
+    def test_extended_duration_is_checked_before_footage_and_after_mux(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / 'episode.json'
+            source.write_text('{"title":"Dust","extended_runtime":true,"scenes":[{"narration":"Dust in space."}]}',
+                              encoding='utf-8')
+            work = root / 'work' / 'long_episode'
+            work.mkdir(parents=True)
+            for name in ('ch_01.mp3', 'ch_01.srt'):
+                (work / name).write_text('placeholder', encoding='utf-8')
+            with patch.object(sleep, 'PROJECT_ROOT', root), \
+                 patch.object(sleep, 'get_media_duration', side_effect=[10799, 14400, 18001]), \
+                 patch.object(sleep, '_render_scheduled_parts', return_value=([], None)) as render:
+                with self.assertRaisesRegex(ValueError, 'hours of narration'):
+                    sleep.build_long_from_episode(source, root / 'out.mp4')
+                render.assert_not_called()
+                with self.assertRaisesRegex(RuntimeError, 'must render'):
+                    sleep.build_long_from_episode(source, root / 'out.mp4')
+                self.assertTrue(render.call_args.kwargs['limit_bitrate'])
+
     def test_repeated_visual_stops_production(self):
         with tempfile.TemporaryDirectory() as temp:
             work = Path(temp)

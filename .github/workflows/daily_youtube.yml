@@ -30,7 +30,7 @@ permissions:
 jobs:
   produce-and-upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
 
     steps:
       - name: Checkout repository
@@ -85,7 +85,7 @@ jobs:
 
       - name: Verify queue selection
         if: inputs.verify_only == true
-        run: python -u run_long_pipeline.py --dry-run --privacy public
+        run: python -u run_long_pipeline.py --dry-run --privacy public --extended
 
       - name: Restore render checkpoints
         id: render_cache
@@ -114,10 +114,11 @@ jobs:
             work/
           key: render-${{ runner.os }}-legacy-${{ github.run_id }}
           restore-keys: |
+            render-v3-${{ runner.os }}-
             render-v2-${{ runner.os }}-
             render-${{ runner.os }}-
 
-      - name: Run 1-3h Long Documentary + 2 Funnel Shorts pipeline
+      - name: Run Long Documentary and two companion Shorts
         if: inputs.verify_only != true && steps.check_dup.outputs.skip == 'false'
         env:
           PUBLISH_CHECKPOINT_GIT: 'true'
@@ -125,7 +126,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python -u run_long_pipeline.py --out output --privacy public --parts 6 --cleanup
+          python -u run_long_pipeline.py --out output --privacy public --extended --cleanup
 
       - name: Save render checkpoints for retries
         if: ${{ always() && inputs.verify_only != true && steps.render_cache.outcome == 'success' }}
