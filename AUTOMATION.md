@@ -25,6 +25,19 @@ finished video's duration before publication. Existing scripts retain their
 authored length. The pilot combines three previously unpublished astronomy
 scripts into one documentary with two companion Shorts.
 
+Through December 31, 2026 in Vietnam, the daily workflow selects new 3–5 hour
+episodes with four or five companion Shorts. On an empty eligible queue, it
+generates a new documentary and four Shorts using `GEMINI_API_KEY`.
+Wednesday and Saturday remain rest days. To add two Shorts to the completed
+pilot, dispatch the daily workflow with
+`companion_recipe=companion_episodes/extra_long_20261221_what_glows_in_the_space_between_worlds.json`.
+The extra Shorts use a separate checkpoint and the pilot's existing YouTube ID.
+
+Documentary descriptions can list verified reference links from the script's
+`source_links`. Real footage can also come from Wikimedia Commons files labeled
+Public Domain or CC0. The render manifest records the file page and license for
+these clips.
+
 ## Publishing recovery
 
 The daily, long-form, weekly sleep and standalone upload commands use a shared

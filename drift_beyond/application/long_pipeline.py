@@ -1,4 +1,4 @@
-"""Automated long documentaries and two companion Shorts for Drift Beyond."""
+"""Automated long documentaries and companion Shorts for Drift Beyond."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ from drift_beyond.domain.schemas import load_episode
 from drift_beyond.paths import PROJECT_ROOT
 
 import argparse
+from datetime import date, datetime
 from functools import partial
 from collections.abc import Callable
 from contextlib import nullcontext
@@ -23,6 +24,7 @@ from drift_beyond.infrastructure.content_history import check_episode_uniqueness
 from drift_beyond.infrastructure.publishing import PublishJournal, archive_episode, unfinished_episodes, publisher_lock
 from drift_beyond.infrastructure.resumable_upload import publish_slot as publish_with_recovery, render_version as render_version
 from drift_beyond.infrastructure.youtube import UploadOptions, upload_video, get_youtube_service, find_uploaded_video
+from drift_beyond.application.publishing_policy import VIETNAM
 
 
 def publish_slot(journal: PublishJournal, slot: str, options: UploadOptions, render: Callable[[], Path], youtube: Any) -> str:
@@ -31,7 +33,9 @@ def publish_slot(journal: PublishJournal, slot: str, options: UploadOptions, ren
 
 def publish_episode(ep_path: Path, out: Path, *, privacy: str, root: Path, keep_files: bool = False) -> None:
     data = load_episode(ep_path)
-    journal = PublishJournal(ep_path, root)
+    shorts = len(data.get("short_clips", []))
+    slots = ("long", *(f"short_{part}" for part in range(1, (shorts if shorts in (4, 5) else 2) + 1)))
+    journal = PublishJournal(ep_path, root, slots=slots)
     if journal.data["completed"]:
         print(f"Already completed: {ep_path.name}")
         return
@@ -47,7 +51,7 @@ def publish_episode(ep_path: Path, out: Path, *, privacy: str, root: Path, keep_
         auto_comment="Welcome to Drift Beyond! Which space or ocean mystery should we explore next?\n\n"
                      "Support Drift Beyond: https://ko-fi.com/driftbeyond"),
         lambda: build_long_from_episode(ep_path, long_mp4, resume=True), youtube)
-    for part in (1, 2):
+    for part in range(1, len(slots)):
         slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", ep_path.stem).strip("_")
         short_mp4 = out / f"{slug}_short_{part:02d}.mp4"
         publish_slot(journal, f"short_{part}", UploadOptions(
@@ -68,6 +72,38 @@ def publish_episode(ep_path: Path, out: Path, *, privacy: str, root: Path, keep_
         shutil.rmtree(root / "work" / f"long_{ep_path.stem}", ignore_errors=True)
 
 
+def publish_additional_shorts(recipe: Path, out: Path, root: Path, *, dry_run: bool) -> None:
+    prefix = "extra_"
+    if recipe.resolve().parent != (root / "companion_episodes").resolve() or not recipe.name.startswith(prefix):
+        raise ValueError("Use an extra_<archived episode>.json recipe in companion_episodes.")
+    data = load_episode(recipe)
+    if len(data.get("short_clips", [])) != 2:
+        raise ValueError("An additional Shorts recipe must contain exactly two clips.")
+    episode = root / "queue" / "long" / "done" / recipe.name.removeprefix(prefix)
+    original = PublishJournal(episode, root)
+    long_id = original.video_id("long")
+    if not original.data["completed"] or not long_id:
+        raise ValueError("The original documentary and its first two Shorts must have completed publishing.")
+    if dry_run:
+        print(f"Dry run: would publish two additional Shorts for https://youtu.be/{long_id}")
+        return
+    journal = PublishJournal(recipe, root, kind="companion", slots=("short_3", "short_4"))
+    if journal.data["completed"]:
+        return
+    privacy = original.data["config"]["privacy"]
+    journal.data.setdefault("config", {"privacy": privacy})
+    journal.save()
+    secrets, token = root / "client_secrets.json", root / "youtube_token.json"
+    youtube = get_youtube_service(secrets, token)
+    for part in (1, 2):
+        video = out / f"{recipe.stem}_short_{part:02d}.mp4"
+        publish_slot(journal, f"short_{part + 2}", UploadOptions(
+            video=video, privacy=privacy, related_url=f"https://youtu.be/{long_id}", secrets=secrets, token=token,
+        ), partial(build_short, recipe, out, part=part), youtube)
+    journal.data["completed"] = True
+    journal.save()
+
+
 def main() -> None:
     run_cli()
 
@@ -79,6 +115,9 @@ def run_cli() -> None:
     parser.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
     parser.add_argument("--parts", type=int, help="Chapters if generating via Gemini.")
     parser.add_argument("--extended", action="store_true", help="Generate a 3-5 hour script when the queue is empty.")
+    parser.add_argument("--campaign-through", type=date.fromisoformat,
+                        help="Through this Vietnam calendar date, select 3–5 hour episodes with 4–5 Shorts.")
+    parser.add_argument("--companion-recipe", type=Path, help="Publish two extra Shorts for a completed documentary.")
     files = parser.add_mutually_exclusive_group()
     files.add_argument("--keep-files", dest="keep_files", action="store_true", default=True)
     files.add_argument("--cleanup", dest="keep_files", action="store_false")
@@ -88,7 +127,10 @@ def run_cli() -> None:
     if args.parts is not None and args.parts < 1:
         parser.error("--parts must be positive")
     with (nullcontext() if args.dry_run else publisher_lock(base_dir)):
-        run_queue(base_dir, args)
+        if args.companion_recipe:
+            publish_additional_shorts(args.companion_recipe, args.out, base_dir, dry_run=args.dry_run)
+        else:
+            run_queue(base_dir, args)
 
 
 def run_queue(base_dir: Path, args: argparse.Namespace) -> None:
@@ -100,12 +142,17 @@ def run_queue(base_dir: Path, args: argparse.Namespace) -> None:
     existing_titles = collect_existing_titles(base_dir)
 
     pending = sorted(p for p in long_dir.glob("*.json") if p.is_file())
+    through = getattr(args, "campaign_through", None)
+    campaign = through is not None and datetime.now(VIETNAM).date() <= through
     unfinished = unfinished_episodes(base_dir)
     if len(unfinished) > 1:
         raise RuntimeError("Multiple unfinished episodes require reconciliation before publishing")
     ep_path: Path | None = unfinished[0] if unfinished else None
     for cand in ([] if ep_path else pending):
-        t = str(load_episode(cand).get("title", "")).strip()
+        data = load_episode(cand)
+        if campaign and (not data.get("extended_runtime") or len(data.get("short_clips", [])) not in (4, 5)):
+            continue
+        t = str(data.get("title", "")).strip()
         if t and (t.lower() in published_titles or is_duplicate_title(t, [x for x in existing_titles if x.lower() != t.lower()])):
             print(f"Skipping duplicate queued long episode '{t}' ({cand.name})")
             if not args.dry_run:
@@ -121,20 +168,26 @@ def run_queue(base_dir: Path, args: argparse.Namespace) -> None:
     if ep_path is None:
         api_key = os.getenv("GEMINI_API_KEY", "").strip()
         if not api_key:
+            if campaign:
+                raise RuntimeError("No eligible 3–5 hour episode with 4–5 Shorts and GEMINI_API_KEY is not configured.")
             print("No new documentary in queue/long. Skipping today's video upload.")
             return
         if args.dry_run:
-            duration = "3-5 hour " if getattr(args, "extended", False) else ""
-            print(f"Dry run: would generate a {duration}documentary with Gemini")
+            duration = "3-5 hour " if campaign or getattr(args, "extended", False) else ""
+            print(f"Dry run: would generate a {duration}documentary with Gemini" + (" and 4 Shorts" if campaign else ""))
             return
         ep_path = generate_long_episode(api_key, base_dir, long_dir, parts_count=args.parts,
-                                        extended=getattr(args, "extended", False))
+                                        extended=campaign or getattr(args, "extended", False),
+                                        shorts_count=4 if campaign else 2)
 
     issues = [] if unfinished else check_episode_uniqueness(ep_path, base_dir / "queue")
     if issues:
         raise RuntimeError("Content uniqueness check failed: " + "; ".join(issues))
     if args.dry_run:
-        label = "3-5 hour documentary, " if load_episode(ep_path).get("extended_runtime") else ""
+        data = load_episode(ep_path)
+        shorts = len(data.get("short_clips", []))
+        label = "3–5 hour documentary, " if data.get("extended_runtime") else ""
+        label += f"{shorts if shorts in (4, 5) else 2} Shorts, "
         print(f"Dry run: would {'resume' if unfinished else 'publish'} {ep_path.name} ({label}{args.privacy})")
         return
     publish_episode(ep_path, args.out, privacy=args.privacy, root=base_dir, keep_files=args.keep_files)

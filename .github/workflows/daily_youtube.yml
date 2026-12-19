@@ -18,6 +18,9 @@ on:
         description: 'Run on a rest day; duplicate protection stays enabled'
         type: boolean
         default: false
+      companion_recipe:
+        description: 'Optional companion_episodes recipe for two extra Shorts on an already published video'
+        type: string
 
 concurrency:
   group: daily-youtube-publish
@@ -78,14 +81,25 @@ jobs:
         id: check_dup
         env:
           FORCE_RUN: ${{ inputs.force_run }}
+          COMPANION_RECIPE: ${{ inputs.companion_recipe }}
         run: |
+          if [ -n "$COMPANION_RECIPE" ]; then
+            printf 'skip=false\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           args=()
           if [ "$FORCE_RUN" = "true" ]; then args+=(--force); fi
           python -m drift_beyond.application.publishing_policy "${args[@]}"
 
       - name: Verify queue selection
         if: inputs.verify_only == true
-        run: python -u run_long_pipeline.py --dry-run --privacy public --extended
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COMPANION_RECIPE: ${{ inputs.companion_recipe }}
+        run: |
+          args=()
+          if [ -n "$COMPANION_RECIPE" ]; then args+=(--companion-recipe "$COMPANION_RECIPE"); fi
+          python -u run_long_pipeline.py --dry-run --privacy public --extended --campaign-through 2026-12-31 "${args[@]}"
 
       - name: Restore render checkpoints
         id: render_cache
@@ -118,15 +132,18 @@ jobs:
             render-v2-${{ runner.os }}-
             render-${{ runner.os }}-
 
-      - name: Run Long Documentary and two companion Shorts
+      - name: Run Long Documentary and companion Shorts
         if: inputs.verify_only != true && steps.check_dup.outputs.skip == 'false'
         env:
           PUBLISH_CHECKPOINT_GIT: 'true'
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COMPANION_RECIPE: ${{ inputs.companion_recipe }}
         run: |
-          python -u run_long_pipeline.py --out output --privacy public --extended --cleanup
+          args=()
+          if [ -n "$COMPANION_RECIPE" ]; then args+=(--companion-recipe "$COMPANION_RECIPE"); fi
+          python -u run_long_pipeline.py --out output --privacy public --extended --campaign-through 2026-12-31 --cleanup "${args[@]}"
 
       - name: Save render checkpoints for retries
         if: ${{ always() && inputs.verify_only != true && steps.render_cache.outcome == 'success' }}

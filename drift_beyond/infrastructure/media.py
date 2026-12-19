@@ -213,6 +213,76 @@ def _fetch_wikimedia_media(
     return None
 
 
+_COMMONS_VIDEO_SEARCH: dict[tuple[str, int], dict] = {}
+
+
+def _fetch_wikimedia_video(
+    query: str,
+    media_type: str,
+    cache_dir: Path,
+    used_ids: set[str],
+    registry_path: Path,
+    record_usage: bool,
+    session: requests.Session,
+    *,
+    require_video: bool = True,
+    min_duration: float = 0.0,
+) -> tuple[Path, str] | None:
+    """Look for original video files marked public domain or CC0 on Commons."""
+    if media_type != "video":
+        return None
+    offset = 0
+    try:
+        for _ in range(4):
+            key = (query, offset)
+            if key not in _COMMONS_VIDEO_SEARCH:
+                response = session.get(
+                    WIKIMEDIA_API_URL,
+                    params=dict[str, str | int | float]({"action": "query", "generator": "search", "gsrsearch": f"{query} filetype:video",
+                            "gsrnamespace": 6, "gsrlimit": 40, "gsroffset": offset, "prop": "imageinfo",
+                            "iiprop": "url|size|mime|extmetadata", "iiextmetadatafilter": "LicenseShortName",
+                            "format": "json"}),
+                    headers={"User-Agent": "DriftBeyondDocs/1.0 (https://github.com/Vietanhhhhhh2003/drift-beyond-auto)"},
+                    timeout=20,
+                )
+                response.raise_for_status()
+                payload = response.json()
+                if error := payload.get("error"):
+                    print(f"Commons video search error {error.get('code')} for {query!r}")
+                    return None
+                _COMMONS_VIDEO_SEARCH[key] = payload
+            payload = _COMMONS_VIDEO_SEARCH[key]
+            pages = sorted(payload.get("query", {}).get("pages", {}).values(), key=lambda page: page.get("index", 0))
+            for page in pages:
+                wiki_id = f"wiki_{page['pageid']}"
+                info: dict[str, Any] = next(iter(page.get("imageinfo", [])), {})
+                license_name = info.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "")
+                extension = {"video/webm": ".webm", "video/ogg": ".ogv", "application/ogg": ".ogv",
+                             "video/mp4": ".mp4"}.get(info.get("mime", ""))
+                if (wiki_id in used_ids or license_name.lower() not in {"public domain", "cc0"}
+                        or not extension or not info.get("url") or not info.get("descriptionurl")
+                        or info.get("width", 0) < max(720, info.get("height", 0))
+                        or not 15_000 < info.get("size", 0) <= 96 * 1024**2
+                        or not info.get("duration") or info["duration"] + 1 / 30 < min_duration):
+                    continue
+                out_file = cache_dir / f"{wiki_id}{extension}"
+                result = _download_and_register(session, info["url"], out_file, wiki_id, "video",
+                                                used_ids, registry_path, record_usage)
+                if result is not None:
+                    _NASA_SELECTED_METADATA[out_file.name] = {
+                        "provider": "Wikimedia Commons", "title": page.get("title", "").removeprefix("File:"),
+                        "source_url": info["descriptionurl"], "license": license_name,
+                    }
+                    return result
+            next_offset = payload.get("continue", {}).get("gsroffset")
+            if next_offset is None:
+                break
+            offset = next_offset
+    except (requests.RequestException, ValueError) as exc:
+        print(f"Commons video request failed for {query!r}: {type(exc).__name__}")
+    return None
+
+
 def _fetch_nasa_only(
     query: str,
     media_type: str,
@@ -553,13 +623,13 @@ def _fetch_media_candidate(
 
     if require_video:
         video_providers = [_fetch_nasa_only] if nasa_only else (
-            [_fetch_pexels_media, _fetch_pixabay_media, _fetch_nasa_only]
-            if _is_ocean_query(query) else [_fetch_nasa_only, _fetch_pexels_media, _fetch_pixabay_media]
+            [_fetch_wikimedia_video, _fetch_pexels_media, _fetch_pixabay_media, _fetch_nasa_only]
+            if _is_ocean_query(query) else [_fetch_nasa_only, _fetch_wikimedia_video, _fetch_pexels_media, _fetch_pixabay_media]
         )
         for provider in video_providers:
             result = attempt(provider, query, "video", cache_dir, used_ids, registry_path,
                               record_usage, session, require_video=True,
-                              **({"min_duration": min_duration} if provider is _fetch_pexels_media else {}))
+                              **({"min_duration": min_duration} if provider in (_fetch_pexels_media, _fetch_wikimedia_video) else {}))
             if result is not None and result[1] == "video":
                 return result
         raise RuntimeError(f"No unused video footage for {query!r}; photo substitution is disabled")

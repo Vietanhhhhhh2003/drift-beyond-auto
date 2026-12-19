@@ -430,7 +430,9 @@ def _render_scheduled_parts(
             illustrative = query != part_query and query in context_queries
             illustration_caption = ("ILLUSTRATIVE FOOTAGE / " if require_video else "ILLUSTRATIVE IMAGE / ") + query.upper() if illustrative else None
             caption = "ARCHIVE IMAGE"
-            if metadata:
+            if metadata.get("provider"):
+                caption = f'{str(metadata["provider"]).upper()}  /  {metadata.get("title", "")}'
+            elif metadata:
                 caption = "NASA ARCHIVE  /  " + str(metadata.get("title", metadata.get("nasa_id", "")))
             create_part_visual_loop(ffmpeg_exe, media_path, resolved_type, mascot_mov, wm_png, overlay_png, visual_clip,
                                     duration=shot_duration, chapter_opening=(visual_idx == 1), archive_caption=caption, text_cues=cues,
@@ -439,7 +441,8 @@ def _render_scheduled_parts(
             manifest.append({"part": p_idx, "visual": visual_idx, "query": query,
                              "source": media_path.name, "duration": shot_duration,
                              "media_type": resolved_type, "style_version": VISUAL_STYLE_VERSION,
-                             "illustrative": illustrative, "source_label": illustration_caption or caption})
+                             "illustrative": illustrative, "source_label": illustration_caption or caption,
+                             **{key: metadata[key] for key in ("provider", "source_url", "license") if key in metadata}})
             atomic_json(manifest_path, manifest)
         visual_list = work / f"part_{p_idx:02d}_visuals.txt"
         visual_list.write_text("\n".join(f"file '{p.name}'" for p in visual_clips), encoding="utf-8")
@@ -537,6 +540,8 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
 
     title = str(data.get("title", slug)).strip()[:100]
     desc = str(data.get("description", f"Drift into deep sleep with {title}.")).strip()
+    if sources := data.get("source_links"):
+        desc += "\n\nFurther reading\n" + "\n".join(sources)
     tags = ", ".join(data.get("tags", ["space documentary", "sleep documentary", "drift beyond"]))
     meta = out_mp4.with_name(f"{out_mp4.stem}_youtube_meta.txt")
     meta.write_text(

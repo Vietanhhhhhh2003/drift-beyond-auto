@@ -1,0 +1,30 @@
+{
+  "title": "What Glows in the Space Between Worlds? (Calm Sleep Documentary)",
+  "voice": "en-US-AndrewNeural",
+  "scenes": [
+    {
+      "title": "YOUNG PLANETS BEND THEIR DUST DISK #shorts",
+      "hook": "DUST BENDS AROUND WORLDS",
+      "query": "Beta Pictoris debris disk",
+      "visual_query": "Beta Pictoris debris disk",
+      "narration": "A thin line of dust once gave astronomers a clue to a planet they had yet to see. Around the young star Beta Pictoris, the disk looks almost edge-on. Hubble images showed that its inner region tilts away from the outer disk. A planet on an inclined orbit could tug on material over many revolutions and gradually produce a warp like this. Later observations directly imaged a giant planet in the system. The dust did not prove the planet was there by itself. It showed astronomers where to ask a better question. Find the full documentary on Drift Beyond."
+    }
+  ],
+  "short_clips": [
+    {
+      "title": "YOUNG PLANETS BEND THEIR DUST DISK #shorts",
+      "hook": "DUST BENDS AROUND WORLDS",
+      "query": "Beta Pictoris debris disk",
+      "visual_query": "Beta Pictoris debris disk",
+      "narration": "A thin line of dust once gave astronomers a clue to a planet they had yet to see. Around the young star Beta Pictoris, the disk looks almost edge-on. Hubble images showed that its inner region tilts away from the outer disk. A planet on an inclined orbit could tug on material over many revolutions and gradually produce a warp like this. Later observations directly imaged a giant planet in the system. The dust did not prove the planet was there by itself. It showed astronomers where to ask a better question. Find the full documentary on Drift Beyond."
+    },
+    {
+      "title": "A STAR IS PUSHING ITS OWN DUST TAIL #shorts",
+      "hook": "LIGHT SHAPES A TAIL",
+      "query": "Beta Pictoris cat tail",
+      "visual_query": "Beta Pictoris dust tail",
+      "narration": "The Webb telescope found a dusty shape that looks like a cat's tail curling away from a young star. It stands out in infrared images of Beta Pictoris, and it appears warmer than the main disk. One explanation begins with a collision that released grains of different sizes. Light would push small, fluffy grains more strongly than larger ones, spreading the debris along different paths. Scientists are still testing where the dust came from and how the shape developed. The image captures something our eyes could never see from Earth. Find the full documentary on Drift Beyond."
+    }
+  ],
+  "description": "Watch the full documentary to follow the clues hidden in starlight.\n\nFurther reading\nNASA Webb: https://science.nasa.gov/missions/webb/nasas-webb-discovers-dusty-cats-tail-in-beta-pictoris-system/\nNASA Hubble: https://science.nasa.gov/asset/hubble/circumstellar-disk-around-beta-pictoris/"
+}

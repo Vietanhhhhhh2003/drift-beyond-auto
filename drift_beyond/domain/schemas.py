@@ -46,6 +46,7 @@ class Episode(BaseModel):
     voice: NonBlank = "en-US-AndrewNeural"
     rate: str = "-8%"
     description: str = ""
+    source_links: list[NonBlank] = Field(default_factory=list)
     tags: list[str] = Field(default_factory=list)
     ambient_volume: float = Field(default=0.14, ge=0, allow_inf_nan=False)
     burn_subtitles: bool = True
@@ -111,7 +112,7 @@ class PublishingCheckpoint(BaseModel):
     episode: NonBlank
     fingerprint: NonBlank
     completed: bool
-    slots: dict[Literal["long", "short_1", "short_2"], UploadSlot] = Field(min_length=1)
+    slots: dict[Literal["long", "short_1", "short_2", "short_3", "short_4", "short_5"], UploadSlot] = Field(min_length=1)
     config: PublishingConfig | None = None
 
     @model_validator(mode="after")

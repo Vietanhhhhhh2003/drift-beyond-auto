@@ -6,7 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -98,6 +98,23 @@ class ProductionFlowTests(unittest.TestCase):
         publish.assert_called_once_with(resumed, self.out, privacy="private", root=self.root, keep_files=False)
         check.assert_not_called()
         self.assertTrue(pending.exists())
+
+    def test_december_campaign_selects_only_extended_episodes_with_four_shorts(self):
+        legacy = script(self.root, "queue/long/a.json", "Corals")
+        extended = script(self.root, "queue/long/b.json", "Comets")
+        data = json.loads(extended.read_text())
+        data["extended_runtime"] = True
+        data["short_clips"] = [{"title": f"Clip {i}", "hook": "Comets", "narration": "Companion narration."}
+                               for i in range(4)]
+        extended.write_text(json.dumps(data))
+        self.args.campaign_through = date(2026, 12, 31)
+        with patch.object(long, "datetime") as clock, patch.object(long, "publish_episode") as publish:
+            clock.now.return_value = datetime(2026, 12, 31, 23, 59)
+            long.run_queue(self.root, self.args)
+            self.assertEqual(publish.call_args.args[0], extended)
+            clock.now.return_value = datetime(2027, 1, 1)
+            long.run_queue(self.root, self.args)
+            self.assertEqual(publish.call_args.args[0], legacy)
 
     def test_long_skips_empty_queue_and_dry_run_does_not_generate(self):
         with patch.object(long, "generate_long_episode") as generate:

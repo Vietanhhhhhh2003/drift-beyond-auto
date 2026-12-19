@@ -21,7 +21,7 @@ import requests
 
 from drift_beyond.domain.content import _keywords
 
-GEMINI_MODELS = ("gemini-2.5-flash", "gemini-2.0-flash")
+GEMINI_MODELS = ("gemini-3.8-flash", "gemini-3.5-flash-lite")
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
@@ -50,28 +50,31 @@ def _call_gemini(api_key: str, prompt: str, *, temperature: float = 0.75, max_to
             "maxOutputTokens": max_tokens,
         },
     }
-    last_err: Exception | None = None
+    last_error = "No candidate text"
     for model in GEMINI_MODELS:
         url = GEMINI_ENDPOINT.format(model=model)
         for attempt in range(3):
             try:
-                resp = requests.post(url, params={"key": api_key}, json=payload, timeout=120)
+                resp = requests.post(url, headers={"x-goog-api-key": api_key}, json=payload, timeout=120)
+                if not resp.ok:
+                    last_error = f"{model} returned HTTP {resp.status_code}"
                 if resp.status_code in (429, 500, 503):
                     time.sleep(3 * (attempt + 1))
                     continue
-                resp.raise_for_status()
+                if not resp.ok:
+                    break
                 data = resp.json()
                 candidates = data.get("candidates") or []
-                if not candidates:
-                    raise RuntimeError(f"Empty Gemini candidates: {data}")
-                parts = candidates[0].get("content", {}).get("parts", [])
-                text = "".join(p.get("text", "") for p in parts).strip()
+                candidate = candidates[0] if candidates else {}
+                parts = candidate.get("content", {}).get("parts", [])
+                text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
                 if text:
                     return text
-            except Exception as exc:
-                last_err = exc
+                last_error = f"{model} returned no narration text"
+            except (requests.RequestException, ValueError) as exc:
+                last_error = f"{model} request failed: {type(exc).__name__}"
                 time.sleep(2)
-    raise RuntimeError(f"Gemini API call failed across models: {last_err}")
+    raise RuntimeError(f"Gemini API call failed across models: {last_error}")
 
 
 def _call_codex(prompt: str) -> str:
@@ -189,8 +192,9 @@ def generate_long_episode(
     parts_count: int | None = None,
     words_per_part: int = 1900,
     extended: bool = False,
+    shorts_count: int = 2,
 ) -> Path:
-    """Generate a long documentary and two Shorts and save them to out_dir."""
+    """Generate a long documentary and its companion Shorts."""
     if parts_count is None:
         parts_count = 18 if extended else 6
     if parts_count < 1 or words_per_part < 1:
@@ -208,6 +212,10 @@ def generate_long_episode(
 
 Create a 100% ORIGINAL, NEVER-BEFORE-COVERED long documentary concept with exactly {parts_count} distinct chapters.
 Give each chapter a different scientific question, observation or discovery. Build on earlier findings without retelling them.
+Include exactly {shorts_count} Shorts. After the first two examples below, use the same fields for each additional Short
+and make it about a different observation, mechanism, discovery or misconception from another chapter.
+Draw on different research institutions where relevant, such as NASA, ESA, ESO, ALMA, NOAA Ocean Exploration,
+USGS, MBARI and published research. Distinguish observations from hypotheses and do not invent quotes or sources.
 CRITICAL ANTI-DUPLICATE RULE: Do NOT repeat, paraphrase, or overlap any of these existing channel topics/titles:
 {avoid_list}
 
@@ -248,9 +256,19 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
     for attempt in range(3):
         raw_outline = _call_llm(resolved_provider, api_key, outline_prompt, temperature=0.85,
                                 max_tokens=8192 if extended else 4096)
-        parsed = _extract_json_block(raw_outline)
+        try:
+            parsed = _extract_json_block(raw_outline)
+        except json.JSONDecodeError:
+            print(f"Outline attempt {attempt + 1} did not return complete JSON; retrying...")
+            continue
+        if not isinstance(parsed, dict) or not str(parsed.get("title", "")).strip():
+            print(f"Outline attempt {attempt + 1} did not include a documentary title; retrying...")
+            continue
         if extended and len(parsed.get("parts", [])) != parts_count:
             print(f"Outline attempt {attempt + 1} did not include {parts_count} chapters; retrying...")
+            continue
+        if len(parsed.get("short_clips", [])) != shorts_count:
+            print(f"Outline attempt {attempt + 1} did not include {shorts_count} Shorts; retrying...")
             continue
         dup = is_duplicate_title(parsed.get("title", ""), existing_titles)
         if not dup:
@@ -311,6 +329,9 @@ Rules:
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     if extended:
+        word_count = sum(len(scene["narration"].split()) for scene in scenes)
+        if not 27_000 <= word_count <= 39_000:
+            raise RuntimeError(f"Extended script has {word_count:,} words; expected 27,000–39,000 before narration.")
         episode["extended_runtime"] = True
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -332,6 +353,7 @@ def main() -> None:
     parser.add_argument("--parts", type=int, help="Chapters per episode (default: 6, or 18 with --extended).")
     parser.add_argument("--words-per-part", type=int, default=1900)
     parser.add_argument("--extended", action="store_true", help="Generate a script for a 3-5 hour documentary.")
+    parser.add_argument("--shorts", type=int, choices=(2, 4, 5), default=2)
     args = parser.parse_args()
     if args.topic and args.count != 1:
         parser.error("--topic requires --count 1.")
@@ -353,6 +375,7 @@ def main() -> None:
             parts_count=args.parts,
             words_per_part=args.words_per_part,
             extended=args.extended,
+            shorts_count=args.shorts,
         )
 
 

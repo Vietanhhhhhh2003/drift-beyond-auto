@@ -11,6 +11,26 @@ from drift_beyond.rendering import sleep
 
 
 class ContextFootageTests(unittest.TestCase):
+    def test_commons_skips_short_or_non_public_domain_videos(self):
+        session = MagicMock()
+        pages = {}
+        for index, (duration, license_name) in enumerate([(6, "CC0"), (25, "CC BY-NC"), (25, "Public domain")], 1):
+            pages[str(index)] = {"pageid": index, "index": index, "title": f"File:{index}.webm", "imageinfo": [{
+                "duration": duration, "mime": "video/webm", "size": 1_000_000, "width": 1280, "height": 720,
+                "url": f"https://example.invalid/{index}.webm", "descriptionurl": f"https://example.invalid/{index}",
+                "extmetadata": {"LicenseShortName": {"value": license_name}},
+            }]}
+        session.get.return_value.json.return_value = {"query": {"pages": pages}}
+        with tempfile.TemporaryDirectory() as folder, patch.dict(media._COMMONS_VIDEO_SEARCH, {}, clear=True), \
+             patch.dict(media._NASA_SELECTED_METADATA, {}, clear=True), patch.object(media, "_download_and_register") as download:
+            root = Path(folder)
+            download.return_value = (root / "wiki_3.webm", "video")
+            result = media._fetch_wikimedia_video("deep sea", "video", root, set(), root / "ids.json",
+                                                 False, session, min_duration=16)
+            self.assertEqual(result, download.return_value)
+            download.assert_called_once()
+            self.assertEqual(media._NASA_SELECTED_METADATA["wiki_3.webm"]["source_url"], "https://example.invalid/3")
+
     def test_pexels_photos_paginate_and_reuse_search_responses(self):
         session = MagicMock()
         first = MagicMock(status_code=200)

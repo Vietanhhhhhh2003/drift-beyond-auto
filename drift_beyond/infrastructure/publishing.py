@@ -18,6 +18,7 @@ from drift_beyond.domain.schemas import PublishingCheckpoint
 from drift_beyond.infrastructure.runtime_state import RuntimeState
 
 SLOTS = ("long", "short_1", "short_2")
+SUPPORTED_SLOTS = (*SLOTS, "short_3", "short_4", "short_5")
 
 
 @contextmanager

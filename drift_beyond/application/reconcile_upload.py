@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from drift_beyond.infrastructure.publishing import marker_for, persist_checkpoint, publisher_lock, validate_journal
+from drift_beyond.infrastructure.publishing import SUPPORTED_SLOTS, marker_for, persist_checkpoint, publisher_lock, validate_journal
 from drift_beyond.infrastructure.runtime_state import RuntimeState
 from drift_beyond.infrastructure.youtube import find_uploaded_video, get_youtube_service
 from drift_beyond.paths import PROJECT_ROOT
@@ -42,7 +42,7 @@ def reconcile(root: Path, path: Path, slot: str, *, confirmed_absent: bool = Fal
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--journal", type=Path, required=True)
-    parser.add_argument("--slot", choices=["long", "short_1", "short_2"], required=True)
+    parser.add_argument("--slot", choices=SUPPORTED_SLOTS, required=True)
     parser.add_argument("--confirmed-absent", action="store_true",
                         help="Allow a retry after confirming in YouTube Studio that no video was created.")
     args = parser.parse_args()
