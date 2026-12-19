@@ -16,7 +16,15 @@
       "started_at": "2026-12-19T12:58:54.937722+00:00",
       "video_id": "mPzJ8eNPDY8"
     },
-    "short_1": {},
+    "short_1": {
+      "rendered_files": {
+        "long_20261221_what_glows_in_the_space_between_worlds_short_01.mp4": "e348cb5eec501a4ad1741730a4fd2c87982c387211d3871506828c6984d15557",
+        "long_20261221_what_glows_in_the_space_between_worlds_short_01.srt": "8f19aca30de0bb12d87a048ace3b64e0a6172716f80363d8046b8d11398ab50b",
+        "long_20261221_what_glows_in_the_space_between_worlds_short_01_youtube_meta.txt": "7bc0b2d9e42f11d80cb407a64a42f03210b18165fcd11cc1defe18ea7472f541"
+      },
+      "render_version": "2e77beef0732d43e47fdd88ebdfce00b301853866dc44c8d361cf22a82b15031",
+      "phase": "rendered"
+    },
     "short_2": {}
   },
   "config": {
