@@ -287,25 +287,33 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
 
     parts_outline = outline.get("parts", [])[:parts_count]
     scenes: list[dict] = []
+    words_written = 0
     for idx, p in enumerate(parts_outline, start=1):
         ch_title = str(p.get("chapter_title", f"Chapter {idx}")).strip()
         v_query = str(p.get("visual_query", "deep space nebula")).strip()
         focus = str(p.get("chapter_focus", "")).strip()
+        words_this_chapter = words_per_part
+        if extended:
+            remaining_chapters = len(parts_outline) - idx + 1
+            remaining_words = parts_count * words_per_part - words_written
+            words_this_chapter = max(1, round(remaining_words / remaining_chapters))
 
         part_prompt = f"""You are writing Chapter {idx} of {len(parts_outline)} for the calm sleep documentary "{full_title}".
 Chapter title: "{ch_title}"
 Chapter focus: {focus}
 
-Write approximately {words_per_part} words of soothing, vivid, scientifically accurate English narration meant for viewers falling asleep or relaxing.
+Write approximately {words_this_chapter} words of soothing, vivid, scientifically accurate English narration meant for viewers falling asleep or relaxing.
 Rules:
 - Continuous spoken prose ONLY (no headings, no bullet points, no sound cues, no stage directions, no markdown).
 - Chapter 1 must open in the very first sentence with an unforgettable scale/paradox hook (no "Welcome back" or generic intro).
 - Later chapters flow naturally with gentle, hypnotic pacing, rich sensory imagery, and clear scientific storytelling.
 - Develop only this chapter's focus. Add new observations, evidence and explanations throughout the chapter.
-- Target length: ~{words_per_part} words."""
+- Target length: ~{words_this_chapter} words. Stay within 10% of this length and finish the last sentence."""
 
         narration = _call_llm(resolved_provider, api_key, part_prompt, temperature=0.72, max_tokens=8192)
         narration = re.sub(r"\s+", " ", narration).strip()
+        chapter_words = len(narration.split())
+        words_written += chapter_words
         scenes.append({
             "chapter_title": ch_title,
             "query": v_query,
@@ -314,7 +322,7 @@ Rules:
             "narration": narration,
             "subtitle_text": ch_title,
         })
-        print(f"  Generated Chapter {idx}/{len(parts_outline)}: {ch_title} ({len(narration.split())} words)")
+        print(f"  Generated Chapter {idx}/{len(parts_outline)}: {ch_title} ({chapter_words} words)")
         time.sleep(1.5)
 
     episode = {
@@ -329,9 +337,8 @@ Rules:
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     if extended:
-        word_count = sum(len(scene["narration"].split()) for scene in scenes)
-        if not 27_000 <= word_count <= 39_000:
-            raise RuntimeError(f"Extended script has {word_count:,} words; expected 27,000–39,000 before narration.")
+        if not 27_000 <= words_written <= 39_000:
+            raise RuntimeError(f"Extended script has {words_written:,} words; expected 27,000–39,000 before narration.")
         episode["extended_runtime"] = True
 
     out_dir.mkdir(parents=True, exist_ok=True)
