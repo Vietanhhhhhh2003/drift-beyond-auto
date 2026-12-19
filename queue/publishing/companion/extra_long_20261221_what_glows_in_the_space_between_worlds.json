@@ -2,7 +2,7 @@
   "version": 1,
   "episode": "extra_long_20261221_what_glows_in_the_space_between_worlds.json",
   "fingerprint": "1864f1fa3d27be0d797c23274b0470aca68e726c520edee2d17be8988129ba1f",
-  "completed": false,
+  "completed": true,
   "slots": {
     "short_3": {
       "rendered_files": {
