@@ -623,8 +623,8 @@ def _fetch_media_candidate(
 
     if require_video:
         video_providers = [_fetch_nasa_only] if nasa_only else (
-            [_fetch_wikimedia_video, _fetch_pexels_media, _fetch_pixabay_media, _fetch_nasa_only]
-            if _is_ocean_query(query) else [_fetch_nasa_only, _fetch_wikimedia_video, _fetch_pexels_media, _fetch_pixabay_media]
+            [_fetch_pexels_media, _fetch_pixabay_media, _fetch_nasa_only, _fetch_wikimedia_video]
+            if _is_ocean_query(query) else [_fetch_nasa_only, _fetch_pexels_media, _fetch_pixabay_media, _fetch_wikimedia_video]
         )
         for provider in video_providers:
             result = attempt(provider, query, "video", cache_dir, used_ids, registry_path,
