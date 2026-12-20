@@ -28,7 +28,15 @@
       "started_at": "2026-12-20T03:27:01.065108+00:00",
       "video_id": "L1czKkg6Fig"
     },
-    "short_2": {},
+    "short_2": {
+      "rendered_files": {
+        "long_20261220_the_hidden_chemistry_beneath_the_ocean_short_02.mp4": "cd19238f90ae6baee29923dc3fba1a9a948c3343bd5804c6ae298dd117b133d8",
+        "long_20261220_the_hidden_chemistry_beneath_the_ocean_short_02.srt": "451adb9f5957ad8ad18ecfaf50af2a220ab4ccc8ddef87ffa9dc053107e5e04b",
+        "long_20261220_the_hidden_chemistry_beneath_the_ocean_short_02_youtube_meta.txt": "2356cea3d9c612ef3d59690053dcb10bdfed98e5ed624044e7aa88a43c0fe4b0"
+      },
+      "render_version": "2e77beef0732d43e47fdd88ebdfce00b301853866dc44c8d361cf22a82b15031",
+      "phase": "rendered"
+    },
     "short_3": {},
     "short_4": {}
   },
