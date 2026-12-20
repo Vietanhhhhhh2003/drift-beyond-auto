@@ -4,7 +4,15 @@
   "fingerprint": "0ca323395a45339d9c804167c4456480576142997ee87f85f85e556390fe1aac",
   "completed": false,
   "slots": {
-    "long": {},
+    "long": {
+      "rendered_files": {
+        "long_20261220_the_hidden_chemistry_beneath_the_ocean.mp4": "5e31c9378550769d63463ef96a897fcacacc0245da01606245dd201277cabb1d",
+        "long_20261220_the_hidden_chemistry_beneath_the_ocean_youtube_meta.txt": "07c4af7397a39ab3d9d78ae57b56223b5f22b5a4cd5a414295ba8800c428bbe8",
+        "long_20261220_the_hidden_chemistry_beneath_the_ocean_thumbnail.jpg": "e57cf25e82e9ddbbde4c111913edc31c2de0cf435df0332eccf490a856d7ddd3"
+      },
+      "render_version": "2e77beef0732d43e47fdd88ebdfce00b301853866dc44c8d361cf22a82b15031",
+      "phase": "rendered"
+    },
     "short_1": {},
     "short_2": {},
     "short_3": {},
