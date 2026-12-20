@@ -2,7 +2,7 @@
   "version": 1,
   "episode": "long_20261220_the_hidden_chemistry_beneath_the_ocean.json",
   "fingerprint": "0ca323395a45339d9c804167c4456480576142997ee87f85f85e556390fe1aac",
-  "completed": false,
+  "completed": true,
   "slots": {
     "long": {
       "rendered_files": {
