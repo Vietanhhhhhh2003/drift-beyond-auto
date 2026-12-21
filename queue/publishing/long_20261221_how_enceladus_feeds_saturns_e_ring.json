@@ -47,9 +47,10 @@
         "long_20261221_how_enceladus_feeds_saturns_e_ring_short_03_youtube_meta.txt": "a32488a19a0fb706bc068840abfcc6ab43a9dc18c020d7b3cc2baea7781e09c6"
       },
       "render_version": "2e77beef0732d43e47fdd88ebdfce00b301853866dc44c8d361cf22a82b15031",
-      "phase": "uploading",
+      "phase": "uploaded",
       "attempt_id": "6b88265553b2492b98113b84f2b3a01b",
-      "started_at": "2026-12-21T04:21:23.126534+00:00"
+      "started_at": "2026-12-21T04:21:23.126534+00:00",
+      "video_id": "yQoIkjS3oE4"
     },
     "short_4": {}
   },
