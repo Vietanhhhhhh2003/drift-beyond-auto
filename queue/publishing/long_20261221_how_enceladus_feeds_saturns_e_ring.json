@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "episode": "long_20261221_how_enceladus_feeds_saturns_e_ring.json",
+  "fingerprint": "012bad6dab2e4241602a59119484fe846f703333af09dc5bb2b1ea079d769456",
+  "completed": false,
+  "slots": {
+    "long": {},
+    "short_1": {},
+    "short_2": {},
+    "short_3": {},
+    "short_4": {}
+  },
+  "config": {
+    "privacy": "public"
+  }
+}
