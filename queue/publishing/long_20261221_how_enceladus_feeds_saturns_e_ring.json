@@ -28,7 +28,15 @@
       "started_at": "2026-12-21T04:19:27.136801+00:00",
       "video_id": "LlgvesdKtio"
     },
-    "short_2": {},
+    "short_2": {
+      "rendered_files": {
+        "long_20261221_how_enceladus_feeds_saturns_e_ring_short_02.mp4": "38b2f39f0cf532b33a5561902c696dadedb27f858f1014abf41089f9b2c0af20",
+        "long_20261221_how_enceladus_feeds_saturns_e_ring_short_02.srt": "c773bc03a4c6d805387d4441856099c72cd5dc371762b5b08bf8a625db2ba16b",
+        "long_20261221_how_enceladus_feeds_saturns_e_ring_short_02_youtube_meta.txt": "9516682ea44a7548936d2d066d7da05c824aeffe3659dfe232a8f600246bc847"
+      },
+      "render_version": "2e77beef0732d43e47fdd88ebdfce00b301853866dc44c8d361cf22a82b15031",
+      "phase": "rendered"
+    },
     "short_3": {},
     "short_4": {}
   },
