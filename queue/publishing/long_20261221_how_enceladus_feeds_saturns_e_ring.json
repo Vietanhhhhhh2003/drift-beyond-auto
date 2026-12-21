@@ -4,7 +4,15 @@
   "fingerprint": "012bad6dab2e4241602a59119484fe846f703333af09dc5bb2b1ea079d769456",
   "completed": false,
   "slots": {
-    "long": {},
+    "long": {
+      "rendered_files": {
+        "long_20261221_how_enceladus_feeds_saturns_e_ring.mp4": "c8e041b7fba5ff1c39b09b2329ae63969f2419b94f72282856f6fdfd140083bd",
+        "long_20261221_how_enceladus_feeds_saturns_e_ring_youtube_meta.txt": "bbb54b364c036702b6948005ff3c6b64104d4bf9e8ffeae06b19ed47a8f6dddf",
+        "long_20261221_how_enceladus_feeds_saturns_e_ring_thumbnail.jpg": "ff1d5154788654b996d1c38942865b1aa8d463c76c8017ce37b0190d44d14529"
+      },
+      "render_version": "2e77beef0732d43e47fdd88ebdfce00b301853866dc44c8d361cf22a82b15031",
+      "phase": "rendered"
+    },
     "short_1": {},
     "short_2": {},
     "short_3": {},
