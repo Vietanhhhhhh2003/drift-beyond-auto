@@ -52,7 +52,15 @@
       "started_at": "2026-12-21T04:21:23.126534+00:00",
       "video_id": "yQoIkjS3oE4"
     },
-    "short_4": {}
+    "short_4": {
+      "rendered_files": {
+        "long_20261221_how_enceladus_feeds_saturns_e_ring_short_04.mp4": "796273fa4abdf85fbdf9db769d3e7bfdcfc2884d02daa5c7bfa513ad7b185707",
+        "long_20261221_how_enceladus_feeds_saturns_e_ring_short_04.srt": "2462ac1b912eb31887688748bda1095165142dac060cdf58b2bf01a85224b70a",
+        "long_20261221_how_enceladus_feeds_saturns_e_ring_short_04_youtube_meta.txt": "4e6179cc5f74ce679e50675e15616077ef90b165749ea50c5656c85d59f564df"
+      },
+      "render_version": "2e77beef0732d43e47fdd88ebdfce00b301853866dc44c8d361cf22a82b15031",
+      "phase": "rendered"
+    }
   },
   "config": {
     "privacy": "public"
