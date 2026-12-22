@@ -110,6 +110,7 @@ jobs:
             output/
             work/**/ch_*.mp3
             work/**/ch_*.srt
+            work/**/*.tts/**
             work/**/part_*_visual_*.mp4
             work/*_short_*/**/s_*.mp3
             work/*_short_*/**/s_*.srt
@@ -153,6 +154,7 @@ jobs:
             output/
             work/**/ch_*.mp3
             work/**/ch_*.srt
+            work/**/*.tts/**
             work/**/part_*_visual_*.mp4
             work/*_short_*/**/s_*.mp3
             work/*_short_*/**/s_*.srt

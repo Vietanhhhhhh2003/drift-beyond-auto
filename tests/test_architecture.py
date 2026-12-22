@@ -29,6 +29,19 @@ class ArchitectureTests(unittest.TestCase):
                 if isinstance(node, ast.ImportFrom):
                     self.assertFalse((node.module or '').startswith(('drift_beyond.application', 'drift_beyond.infrastructure', 'drift_beyond.rendering')))
 
+    def test_pillow_imagemath_is_not_used(self):
+        # CVE-2026-137940 has no patched release. Its CI audit exception is valid
+        # only while we avoid Pillow's ImageMath integer divide/modulo operations.
+        forbidden = ('PIL.ImageMath', 'PIL._imagingmath')
+        for path in (PROJECT_ROOT / 'drift_beyond').rglob('*.py'):
+            for node in ast.walk(ast.parse(path.read_text(encoding='utf-8-sig'))):
+                if isinstance(node, ast.Import):
+                    self.assertFalse(any(name.name.startswith(forbidden) for name in node.names), str(path))
+                elif isinstance(node, ast.ImportFrom):
+                    self.assertFalse((node.module or '').startswith(forbidden), str(path))
+                    if node.module == 'PIL':
+                        self.assertFalse(any(name.name in ('ImageMath', '_imagingmath', '*') for name in node.names), str(path))
+
     def test_cli_from_another_directory(self):
         with tempfile.TemporaryDirectory() as temp:
             for script in ('auto_daily.py', 'run_pipeline.py', 'run_long_pipeline.py', 'build_video.py', 'make_sleep_3h.py', 'make_shorts.py', 'upload_youtube.py', 'generate_long_episode.py', 'thumbnail_gen.py'):

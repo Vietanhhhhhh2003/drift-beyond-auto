@@ -40,6 +40,14 @@ these clips.
 
 ## Publishing recovery
 
+Narration uses `edge-tts` 7.4.2 or newer so interrupted WebSocket responses are
+retried or rejected instead of accepting truncated audio. Repeatedly failing
+requests are split into smaller pieces with the same voice and rate. Each
+completed piece and its subtitle timing are saved atomically under `work/**/*.tts/`,
+keyed by text, voice, rate and the library version. Daily retry caches include
+these checkpoints, so a failed chapter resumes without repeating completed TTS
+requests. Final MP3/SRT files are replaced only after the whole chapter succeeds.
+
 The daily, long-form, weekly sleep and standalone upload commands use a shared
 publishing journal. Each slot records its render hashes, upload intent and
 YouTube video ID. Repair uploads also record their intent before inserting a

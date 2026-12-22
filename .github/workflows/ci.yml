@@ -48,4 +48,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements-dev.txt
-      - run: python -m pip_audit --disable-pip --no-deps -r requirements.lock
+      # No patched Pillow release exists for this ImageMath divide/modulo issue.
+      # This project never uses ImageMath; test_pillow_imagemath_is_not_used guards that boundary.
+      # Remove the exception when a patched release becomes available.
+      # https://github.com/advisories/GHSA-rr9w-vmjp-9cg9
+      - run: python -m pip_audit --disable-pip --no-deps -r requirements.lock --ignore-vuln CVE-2026-137940
