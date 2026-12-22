@@ -4,7 +4,15 @@
   "fingerprint": "1bfc7df7d2dd177eab088a125cf0aedcc55b092ed7254744814737d2b62de727",
   "completed": false,
   "slots": {
-    "long": {},
+    "long": {
+      "rendered_files": {
+        "long_20261222_why_fish_disappear_at_the_bottom_of_the_ocean.mp4": "7cee98f795c68f36d356eb3c4c27ed9af978137e3ea8f442987f71828aea748f",
+        "long_20261222_why_fish_disappear_at_the_bottom_of_the_ocean_youtube_meta.txt": "edc2fdeaf59ccbe476228bde10391139d39a5072e48f50e15249dbb6f0386644",
+        "long_20261222_why_fish_disappear_at_the_bottom_of_the_ocean_thumbnail.jpg": "db91cbd033cf55f0ad0ad94cb77b63abacf7c46fc5e8f2d7833d864e83acf2d6"
+      },
+      "render_version": "07149b1f6c308b4e3d32df11fb8db8454167a9cc48c6e278202321d56261723c",
+      "phase": "rendered"
+    },
     "short_1": {},
     "short_2": {},
     "short_3": {},
