@@ -40,7 +40,15 @@
       "started_at": "2026-12-22T11:02:35.419859+00:00",
       "video_id": "5HN2XALhEDs"
     },
-    "short_3": {},
+    "short_3": {
+      "rendered_files": {
+        "long_20261222_why_fish_disappear_at_the_bottom_of_the_ocean_short_03.mp4": "efeb76c22efe75022171f14a977aac225061998d2124c6e587c7cd808e964645",
+        "long_20261222_why_fish_disappear_at_the_bottom_of_the_ocean_short_03.srt": "75af6ea5ed47ba1eb18192abfb57171505169a3207eeade043a44417d0081543",
+        "long_20261222_why_fish_disappear_at_the_bottom_of_the_ocean_short_03_youtube_meta.txt": "832de9cd4eb20d256d8bc36efc8e64842e4a4fb684044ae18c58933beaf99ac5"
+      },
+      "render_version": "07149b1f6c308b4e3d32df11fb8db8454167a9cc48c6e278202321d56261723c",
+      "phase": "rendered"
+    },
     "short_4": {}
   },
   "config": {
