@@ -2,7 +2,7 @@
   "version": 1,
   "episode": "long_20261222_why_fish_disappear_at_the_bottom_of_the_ocean.json",
   "fingerprint": "1bfc7df7d2dd177eab088a125cf0aedcc55b092ed7254744814737d2b62de727",
-  "completed": false,
+  "completed": true,
   "slots": {
     "long": {
       "rendered_files": {
