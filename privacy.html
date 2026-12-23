@@ -1,0 +1,34 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | Drift Beyond</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Drift Beyond</a>
+      <nav aria-label="Main navigation">
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+  <article>
+    <h1>Privacy Policy</h1>
+    <p class="lead">How the Drift Beyond publishing app handles YouTube and Google user data.</p>
+    <h2>What the app accesses and why</h2>
+    <p>The app uses YouTube API Services with the channel operator's Google authorization. It reads channel identifiers, upload and playlist information, video metadata and publishing status to schedule releases and avoid duplicate uploads. It sends videos, captions, thumbnails, descriptions, playlist updates, and comments to YouTube on the operator's behalf. The operator can run optional reports using YouTube Analytics and video statistics.</p>
+    <p>To decide whether and how to reply on the channel's public videos, the app reads comment text, comment and author channel identifiers, and existing replies. Replies written by the app are posted to YouTube.</p>
+    <h2>Storage and sharing</h2>
+    <p>The operator stores OAuth credentials locally and in GitHub Actions secrets. GitHub Actions runs the publishing jobs. Publishing checkpoints and logs can retain video identifiers, release status, and retry details. The app records identifiers for comments it has handled so it can skip duplicate replies. YouTube receives the content and metadata the operator chooses to publish. Drift Beyond uses these data for operating the channel and does not sell them or use them for advertising.</p>
+    <p>For how Google handles data received through its services, see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. This informational site is hosted by GitHub Pages and does not ask visitors to authorize a Google account.</p>
+    <h2>Revoke access or request deletion</h2>
+    <p>The channel operator can revoke the app's access in <a href="https://myaccount.google.com/connections">Google Account connections</a>. To ask a privacy question or request deletion of data held by Drift Beyond, <a href="https://github.com/Vietanhhhhhh2003/drift-beyond-auto/issues/new">contact the project maintainer</a> and ask for a private reply. Keep account details and other personal information out of the public issue.</p>
+  </article>
+  </main>
+</body>
+</html>
