@@ -198,21 +198,11 @@ def _fetch_wikimedia_media(
                     continue
                 ext = ".png" if mime == "image/png" else ".jpg"
                 out_file = cache_dir / f"wiki_{page_id}{ext}"
-                if f"file:{out_file.name}" in used_ids:
-                    continue
-                if not (out_file.is_file() and out_file.stat().st_size > 15_000):
-                    with session.get(url, stream=True, timeout=60) as dl:
-                        if dl.status_code != 200:
-                            continue
-                        with out_file.open("wb") as f:
-                            for chunk in dl.iter_content(chunk_size=65536):
-                                if chunk:
-                                    f.write(chunk)
-                if out_file.is_file() and out_file.stat().st_size > 15_000:
-                    used_ids.add(wiki_id)
-                    if record_usage:
-                        save_used_nasa_ids(registry_path, used_ids)
-                    return out_file, "image"
+                result = _download_and_register(
+                    session, url, out_file, wiki_id, "image", used_ids, registry_path, record_usage
+                )
+                if result is not None:
+                    return result
         except Exception as exc:
             print(f"Wikimedia request failed for {q!r}: {type(exc).__name__}")
             continue
@@ -333,22 +323,13 @@ def _fetch_nasa_only(
 
                     out_ext = ".mp4" if current_type == "video" else ".jpg"
                     out_file = cache_dir / f"nasa_{_slug_hash(nasa_id)}{out_ext}"
-                    if f"file:{out_file.name}" in used_ids:
-                        continue
-                    if not (out_file.is_file() and out_file.stat().st_size > 10_000):
-                        with session.get(url, stream=True, timeout=60) as dl:
-                            if dl.status_code != 200:
-                                continue
-                            with out_file.open("wb") as f:
-                                for chunk in dl.iter_content(chunk_size=65536):
-                                    if chunk:
-                                        f.write(chunk)
-                    if out_file.stat().st_size > 10_000:
-                        used_ids.add(nasa_id)
+                    result = _download_and_register(
+                        session, url, out_file, nasa_id, current_type, used_ids, registry_path,
+                        record_usage, min_bytes=10_000,
+                    )
+                    if result is not None:
                         _NASA_SELECTED_METADATA[out_file.name] = data_list[0]
-                        if record_usage:
-                            save_used_nasa_ids(registry_path, used_ids)
-                        return out_file, current_type
+                        return result
             except Exception as exc:
                 print(f"NASA {current_type} request failed for {query!r}: {type(exc).__name__}")
                 continue

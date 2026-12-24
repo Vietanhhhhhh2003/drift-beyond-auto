@@ -251,5 +251,51 @@ class ContextFootageTests(unittest.TestCase):
         self.assertNotIn('zoompan', command[command.index('-filter_complex') + 1])
 
 
+    def test_interrupted_download_never_becomes_a_cached_asset(self):
+        def interrupted(**kwargs):
+            yield b"x" * 20000
+            raise requests.ConnectionError("interrupted")
+
+        for source in ("nasa", "wiki"):
+            with self.subTest(source=source), tempfile.TemporaryDirectory() as folder, \
+                    patch.dict(media._NASA_SEARCH_CACHE, {}, clear=True), \
+                    patch.object(media, "_pick_asset_url", return_value="https://example.invalid/image"):
+                root = Path(folder)
+                session = MagicMock()
+                response = session.get.return_value
+                response.status_code = 200
+                response.json.return_value = {
+                    "collection": {"items": [{"data": [{"nasa_id": "sample"}]}]},
+                    "query": {"pages": {"1": {"imageinfo": [{
+                        "mime": "image/jpeg", "width": 1920, "height": 1080,
+                        "url": "https://example.invalid/image",
+                    }]}}},
+                }
+                stream = response.__enter__.return_value
+                stream.status_code = 200
+                stream.iter_content.side_effect = interrupted
+                args = (root, set(), root / "ids.json", False, session)
+                if source == "nasa":
+                    result = media._fetch_nasa_only("sample", "image", *args)
+                else:
+                    result = media._fetch_wikimedia_media("sample", *args)
+                self.assertIsNone(result)
+                self.assertEqual(list(root.iterdir()), [])
+
+    def test_pixabay_skips_short_videos_and_accepts_minimum_duration(self):
+        session = MagicMock()
+        session.get.return_value.status_code = 200
+        session.get.return_value.json.return_value = {"hits": [
+            {"id": seconds, "duration": seconds, "videos": {"large": {"url": str(seconds)}}}
+            for seconds in (3, 16)
+        ]}
+        with patch.object(media, "_provider_key", return_value="mock"), \
+                patch.object(media, "_download_and_register") as download:
+            media._fetch_pixabay_media("sea", "video", Path("."), set(), Path("ids.json"),
+                                       False, session, require_video=True, min_duration=16)
+            download.assert_called_once()
+            self.assertEqual(download.call_args.args[1], "16")
+
+
 if __name__ == '__main__':
     unittest.main()
