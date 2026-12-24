@@ -16,7 +16,15 @@
       "started_at": "2026-12-24T12:00:28.795539+00:00",
       "video_id": "Md9QeIOxhlM"
     },
-    "short_1": {},
+    "short_1": {
+      "rendered_files": {
+        "long_20261224_chariklo_the_rings_revealed_by_missing_light_short_01.mp4": "e001da6dea07e564cb5f03c5de5c71d8d2a5a433f515fe6a1212b751385315c8",
+        "long_20261224_chariklo_the_rings_revealed_by_missing_light_short_01.srt": "07a2d8a55fec76716e651eeefd29476784cc60e6ad0cec4fbc54a9fa4cce3e68",
+        "long_20261224_chariklo_the_rings_revealed_by_missing_light_short_01_youtube_meta.txt": "8d2cff35db49bf04906b559eef19f59369bc3c462db26d5286837d6dc12fc5ac"
+      },
+      "render_version": "9a0017fe80ba4db7f41c2a5bfc39c094bdc06399dc2562d15c4e06d7a7b5e842",
+      "phase": "rendered"
+    },
     "short_2": {},
     "short_3": {},
     "short_4": {}
