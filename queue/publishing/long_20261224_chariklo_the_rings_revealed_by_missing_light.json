@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "episode": "long_20261224_chariklo_the_rings_revealed_by_missing_light.json",
+  "fingerprint": "fa6035412984f2bf1d985c96d79925e3aa8ad64252714b17ca1eb77ca0aca980",
+  "completed": false,
+  "slots": {
+    "long": {},
+    "short_1": {},
+    "short_2": {},
+    "short_3": {},
+    "short_4": {}
+  },
+  "config": {
+    "privacy": "public"
+  }
+}
