@@ -4,7 +4,7 @@ import re
 
 _CONTEXT_QUERIES = (
     (r'\b(?:chariklo|haumea|rings?|shepherd moons?)\b',
-     ('planetary rings', 'Saturn rings', 'Cassini Saturn', 'Uranus rings', 'ringed planet',
+     ('ring system', 'planetary rings', 'Saturn rings', 'Cassini Saturn', 'Uranus rings', 'ringed planet',
       'Saturn moons', 'Voyager Saturn', 'outer solar system', 'solar system')),
     (r'\b(?:occultation|light curves?|photometr\w*|astrometr\w*|observator\w*|telescop\w*)\b',
      ('astronomical observatory', 'optical telescope', 'telescope night sky', 'star field')),

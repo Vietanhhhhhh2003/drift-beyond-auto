@@ -116,9 +116,9 @@ jobs:
             work/*_short_*/**/s_*.srt
             work/*_short_*/**/s_*.mp4
             !work/**/*.tmp.mp4
-          key: render-v3-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: render-v3-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/footage_archives.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            render-v3-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-
+            render-v3-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/footage_archives.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-
 
       - name: Restore checkpoints from the previous cache layout
         if: inputs.verify_only != true && steps.check_dup.outputs.skip == 'false' && steps.render_cache.outputs.cache-matched-key == ''

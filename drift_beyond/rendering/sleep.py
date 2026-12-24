@@ -10,11 +10,13 @@ import asyncio
 import hashlib
 import json
 import math
+import os
 import random
 import re
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont
@@ -84,15 +86,16 @@ def create_part_visual_loop(
     text_cues: list[SentenceCue] | None = None,
     illustration_caption: str | None = None,
     video_credit: str | None = None,
+    playback_rate: float = 1.0,
     limit_bitrate: bool = False,
 ) -> Path:
     """Render forward footage or an uncropped, stationary archive photo."""
     if resolved_type == "video":
-        source_duration = get_media_duration(ffmpeg_exe, media_path)
+        source_duration = get_media_duration(ffmpeg_exe, media_path) / playback_rate
         if source_duration + 1 / FPS < duration:
             raise RuntimeError(f"Footage {media_path.name} is shorter than the {duration:.2f}s shot; looping is disabled")
         bg_chain = (
-            f"[0:v]trim=duration={duration},setpts=PTS-STARTPTS,"
+            f"[0:v]setpts=(PTS-STARTPTS)/{playback_rate:g},trim=duration={duration},"
             f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={FPS},"
             "eq=brightness=-0.08:contrast=1.0:saturation=0.95[bg]"
         )
@@ -134,7 +137,7 @@ def create_part_visual_loop(
     next_input = 4
     label_text = illustration_caption or (video_credit if resolved_type == "video" else archive_caption)
     if illustration_caption and video_credit:
-        label_text = f"{illustration_caption} / {video_credit}"
+        label_text = f"{video_credit} / {illustration_caption}"
     if label_text:
         label = archive_label(out_mp4.with_suffix(".archive.png"), label_text)
         extra_inputs.extend(["-loop", "1", "-i", str(label)])
@@ -442,13 +445,16 @@ def _render_scheduled_parts(
                 caption = "NASA ARCHIVE  /  " + str(metadata.get("title", metadata.get("nasa_id", "")))
             create_part_visual_loop(ffmpeg_exe, media_path, resolved_type, mascot_mov, wm_png, overlay_png, visual_clip,
                                     duration=shot_duration, chapter_opening=(visual_idx == 1), archive_caption=caption, text_cues=cues,
-                                    illustration_caption=illustration_caption, video_credit=video_credit, limit_bitrate=limit_bitrate)
+                                    illustration_caption=illustration_caption, video_credit=video_credit,
+                                    playback_rate=metadata.get("playback_rate", 1.0), limit_bitrate=limit_bitrate)
             visual_clips.append(visual_clip)
             manifest.append({"part": p_idx, "visual": visual_idx, "query": query,
                              "source": media_path.name, "duration": shot_duration,
                              "media_type": resolved_type, "style_version": VISUAL_STYLE_VERSION,
                              "illustrative": illustrative, "source_label": illustration_caption or video_credit or caption,
-                             **{key: metadata[key] for key in ("provider", "source_url", "license") if key in metadata}})
+                             **({"credit": video_credit} if video_credit else {}),
+                             **{key: metadata[key] for key in ("provider", "source_url", "license", "playback_rate")
+                                if key in metadata}})
             atomic_json(manifest_path, manifest)
         visual_list = work / f"part_{p_idx:02d}_visuals.txt"
         visual_list.write_text("\n".join(f"file '{p.name}'" for p in visual_clips), encoding="utf-8")
@@ -548,6 +554,14 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
     desc = str(data.get("description", f"Drift into deep sleep with {title}.")).strip()
     if sources := data.get("source_links"):
         desc += "\n\nFurther reading\n" + "\n".join(sources)
+    manifest_path = out_mp4.with_suffix(".visuals.json")
+    if manifest_path.is_file():
+        visuals = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if any(visual.get("license") == "CC BY 4.0" for visual in visuals):
+            desc += "\n\nCC BY 4.0 archival footage is excerpted and credited on screen. "
+            desc += "https://creativecommons.org/licenses/by/4.0/"
+            if repository := os.getenv("GITHUB_REPOSITORY"):
+                desc += f"\nSource entries: https://github.com/{repository}/blob/main/queue/media_history/{quote(out_mp4.stem)}.json"
     tags = ", ".join(data.get("tags", ["space documentary", "sleep documentary", "drift beyond"]))
     meta = out_mp4.with_name(f"{out_mp4.stem}_youtube_meta.txt")
     meta.write_text(

@@ -6,12 +6,60 @@ import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
 
+from bs4 import BeautifulSoup
+import requests
+
 from drift_beyond.domain.media_selection import broader_visual_queries
-from drift_beyond.infrastructure import media
+from drift_beyond.infrastructure import footage_archives, media
 from drift_beyond.rendering import sleep
 
 
 class ContextFootageTests(unittest.TestCase):
+    def test_eso_accepts_archival_visuals_with_credit_and_skips_scored_clips(self):
+        listing = BeautifulSoup("""
+          <div class="caption"><a href="/public/videos/scored/">Chariklo animation</a></div>
+          <div class="caption"><a href="/public/videos/silent/">Chariklo animation</a></div>
+        """, "html.parser")
+
+        def detail(asset, audio):
+            return BeautifulSoup(f"""
+              <div class="left-column">Chariklo animation {audio}
+                <div class="credit">ESO/Scientist</div>
+                <a>Usage of ESO images, videos, web texts and music</a>
+              </div>
+              <table><tr><th>Duration:</th><td>40 s</td></tr></table>
+              <a href="https://cdn.eso.org/videos/hd_1080p25_screen/{asset}.mp4">HD</a>
+            """, "html.parser")
+
+        with patch.object(footage_archives, "_page", side_effect=[
+                listing, detail("scored", "Music: example score"), detail("silent", "")]):
+            clips = list(footage_archives._search_astronomy_archive(
+                MagicMock(), "Chariklo", 16, *footage_archives._ASTRONOMY_ARCHIVES[0]))
+        self.assertEqual([clip.download_url.rsplit("/", 1)[1] for clip in clips], ["silent.mp4"])
+        self.assertEqual((clips[0].credit, clips[0].license), ("ESO/Scientist", "CC BY 4.0"))
+
+    def test_unavailable_archive_does_not_block_next_catalog(self):
+        def unavailable(_session):
+            raise requests.Timeout
+            yield
+
+        with patch.object(footage_archives, "_astronomy_videos", return_value=iter(())), \
+                patch.object(footage_archives, "_sdo_videos", side_effect=unavailable), \
+                patch.object(footage_archives, "_soho_videos", return_value=iter(())):
+            result = next(footage_archives.archive_videos(MagicMock(), "solar corona", 16))
+        self.assertEqual(result.provider, "NRL CCOR")
+
+    def test_observation_timelapse_can_fill_a_shot_by_slowing_playback(self):
+        with patch.object(sleep, "get_media_duration", return_value=3.93), \
+                patch.object(sleep, "run_cmd") as run:
+            sleep.create_part_visual_loop("ffmpeg", Path("goes.mp4"), "video", Path("mascot.mov"),
+                                          Path("wm.png"), Path("title.png"), Path("out.mp4"),
+                                          16, playback_rate=0.2)
+        command = run.call_args.args[0]
+        graph = command[command.index("-filter_complex") + 1]
+        self.assertIn("setpts=(PTS-STARTPTS)/0.2,trim=duration=16", graph)
+        self.assertEqual(command[:4], ["ffmpeg", "-y", "-i", "goes.mp4"])
+
     def test_ring_particle_search_expands_to_relevant_context(self):
         queries = broader_visual_queries("ring particle simulation")
         self.assertEqual(queries[0], "ring particle")

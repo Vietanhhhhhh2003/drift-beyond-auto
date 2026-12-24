@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 import requests
 from PIL import Image, ImageDraw
 from drift_beyond.domain.media_selection import is_lunar_documentary_asset, is_earth_moon_query
+from drift_beyond.infrastructure.footage_archives import archive_videos
 
 from drift_beyond.infrastructure.runtime_state import load_string_set, merge_string_set, registry_root
 
@@ -364,6 +365,7 @@ def _download_and_register(
     registry_path: Path,
     record_usage: bool,
     min_bytes: int = 15_000,
+    max_bytes: int | None = None,
 ) -> tuple[Path, str] | None:
     if asset_id in used_ids or f"file:{out_file.name}" in used_ids:
         return None
@@ -373,9 +375,17 @@ def _download_and_register(
             with session.get(url, stream=True, timeout=60) as dl:
                 if dl.status_code != 200:
                     return None
+                if max_bytes is not None:
+                    content_length = dl.headers.get("Content-Length", "")
+                    if content_length.isdecimal() and int(content_length) > max_bytes:
+                        return None
                 with temporary.open("wb") as f:
+                    downloaded = 0
                     for chunk in dl.iter_content(chunk_size=65536):
                         if chunk:
+                            downloaded += len(chunk)
+                            if max_bytes is not None and downloaded > max_bytes:
+                                return None
                             f.write(chunk)
             if temporary.stat().st_size > min_bytes:
                 temporary.replace(out_file)
@@ -508,6 +518,29 @@ def _fetch_noaa_video(
                     return result
         if len(items) < 100:
             break
+    return None
+
+
+def _fetch_additional_archive_video(
+    query: str, media_type: str, cache_dir: Path, used_ids: set[str], registry_path: Path,
+    record_usage: bool, session: requests.Session, *, require_video: bool = True, min_duration: float = 0.0,
+) -> tuple[Path, str] | None:
+    if media_type != "video":
+        return None
+    for clip in archive_videos(session, query, min_duration):
+        asset_id = f"archive_{_slug_hash(f'{clip.provider}:{clip.asset_key}')}"
+        path = cache_dir / f"{asset_id}{clip.suffix}"
+        result = _download_and_register(session, clip.download_url, path, asset_id, "video", used_ids,
+                                         registry_path, record_usage, max_bytes=96 * 1024**2)
+        if result is not None:
+            credit = clip.credit if clip.license != "CC BY 4.0" else f"{clip.credit} / CC BY 4.0 / Excerpt"
+            if clip.playback_rate != 1:
+                credit = f"{credit} / Archive playback at {clip.playback_rate:g}x"
+            _NASA_SELECTED_METADATA[path.name] = {
+                "provider": clip.provider, "title": clip.title, "source_url": clip.source_url,
+                "license": clip.license, "video_credit": credit, "playback_rate": clip.playback_rate,
+            }
+            return result
     return None
 
 
@@ -757,9 +790,10 @@ def _fetch_media_candidate(
     if require_video:
         video_providers = [_fetch_nasa_only, _fetch_nasa_science_video] if nasa_only else (
             [_fetch_pexels_media, _fetch_pixabay_media, _fetch_nasa_only, _fetch_nasa_science_video,
-             _fetch_wikimedia_video, _fetch_noaa_video]
+             _fetch_wikimedia_video, _fetch_noaa_video, _fetch_additional_archive_video]
             if _is_ocean_query(query) else [_fetch_nasa_only, _fetch_pexels_media, _fetch_pixabay_media,
-                                            _fetch_nasa_science_video, _fetch_wikimedia_video]
+                                            _fetch_nasa_science_video, _fetch_wikimedia_video,
+                                            _fetch_additional_archive_video]
         )
         for provider in video_providers:
             result = attempt(provider, query, "video", cache_dir, used_ids, registry_path,
@@ -859,7 +893,8 @@ def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=T
                 except RuntimeError:
                     excluded.add("file:" + path.name)
                     continue
-                if source_duration + 1 / 30 < min_duration:
+                playback_rate = _NASA_SELECTED_METADATA.get(path.name, {}).get("playback_rate", 1.0)
+                if source_duration / playback_rate + 1 / 30 < min_duration:
                     excluded.add("file:" + path.name)
                     continue
             if "fallback" in path.name:
