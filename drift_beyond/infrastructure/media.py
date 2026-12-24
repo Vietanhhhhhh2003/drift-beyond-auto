@@ -699,7 +699,7 @@ def _fetch_pixabay_media(
     registry_path: Path,
     record_usage: bool,
     session: requests.Session,
-    *, require_video: bool = False,
+    *, require_video: bool = False, min_duration: float = 0.0,
 ) -> tuple[Path, str] | None:
     """Optional Pixabay API source (videos & photos) when PIXABAY_API_KEY is set."""
     api_key = _provider_key("PIXABAY_API_KEY")
@@ -716,6 +716,8 @@ def _fetch_pixabay_media(
                 print(f"Pixabay video search failed ({resp.status_code}) for {query!r}")
             if resp.status_code == 200:
                 for hit in resp.json().get("hits", []):
+                    if float(hit.get("duration") or 0) + 1 / 30 < min_duration:
+                        continue
                     pid = f"pixabay_v_{hit.get('id')}"
                     if pid in used_ids:
                         continue
