@@ -83,6 +83,7 @@ def create_part_visual_loop(
     archive_caption: str = "ARCHIVE IMAGE",
     text_cues: list[SentenceCue] | None = None,
     illustration_caption: str | None = None,
+    video_credit: str | None = None,
     limit_bitrate: bool = False,
 ) -> Path:
     """Render forward footage or an uncropped, stationary archive photo."""
@@ -131,8 +132,11 @@ def create_part_visual_loop(
         graph.append("[3:v]nullsink")
     extra_inputs = []
     next_input = 4
-    if resolved_type != "video" or illustration_caption:
-        label = archive_label(out_mp4.with_suffix(".archive.png"), illustration_caption or archive_caption)
+    label_text = illustration_caption or (video_credit if resolved_type == "video" else archive_caption)
+    if illustration_caption and video_credit:
+        label_text = f"{illustration_caption} / {video_credit}"
+    if label_text:
+        label = archive_label(out_mp4.with_suffix(".archive.png"), label_text)
         extra_inputs.extend(["-loop", "1", "-i", str(label)])
         graph.append(f"{current}[{next_input}:v]overlay=0:0[archive]")
         current = "[archive]"
@@ -359,9 +363,9 @@ def _render_scheduled_parts(
     used_media_ids: set[str] = set()
     thumb_bg_frame: Path | None = None
     manifest: list[dict] = []
-    exhausted_queries: set[tuple[str, bool]] = set()
     manifest_path = out_mp4.with_suffix(".visuals.json")
     previous = json.loads(manifest_path.read_text(encoding="utf-8")) if resume and manifest_path.exists() else []
+    used_media_ids.update(f"file:{entry['source']}" for entry in previous)
     previous = {(entry["part"], entry["visual"]): entry for entry in previous}
 
     for p_idx, (ep_title, part_query, ep_voice, use_dur) in enumerate(scheduled, start=1):
@@ -371,8 +375,17 @@ def _render_scheduled_parts(
         overlay_png = create_part_overlay_png(p_idx, total_parts, ep_title, next_title, work / f"part_ov_{p_idx:02d}.png")
         visual_clips: list[Path] = []
         part_media: set[Path] = set()
+        exhausted_queries: set[tuple[str, bool]] = set()
         plan = footage_plan(use_dur, visual_seconds)
         visuals_per_part = len(plan)
+        context_queries = list(dict.fromkeys([
+            *(context_queries_by_part or {}).get(p_idx, []),
+            *broader_visual_queries(part_query),
+        ]))
+        queries = list(dict.fromkeys([part_query, *context_queries]))
+        lunar = is_earth_moon_query(part_query)
+        if lunar:
+            queries.extend(["Apollo Moon", "lunar surface", "Moon geology"])
         for visual_idx, (planned_type, planned_duration) in enumerate(plan, start=1):
             prior = previous.get((p_idx, visual_idx))
             visual_clip = work / f"part_{p_idx:02d}_visual_{visual_idx:02d}.mp4"
@@ -388,14 +401,6 @@ def _render_scheduled_parts(
                     part_media.add((cache_dir / prior["source"]).resolve())
                     print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{visuals_per_part}] Reusing verified render")
                     continue
-            context_queries = list(dict.fromkeys([
-                *(context_queries_by_part or {}).get(p_idx, []),
-                *broader_visual_queries(part_query),
-            ]))
-            queries = list(dict.fromkeys([part_query, *context_queries]))
-            lunar = is_earth_moon_query(part_query)
-            if lunar:
-                queries.extend(["Apollo Moon", "lunar surface", "Moon geology"])
             for query in queries:
                 query_key = (query, require_video)
                 if query_key in exhausted_queries:
@@ -429,6 +434,7 @@ def _render_scheduled_parts(
             metadata = _NASA_SELECTED_METADATA.get(media_path.name, {})
             illustrative = query != part_query and query in context_queries
             illustration_caption = ("ILLUSTRATIVE FOOTAGE / " if require_video else "ILLUSTRATIVE IMAGE / ") + query.upper() if illustrative else None
+            video_credit = metadata.get("video_credit")
             caption = "ARCHIVE IMAGE"
             if metadata.get("provider"):
                 caption = f'{str(metadata["provider"]).upper()}  /  {metadata.get("title", "")}'
@@ -436,12 +442,12 @@ def _render_scheduled_parts(
                 caption = "NASA ARCHIVE  /  " + str(metadata.get("title", metadata.get("nasa_id", "")))
             create_part_visual_loop(ffmpeg_exe, media_path, resolved_type, mascot_mov, wm_png, overlay_png, visual_clip,
                                     duration=shot_duration, chapter_opening=(visual_idx == 1), archive_caption=caption, text_cues=cues,
-                                    illustration_caption=illustration_caption, limit_bitrate=limit_bitrate)
+                                    illustration_caption=illustration_caption, video_credit=video_credit, limit_bitrate=limit_bitrate)
             visual_clips.append(visual_clip)
             manifest.append({"part": p_idx, "visual": visual_idx, "query": query,
                              "source": media_path.name, "duration": shot_duration,
                              "media_type": resolved_type, "style_version": VISUAL_STYLE_VERSION,
-                             "illustrative": illustrative, "source_label": illustration_caption or caption,
+                             "illustrative": illustrative, "source_label": illustration_caption or video_credit or caption,
                              **{key: metadata[key] for key in ("provider", "source_url", "license") if key in metadata}})
             atomic_json(manifest_path, manifest)
         visual_list = work / f"part_{p_idx:02d}_visuals.txt"

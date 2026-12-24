@@ -6,12 +6,15 @@ from __future__ import annotations
 import hashlib
 import os
 import random
+import re
 import threading
 from functools import partial
+from html import unescape
 
 from pathlib import Path
 from collections.abc import Callable
 from typing import Any
+from urllib.parse import urlsplit
 
 import requests
 from PIL import Image, ImageDraw
@@ -25,6 +28,8 @@ _NASA_SELECTED_METADATA: dict[str, dict] = {}
 _MISSING_PROVIDER_KEYS: set[str] = set()
 
 NASA_SEARCH_URL = "https://images-api.nasa.gov/search"
+NASA_SCIENCE_MEDIA_URL = "https://science.nasa.gov/wp-json/wp/v2/media"
+NOAA_VIDEO_SEARCH_URL = "https://data.noaa.gov/onestop/api/search/search/granule"
 WIKIMEDIA_API_URL = "https://commons.wikimedia.org/w/api.php"
 OPENVERSE_API_URL = "https://api.openverse.org/v1/images/"
 
@@ -360,21 +365,149 @@ def _download_and_register(
     record_usage: bool,
     min_bytes: int = 15_000,
 ) -> tuple[Path, str] | None:
-    if f"file:{out_file.name}" in used_ids:
+    if asset_id in used_ids or f"file:{out_file.name}" in used_ids:
         return None
     if not (out_file.is_file() and out_file.stat().st_size > min_bytes):
-        with session.get(url, stream=True, timeout=60) as dl:
-            if dl.status_code != 200:
-                return None
-            with out_file.open("wb") as f:
-                for chunk in dl.iter_content(chunk_size=65536):
-                    if chunk:
-                        f.write(chunk)
+        temporary = out_file.with_suffix(out_file.suffix + ".part")
+        try:
+            with session.get(url, stream=True, timeout=60) as dl:
+                if dl.status_code != 200:
+                    return None
+                with temporary.open("wb") as f:
+                    for chunk in dl.iter_content(chunk_size=65536):
+                        if chunk:
+                            f.write(chunk)
+            if temporary.stat().st_size > min_bytes:
+                temporary.replace(out_file)
+        except requests.RequestException as exc:
+            print(f"Media download failed for {asset_id}: {type(exc).__name__}")
+            return None
+        finally:
+            temporary.unlink(missing_ok=True)
     if out_file.is_file() and out_file.stat().st_size > min_bytes:
         used_ids.add(asset_id)
         if record_usage:
             save_used_nasa_ids(registry_path, used_ids)
         return out_file, resolved_type
+    return None
+
+
+_NASA_SCIENCE_SEARCH: dict[tuple[str, int], list[dict]] = {}
+_NOAA_VIDEO_SEARCH: dict[tuple[str, int], list[dict]] = {}
+
+
+def _fetch_nasa_science_video(
+    query: str, media_type: str, cache_dir: Path, used_ids: set[str], registry_path: Path,
+    record_usage: bool, session: requests.Session, *, require_video: bool = True, min_duration: float = 0.0,
+) -> tuple[Path, str] | None:
+    if media_type != "video":
+        return None
+    for page in range(1, 5):
+        key = (query, page)
+        if key not in _NASA_SCIENCE_SEARCH:
+            try:
+                response = session.get(NASA_SCIENCE_MEDIA_URL, params=dict[str, str | int | float]({
+                    "search": query, "media_type": "video", "per_page": 60, "page": page,
+                    "_fields": "title,description,caption,media_details,source_url,link",
+                }), timeout=15)
+                if response.status_code == 400 and page > 1:
+                    break
+                response.raise_for_status()
+                _NASA_SCIENCE_SEARCH[key] = response.json()
+            except (requests.RequestException, ValueError) as exc:
+                print(f"NASA Science search failed for {query!r}: {type(exc).__name__}")
+                return None
+        items = _NASA_SCIENCE_SEARCH[key]
+        for item in items:
+            url = urlsplit(item.get("source_url", ""))
+            # Restrict to NASA visualization productions and Photojournal clips.
+            asset = re.fullmatch(r"/content/dam/science/(?:cds/svs/a00\d{4}/.+|psd/photojournal/pia/.+)", url.path)
+            extension = Path(url.path).suffix.lower()
+            details = item.get("media_details") or {}
+            width, height = details.get("width") or 0, details.get("height") or 0
+            if (url.scheme != "https" or url.hostname != "assets.science.nasa.gov" or not asset
+                    or extension not in {".mp4", ".webm", ".mov"} or width < max(720, height)
+                    or not 15_000 < (details.get("filesize") or 0) <= 96 * 1024**2
+                    or details.get("cc-file") or details.get("credits")):
+                continue
+            duration = details.get("length_formatted", "")
+            if re.fullmatch(r"(?:\d+:)?\d+:\d+", duration or ""):
+                seconds = sum(int(value) * 60**index for index, value in enumerate(reversed(duration.split(":"))))
+                if seconds + 1 / 30 < min_duration:
+                    continue
+            title = unescape(item.get("title", {}).get("rendered", ""))
+            description = item.get("description", {}).get("rendered", "")
+            caption = item.get("caption", {}).get("rendered", "")
+            if re.search(r"copyright|music|all rights reserved|third.party", f"{title} {description} {caption}", re.I):
+                continue
+            if is_earth_moon_query(query) and not is_lunar_documentary_asset({"title": title, "description": description}):
+                continue
+            # Photojournal publishes multiple encodes of the same entry.
+            production_path = url.path.rsplit("/", 1)[0] if "/photojournal/" in url.path else url.path.rsplit(".", 1)[0]
+            asset_id = f"nasa_science_{_slug_hash(production_path)}"
+            path = cache_dir / f"nasa_science_{_slug_hash(url.path)}{extension}"
+            result = _download_and_register(session, url.geturl(), path, asset_id, "video",
+                                            used_ids, registry_path, record_usage)
+            if result is not None:
+                _NASA_SELECTED_METADATA[path.name] = {
+                    "provider": "NASA Science", "title": title or Path(url.path).stem,
+                    "source_url": item.get("link") or url.geturl(), "license": "Public domain",
+                    "video_credit": "NASA SCIENCE",
+                }
+                return result
+        if len(items) < 60:
+            break
+    return None
+
+
+def _fetch_noaa_video(
+    query: str, media_type: str, cache_dir: Path, used_ids: set[str], registry_path: Path,
+    record_usage: bool, session: requests.Session, *, require_video: bool = True, min_duration: float = 0.0,
+) -> tuple[Path, str] | None:
+    if media_type != "video":
+        return None
+    for offset in range(0, 300, 100):
+        key = (query, offset)
+        if key not in _NOAA_VIDEO_SEARCH:
+            try:
+                response = session.post(NOAA_VIDEO_SEARCH_URL, json={
+                    "queries": [{"type": "queryText", "value": f"Segment AND ({query})"}],
+                    "filters": [{"type": "facet", "name": "projects", "values": ["NOAAOceanExploration"]}],
+                    "page": {"max": 100, "offset": offset}, "facets": False, "summary": False,
+                }, timeout=15)
+                response.raise_for_status()
+                _NOAA_VIDEO_SEARCH[key] = response.json().get("data", [])
+            except (requests.RequestException, ValueError) as exc:
+                print(f"NOAA Ocean Exploration search failed for {query!r}: {type(exc).__name__}")
+                return None
+        items = _NOAA_VIDEO_SEARCH[key]
+        for item in items:
+            data = item.get("attributes") or {}
+            title = data.get("title") or ""
+            duration = re.search(r" for (\d+) seconds\b", title)
+            if (not title.startswith("Video segment from") or "NOAAOceanExploration" not in data.get("gcmdProjects", [])
+                    or not duration or not min_duration - 1 / 30 <= int(duration[1]) <= 480):
+                continue
+            for link in data.get("links", []):
+                url = urlsplit(link.get("linkUrl", ""))
+                if (url.scheme != "https" or url.hostname not in {"data.nodc.noaa.gov", "www.ncei.noaa.gov"}
+                        or not url.path.lower().endswith(".mp4")):
+                    continue
+                asset_id = f"noaa_{_slug_hash(url.path)}"
+                path = cache_dir / f"{asset_id}.mp4"
+                result = _download_and_register(session, url.geturl(), path, asset_id, "video",
+                                                used_ids, registry_path, record_usage)
+                if result is not None:
+                    _NASA_SELECTED_METADATA[path.name] = {
+                        "provider": "NOAA Ocean Exploration", "title": title,
+                        "source_url": f"https://data.noaa.gov/onestop/collections/details/{data['internalParentIdentifier']}"
+                        if data.get("internalParentIdentifier") else url.geturl(),
+                        "license": "Public domain",
+                        "video_credit": "NOAA OCEAN EXPLORATION",
+                    }
+                    return result
+        if len(items) < 100:
+            break
     return None
 
 
@@ -603,7 +736,7 @@ def _fetch_media_candidate(
 ) -> tuple[Path, str]:
     """
     Download a Public Domain / CC video or image matching `query`, skipping any asset ID in `used_ids`.
-    Combines NASA Images API, Wikimedia Commons, Openverse, and optional Pexels/Pixabay keys.
+    Combines NASA, NOAA, Wikimedia Commons, Openverse and optional Pexels/Pixabay keys.
     Returns (local_path, resolved_media_type) where resolved_media_type is 'video' or 'image'.
     """
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -622,14 +755,16 @@ def _fetch_media_candidate(
         return result
 
     if require_video:
-        video_providers = [_fetch_nasa_only] if nasa_only else (
-            [_fetch_pexels_media, _fetch_pixabay_media, _fetch_nasa_only, _fetch_wikimedia_video]
-            if _is_ocean_query(query) else [_fetch_nasa_only, _fetch_pexels_media, _fetch_pixabay_media, _fetch_wikimedia_video]
+        video_providers = [_fetch_nasa_only, _fetch_nasa_science_video] if nasa_only else (
+            [_fetch_pexels_media, _fetch_pixabay_media, _fetch_nasa_only, _fetch_nasa_science_video,
+             _fetch_wikimedia_video, _fetch_noaa_video]
+            if _is_ocean_query(query) else [_fetch_nasa_only, _fetch_pexels_media, _fetch_pixabay_media,
+                                            _fetch_nasa_science_video, _fetch_wikimedia_video]
         )
         for provider in video_providers:
             result = attempt(provider, query, "video", cache_dir, used_ids, registry_path,
                               record_usage, session, require_video=True,
-                              **({"min_duration": min_duration} if provider in (_fetch_pexels_media, _fetch_wikimedia_video) else {}))
+                              **({"min_duration": min_duration} if provider is not _fetch_nasa_only else {}))
             if result is not None and result[1] == "video":
                 return result
         raise RuntimeError(f"No unused video footage for {query!r}; photo substitution is disabled")

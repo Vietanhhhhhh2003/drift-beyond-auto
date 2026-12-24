@@ -6,11 +6,70 @@ import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
 
+from drift_beyond.domain.media_selection import broader_visual_queries
 from drift_beyond.infrastructure import media
 from drift_beyond.rendering import sleep
 
 
 class ContextFootageTests(unittest.TestCase):
+    def test_ring_particle_search_expands_to_relevant_context(self):
+        queries = broader_visual_queries("ring particle simulation")
+        self.assertEqual(queries[0], "ring particle")
+        self.assertIn("Saturn rings", queries)
+        self.assertIn("Uranus rings", queries)
+
+    def test_nasa_science_skips_short_photojournal_clips_and_duplicate_encodes(self):
+        session = MagicMock()
+        base = "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia"
+        items = [
+            {"source_url": f"{base}/{asset}/clip.{extension}", "title": {"rendered": asset},
+             "media_details": {"width": 1280, "height": 720, "filesize": 900_000, "length_formatted": duration}}
+            for asset, extension, duration in [
+                ("pia1", "mp4", "00:15"), ("pia2", "mov", "00:24"),
+                ("pia2", "mp4", "00:24"), ("pia3", "mp4", "00:28"),
+            ]
+        ]
+        session.get.return_value.json.return_value = items
+        session.get.return_value.status_code = 200
+        with tempfile.TemporaryDirectory() as folder, patch.dict(media._NASA_SCIENCE_SEARCH, {}, clear=True), \
+                patch.dict(media._NASA_SELECTED_METADATA, {}, clear=True):
+            root = Path(folder)
+            used: set[str] = set()
+
+            def download(_session, _url, path, asset_id, kind, used_ids, *_):
+                if asset_id in used_ids:
+                    return None
+                used_ids.add(asset_id)
+                return path, kind
+
+            with patch.object(media, "_download_and_register", side_effect=download):
+                for expected in ("pia2", "pia3"):
+                    result = media._fetch_nasa_science_video("Saturn rings", "video", root, used,
+                                                           root / "ids.json", False, session, min_duration=16)
+                    self.assertEqual(result[1], "video")
+                    self.assertEqual(media._NASA_SELECTED_METADATA[result[0].name]["title"], expected)
+            session.get.assert_called_once()
+
+    def test_noaa_uses_raw_project_segments_and_records_credit(self):
+        session = MagicMock()
+        session.post.return_value.json.return_value = {"data": [
+            {"attributes": {"title": "Video highlight from a dive for 40 seconds"}},
+            {"attributes": {"title": "Video segment from DIVE01 for 40 seconds",
+                            "gcmdProjects": ["NOAAOceanExploration"], "links": [
+                                {"linkUrl": "https://data.nodc.noaa.gov/oer/video/dive.mp4"},
+                            ]}},
+        ]}
+        with tempfile.TemporaryDirectory() as folder, patch.dict(media._NOAA_VIDEO_SEARCH, {}, clear=True), \
+                patch.dict(media._NASA_SELECTED_METADATA, {}, clear=True):
+            root = Path(folder)
+            with patch.object(media, "_download_and_register", return_value=(root / "dive.mp4", "video")) as download:
+                result = media._fetch_noaa_video("hydrothermal vent", "video", root, set(),
+                                                 root / "ids.json", False, session, min_duration=16)
+                self.assertEqual(result, download.return_value)
+                download.assert_called_once()
+            self.assertEqual(media._NASA_SELECTED_METADATA[download.call_args.args[2].name]["video_credit"],
+                             "NOAA OCEAN EXPLORATION")
+
     def test_commons_skips_short_or_non_public_domain_videos(self):
         session = MagicMock()
         pages = {}

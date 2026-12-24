@@ -2,14 +2,35 @@
 import re
 
 
+_CONTEXT_QUERIES = (
+    (r'\b(?:chariklo|haumea|rings?|shepherd moons?)\b',
+     ('planetary rings', 'Saturn rings', 'Cassini Saturn', 'Uranus rings', 'ringed planet',
+      'Saturn moons', 'Voyager Saturn', 'outer solar system', 'solar system')),
+    (r'\b(?:occultation|light curves?|photometr\w*|astrometr\w*|observator\w*|telescop\w*)\b',
+     ('astronomical observatory', 'optical telescope', 'telescope night sky', 'star field')),
+    (r'\b(?:asteroids?|yarkovsky|bennu|osiris[ -]?rex|centaur|minor planet|kuiper belt|comets?)\b',
+     ('asteroid', 'Bennu', 'OSIRIS REx', 'asteroid belt', 'solar system')),
+    (r'\b(?:nebula\w*|galax\w*|black holes?|quasars?|pulsars?|stellar|stars?)\b',
+     ('Hubble deep field', 'Milky Way', 'star field')),
+    (r'\b(?:deep sea|ocean|seafloor|seabed|hydrothermal|trenches?|corals?|marine|underwater|abyss\w*)\b',
+     ('deep sea', 'seafloor', 'ocean exploration', 'underwater')),
+)
+
+
 def broader_visual_queries(query: str) -> list[str]:
     """Search related context after a specialist phrase runs out of sources."""
-    simplified = re.sub(r'\b(NASA|NOAA|animation|animations|footage|tracking)\b', '', query, flags=re.I)
+    simplified = re.sub(r'\b(NASA|NOAA|animations?|footage|tracking|simulations?|illustrations?|visualizations?)\b',
+                        '', query, flags=re.I)
     simplified = ' '.join(simplified.split())
-    queries = [simplified] if simplified and simplified.casefold() != query.casefold() else []
-    if re.search(r'asteroid|yarkovsky|bennu|osiris[ -]?rex', query, re.I):
-        queries.extend(['asteroid', 'Bennu', 'OSIRIS REx', 'asteroid belt', 'solar system'])
-    return list(dict.fromkeys(q for q in queries if q.casefold() != query.casefold()))
+    queries = [simplified] if simplified else []
+    for pattern, context in _CONTEXT_QUERIES:
+        if re.search(pattern, query, re.I):
+            queries.extend(context)
+    unique: dict[str, str] = {}
+    for candidate in queries:
+        if candidate.casefold() != query.casefold():
+            unique.setdefault(candidate.casefold(), candidate)
+    return list(unique.values())
 
 
 def is_earth_moon_query(query: str) -> bool:
