@@ -251,8 +251,20 @@ def _fetch_wikimedia_video(
             pages = sorted(payload.get("query", {}).get("pages", {}).values(), key=lambda page: page.get("index", 0))
             for page in pages:
                 wiki_id = f"wiki_{page['pageid']}"
-                info: dict[str, Any] = next(iter(page.get("imageinfo", [])), {})
-                license_name = info.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "")
+                records = page.get("imageinfo")
+                if not isinstance(records, list) or not records or not isinstance(records[0], dict):
+                    continue
+                info = records[0]
+                # Commons may serialize empty metadata as [] instead of an object.
+                metadata = info.get("extmetadata")
+                if not isinstance(metadata, dict):
+                    continue
+                license_field = metadata.get("LicenseShortName")
+                if not isinstance(license_field, dict):
+                    continue
+                license_name = license_field.get("value")
+                if not isinstance(license_name, str):
+                    continue
                 extension = {"video/webm": ".webm", "video/ogg": ".ogv", "application/ogg": ".ogv",
                              "video/mp4": ".mp4"}.get(info.get("mime", ""))
                 if (wiki_id in used_ids or license_name.lower() not in {"public domain", "cc0"}
