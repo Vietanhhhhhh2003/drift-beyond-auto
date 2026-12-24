@@ -4,7 +4,15 @@
   "fingerprint": "fa6035412984f2bf1d985c96d79925e3aa8ad64252714b17ca1eb77ca0aca980",
   "completed": false,
   "slots": {
-    "long": {},
+    "long": {
+      "rendered_files": {
+        "long_20261224_chariklo_the_rings_revealed_by_missing_light.mp4": "24f4b56e8d8f8259d72ce5f593ddd86e9da957dbb4b0c1815f4c333a6d626f54",
+        "long_20261224_chariklo_the_rings_revealed_by_missing_light_youtube_meta.txt": "939def7a0b574e436c8a2286007df24262a870b35e929254d8fc805970556f7d",
+        "long_20261224_chariklo_the_rings_revealed_by_missing_light_thumbnail.jpg": "9e5db082e778e971579eb5824cbd8c48ad84e91eef35b1b8a698d4c62e615437"
+      },
+      "render_version": "9a0017fe80ba4db7f41c2a5bfc39c094bdc06399dc2562d15c4e06d7a7b5e842",
+      "phase": "rendered"
+    },
     "short_1": {},
     "short_2": {},
     "short_3": {},
