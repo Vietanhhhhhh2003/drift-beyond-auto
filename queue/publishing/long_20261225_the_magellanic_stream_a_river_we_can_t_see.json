@@ -28,7 +28,15 @@
       "started_at": "2026-12-25T10:20:15.935796+00:00",
       "video_id": "8jPKGWAQSRg"
     },
-    "short_2": {},
+    "short_2": {
+      "rendered_files": {
+        "long_20261225_the_magellanic_stream_a_river_we_can_t_see_short_02.mp4": "9cd90f5f4ae84a2a68c655cb01559b3e510a7a96fcae277cde9f45e5badf55c5",
+        "long_20261225_the_magellanic_stream_a_river_we_can_t_see_short_02.srt": "cd0ccbf2877ba8b7fa5cd7ff4c19e51350efa6c0b92cbf60d8e59c903a210912",
+        "long_20261225_the_magellanic_stream_a_river_we_can_t_see_short_02_youtube_meta.txt": "b89b8489380f33501b4cf0a7620c4b7eb37338c0f5520a1b624031dad130109c"
+      },
+      "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
+      "phase": "rendered"
+    },
     "short_3": {},
     "short_4": {}
   },
