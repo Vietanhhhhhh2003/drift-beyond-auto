@@ -243,11 +243,13 @@ class ContextFootageTests(unittest.TestCase):
                 patch.object(sleep, 'run_cmd') as run:
             sleep.create_part_visual_loop('ffmpeg', Path('stars.mp4'), 'video', Path('mascot.mov'),
                 Path('wm.png'), Path('title.png'), Path('out.mp4'), 16,
-                illustration_caption='ILLUSTRATIVE FOOTAGE / STARRY NIGHT SKY')
+                chapter_opening=False, illustration_caption='ILLUSTRATIVE FOOTAGE / STARRY NIGHT SKY')
         self.assertEqual(label.call_args.args[1], 'ILLUSTRATIVE FOOTAGE / STARRY NIGHT SKY')
         command = run.call_args.args[0]
         self.assertIn('label.png', command)
         self.assertEqual(command[:4], ['ffmpeg', '-y', '-i', 'stars.mp4'])
+        self.assertNotIn('mascot.mov', command)
+        self.assertNotIn('title.png', command)
         self.assertNotIn('zoompan', command[command.index('-filter_complex') + 1])
 
     def test_shorter_unused_footage_preserves_the_video_shots(self):

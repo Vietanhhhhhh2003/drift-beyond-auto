@@ -97,6 +97,7 @@ def create_part_visual_loop(
         bg_chain = (
             f"[0:v]setpts=(PTS-STARTPTS)/{playback_rate:g},trim=duration={duration},"
             f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={FPS},"
+            f"tpad=stop_mode=clone:stop=2,trim=duration={duration},"
             "eq=brightness=-0.08:contrast=1.0:saturation=0.95[bg]"
         )
         input_args = ["-i", str(media_path)]
@@ -115,33 +116,32 @@ def create_part_visual_loop(
     title_fade = max(fade, title_end - 0.5)
     graph = [bg_chain]
     current = "[bg]"
+    overlay_inputs = ["-loop", "1", "-i", str(wm_png)]
     if chapter_opening:
+        overlay_inputs.extend(["-stream_loop", "-1", "-i", str(mascot_mov),
+                               "-loop", "1", "-i", str(overlay_png)])
         graph.extend([
-            f"[1:v]fps={FPS},scale=100:-1,colorchannelmixer=aa=0.45,fade=t=in:d=0.5:alpha=1,fade=t=out:st={title_fade:.4f}:d=0.5:alpha=1[mas]",
-            f"{current}[mas]overlay=W-w-22:H-h-20:enable='lt(t,{title_end:.4f})'[vmas]",
+            f"[2:v]fps={FPS},scale=100:-1,colorchannelmixer=aa=0.45,fade=t=in:d=0.5:alpha=1,fade=t=out:st={title_fade:.4f}:d=0.5:alpha=1[mas]",
+            f"{current}[mas]overlay=W-w-22:H-h-20:shortest=1:enable='lt(t,{title_end:.4f})'[vmas]",
         ])
         current = "[vmas]"
-    else:
-        graph.append("[1:v]nullsink")
-    graph.append(f"{current}[2:v]overlay=0:0[vwm]")
+    graph.append(f"{current}[1:v]overlay=0:0:shortest=1[vwm]")
     current = "[vwm]"
     if chapter_opening:
         graph.extend([
             f"[3:v]format=rgba,fade=t=in:d=0.5:alpha=1,fade=t=out:st={title_fade:.4f}:d=0.5:alpha=1[title]",
-            f"{current}[title]overlay=x=0:y='6*(1-min(t/0.6,1))':enable='lt(t,{title_end:.4f})'[vt]",
+            f"{current}[title]overlay=x=0:y='6*(1-min(t/0.6,1))':shortest=1:enable='lt(t,{title_end:.4f})'[vt]",
         ])
         current = "[vt]"
-    else:
-        graph.append("[3:v]nullsink")
     extra_inputs = []
-    next_input = 4
+    next_input = 4 if chapter_opening else 2
     label_text = illustration_caption or (video_credit if resolved_type == "video" else archive_caption)
     if illustration_caption and video_credit:
         label_text = f"{video_credit} / {illustration_caption}"
     if label_text:
         label = archive_label(out_mp4.with_suffix(".archive.png"), label_text)
         extra_inputs.extend(["-loop", "1", "-i", str(label)])
-        graph.append(f"{current}[{next_input}:v]overlay=0:0[archive]")
+        graph.append(f"{current}[{next_input}:v]overlay=0:0:shortest=1[archive]")
         current = "[archive]"
         next_input += 1
     for index, cue in enumerate(text_cues or []):
@@ -152,7 +152,7 @@ def create_part_visual_loop(
         extra_inputs.extend(["-loop", "1", "-i", str(png)])
         graph.extend([
             f"[{next_input}:v]format=rgba,fade=t=in:st={start:.4f}:d=0.4:alpha=1,fade=t=out:st={max(start,end-0.4):.4f}:d=0.4:alpha=1[cue{index}]",
-            f"{current}[cue{index}]overlay=x=0:y='4*(1-min(max((t-{start:.4f})/0.5,0),1))':enable='between(t,{start:.4f},{end:.4f})'[vc{index}]",
+            f"{current}[cue{index}]overlay=x=0:y='4*(1-min(max((t-{start:.4f})/0.5,0),1))':shortest=1:enable='between(t,{start:.4f},{end:.4f})'[vc{index}]",
         ])
         current = f"[vc{index}]"
         next_input += 1
@@ -160,9 +160,7 @@ def create_part_visual_loop(
     run_cmd([
         ffmpeg_exe, "-y",
         *input_args,
-        "-stream_loop", "-1", "-i", str(mascot_mov),
-        "-loop", "1", "-i", str(wm_png),
-        "-loop", "1", "-i", str(overlay_png),
+        *overlay_inputs,
         *extra_inputs,
         "-filter_complex",
         ";".join(graph),
