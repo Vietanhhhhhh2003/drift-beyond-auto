@@ -21,6 +21,9 @@ on:
       companion_recipe:
         description: 'Optional companion_episodes recipe for two extra Shorts on an already published video'
         type: string
+      render_checkpoint:
+        description: 'Optional render-v3 cache key from an earlier run of the same episode'
+        type: string
 
 concurrency:
   group: daily-youtube-publish
@@ -118,6 +121,7 @@ jobs:
             !work/**/*.tmp.mp4
           key: render-v3-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/footage_archives.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
+            ${{ inputs.render_checkpoint }}
             render-v3-${{ runner.os }}-${{ hashFiles('drift_beyond/rendering/**/*.py', 'drift_beyond/domain/**/*.py', 'drift_beyond/infrastructure/media.py', 'drift_beyond/infrastructure/footage_archives.py', 'drift_beyond/infrastructure/ffmpeg.py', 'drift_beyond/infrastructure/speech.py', 'drift_beyond/infrastructure/content_history.py', 'drift_beyond/infrastructure/queue.py', 'requirements*') }}-
 
       - name: Restore checkpoints from the previous cache layout
@@ -129,7 +133,6 @@ jobs:
             work/
           key: render-${{ runner.os }}-legacy-${{ github.run_id }}
           restore-keys: |
-            render-v3-${{ runner.os }}-
             render-v2-${{ runner.os }}-
             render-${{ runner.os }}-
 
