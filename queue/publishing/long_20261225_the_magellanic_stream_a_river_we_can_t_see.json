@@ -4,7 +4,15 @@
   "fingerprint": "6b7bbfa5a59c3238954e51b5a6ba06698290ec1d559f966cb7953e33e529632d",
   "completed": false,
   "slots": {
-    "long": {},
+    "long": {
+      "rendered_files": {
+        "long_20261225_the_magellanic_stream_a_river_we_can_t_see.mp4": "b5fb91af3d12e226235bf2f1fc5943c752f037c10d6ff252515d349285853de1",
+        "long_20261225_the_magellanic_stream_a_river_we_can_t_see_youtube_meta.txt": "f32a3cb9f5f06e2b5e4d6c8be02b4fd2e8eae269be2fa92cb686fbf7b830b7df",
+        "long_20261225_the_magellanic_stream_a_river_we_can_t_see_thumbnail.jpg": "b24d887073469b3f88cc8c0f78469c6a728a6b6fce44bdf276007684217f56ab"
+      },
+      "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
+      "phase": "rendered"
+    },
     "short_1": {},
     "short_2": {},
     "short_3": {},
