@@ -2,7 +2,7 @@
   "version": 1,
   "episode": "long_20261225_the_magellanic_stream_a_river_we_can_t_see.json",
   "fingerprint": "6b7bbfa5a59c3238954e51b5a6ba06698290ec1d559f966cb7953e33e529632d",
-  "completed": false,
+  "completed": true,
   "slots": {
     "long": {
       "rendered_files": {
