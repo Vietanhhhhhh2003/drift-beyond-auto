@@ -15,7 +15,9 @@ _CONTEXT_QUERIES = (
     (r'\b(?:asteroids?|yarkovsky|bennu|osiris[ -]?rex|centaur|minor planet|kuiper belt|comets?)\b',
      ('asteroid', 'Bennu', 'OSIRIS REx', 'asteroid belt', 'solar system')),
     (r'\b(?:nebula\w*|galax\w*|black holes?|quasars?|pulsars?|stellar|stars?)\b',
-     ('Hubble deep field', 'Milky Way', 'star field')),
+     ('Hubble deep field', 'Milky Way', 'star field', 'galaxy', 'spiral galaxy',
+      'galaxy merger', 'Andromeda galaxy', 'galaxy cluster', 'star formation',
+      'nebula', 'Hubble', 'James Webb Space Telescope')),
     (r'\b(?:deep sea|ocean|seafloor|seabed|hydrothermal|trenches?|corals?|marine|underwater|abyss\w*)\b',
      ('deep sea', 'seafloor', 'ocean exploration', 'underwater')),
 )

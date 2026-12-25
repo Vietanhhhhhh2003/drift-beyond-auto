@@ -250,6 +250,61 @@ class ContextFootageTests(unittest.TestCase):
         self.assertEqual(command[:4], ['ffmpeg', '-y', '-i', 'stars.mp4'])
         self.assertNotIn('zoompan', command[command.index('-filter_complex') + 1])
 
+    def test_shorter_unused_footage_preserves_the_video_shots(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            selected = []
+
+            def fetch(query, kind, *args, **kwargs):
+                if kwargs["min_duration"] > 10:
+                    raise RuntimeError("No unused footage of requested length")
+                path = root / f"archive_{len(selected)}"
+                selected.append(path)
+                return path, kind
+
+            with (
+                patch.object(sleep, "PROJECT_ROOT", root),
+                patch.object(sleep, "ensure_space_mascot"),
+                patch.object(sleep, "create_watermark_png"),
+                patch.object(sleep, "generate_space_ambient"),
+                patch.object(sleep, "create_part_overlay_png"),
+                patch.object(sleep, "fetch_nasa_media", side_effect=fetch),
+                patch.object(sleep, "get_media_duration", return_value=10),
+                patch.object(sleep, "create_part_visual_loop") as render,
+                patch.object(sleep, "run_cmd"),
+            ):
+                sleep._render_scheduled_parts("ffmpeg", [("Star", "galaxy", root / "voice.mp3", 60)],
+                                              root, root, root / "out.mp4")
+            entries = json.loads((root / "out.visuals.json").read_text())
+            self.assertEqual([entry["media_type"] for entry in entries], ["video"] * 4 + ["image"])
+            self.assertEqual(len({entry["source"] for entry in entries}), 5)
+            for call in render.call_args_list[:4]:
+                self.assertAlmostEqual(call.kwargs["playback_rate"], 10 / 12)
+                self.assertEqual(call.kwargs["video_credit"], "Playback at 0.83x")
+
+    def test_rejected_short_clip_is_not_reserved_globally(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            candidates = iter(("short", "long"))
+
+            def fetch(query, kind, cache_dir, excluded, *args, **kwargs):
+                name = next(candidates)
+                excluded.add(name)
+                path = root / f"{name}.mp4"
+                path.write_bytes(name.encode())
+                return path, kind
+
+            with (
+                patch.object(media, "_fetch_media_candidate", side_effect=fetch),
+                patch("drift_beyond.infrastructure.ffmpeg.get_media_duration", side_effect=[6, 30]),
+            ):
+                path, _ = media.fetch_nasa_media("galaxy", "video", root, require_video=True, min_duration=16)
+            self.assertEqual(path.name, "long.mp4")
+            reserved = media.load_used_nasa_ids(root / "used_nasa_ids.json")
+            self.assertIn("long", reserved)
+            self.assertNotIn("short", reserved)
+            self.assertNotIn("file:short.mp4", reserved)
+
 
     def test_interrupted_download_never_becomes_a_cached_asset(self):
         def interrupted(**kwargs):

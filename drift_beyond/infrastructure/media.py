@@ -8,6 +8,7 @@ import os
 import random
 import re
 import threading
+from time import monotonic
 from functools import partial
 from html import unescape
 
@@ -210,6 +211,7 @@ def _fetch_wikimedia_media(
 
 
 _COMMONS_VIDEO_SEARCH: dict[tuple[str, int], dict] = {}
+_COMMONS_VIDEO_RETRY_AT = 0.0
 
 
 def _fetch_wikimedia_video(
@@ -225,6 +227,7 @@ def _fetch_wikimedia_video(
     min_duration: float = 0.0,
 ) -> tuple[Path, str] | None:
     """Look for original video files marked public domain or CC0 on Commons."""
+    global _COMMONS_VIDEO_RETRY_AT
     if media_type != "video":
         return None
     offset = 0
@@ -232,6 +235,8 @@ def _fetch_wikimedia_video(
         for _ in range(4):
             key = (query, offset)
             if key not in _COMMONS_VIDEO_SEARCH:
+                if monotonic() < _COMMONS_VIDEO_RETRY_AT:
+                    return None
                 response = session.get(
                     WIKIMEDIA_API_URL,
                     params=dict[str, str | int | float]({"action": "query", "generator": "search", "gsrsearch": f"{query} filetype:video",
@@ -244,6 +249,8 @@ def _fetch_wikimedia_video(
                 response.raise_for_status()
                 payload = response.json()
                 if error := payload.get("error"):
+                    if error.get("code") in {"cirrussearch-too-busy-error", "maxlag", "ratelimited"}:
+                        _COMMONS_VIDEO_RETRY_AT = monotonic() + 90
                     print(f"Commons video search error {error.get('code')} for {query!r}")
                     return None
                 _COMMONS_VIDEO_SEARCH[key] = payload
@@ -871,6 +878,7 @@ def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=T
         if used_ids is not None:
             excluded.update(used_ids)
         for _ in range(40):
+            before_candidate = excluded.copy()
             if require_video:
                 path, kind = _fetch_media_candidate(query, "video", cache_dir, excluded, False,
                                                    nasa_only=nasa_only, require_video=True, min_duration=min_duration)
@@ -908,12 +916,12 @@ def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=T
             if signature and similar_image(signature, excluded):
                 excluded.add("file:" + path.name)
                 continue
-            excluded.update((digest, "file:" + path.name))
+            selected = (excluded - before_candidate) | {digest, "file:" + path.name}
             if signature:
-                excluded.add(signature)
+                selected.add(signature)
             if used_ids is not None:
-                used_ids.update(excluded)
+                used_ids.update(selected)
             if record_usage:
-                save_used_nasa_ids(registry, excluded)
+                save_used_nasa_ids(registry, selected)
             return path, kind
         raise RuntimeError(f"Media providers returned duplicate content for {query!r}")

@@ -378,7 +378,7 @@ def _render_scheduled_parts(
         overlay_png = create_part_overlay_png(p_idx, total_parts, ep_title, next_title, work / f"part_ov_{p_idx:02d}.png")
         visual_clips: list[Path] = []
         part_media: set[Path] = set()
-        exhausted_queries: set[tuple[str, bool]] = set()
+        exhausted_queries: set[tuple[str, str, float]] = set()
         plan = footage_plan(use_dur, visual_seconds)
         visuals_per_part = len(plan)
         context_queries = list(dict.fromkeys([
@@ -404,8 +404,10 @@ def _render_scheduled_parts(
                     part_media.add((cache_dir / prior["source"]).resolve())
                     print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{visuals_per_part}] Reusing verified render")
                     continue
-            for query in queries:
-                query_key = (query, require_video)
+            # Preserve the footage ratio when only shorter, unused archive clips remain.
+            rates = (1.0, 0.75) if require_video else (1.0,)
+            for playback_factor, query in ((rate, query) for rate in rates for query in queries):
+                query_key = (query, planned_type, playback_factor)
                 if query_key in exhausted_queries:
                     continue
                 try:
@@ -414,7 +416,7 @@ def _render_scheduled_parts(
                         used_ids=used_media_ids, record_usage=True, strict=True,
                         nasa_only=lunar,
                         require_video=require_video,
-                        min_duration=shot_duration if require_video else 0.0,
+                        min_duration=shot_duration * playback_factor if require_video else 0.0,
                     )
                     if resolved_type != planned_type:
                         raise RuntimeError(f"Expected {planned_type}, received {resolved_type}")
@@ -438,6 +440,13 @@ def _render_scheduled_parts(
             illustrative = query != part_query and query in context_queries
             illustration_caption = ("ILLUSTRATIVE FOOTAGE / " if require_video else "ILLUSTRATIVE IMAGE / ") + query.upper() if illustrative else None
             video_credit = metadata.get("video_credit")
+            playback_rate = metadata.get("playback_rate", 1.0)
+            if playback_factor < 1.0:
+                duration = get_media_duration(ffmpeg_exe, media_path) / playback_rate
+                playback_rate *= min(1.0, duration / shot_duration)
+                if playback_rate < metadata.get("playback_rate", 1.0):
+                    rate_label = f"Playback at {playback_rate:.2f}x"
+                    video_credit = f"{video_credit} / {rate_label}" if video_credit else rate_label
             caption = "ARCHIVE IMAGE"
             if metadata.get("provider"):
                 caption = f'{str(metadata["provider"]).upper()}  /  {metadata.get("title", "")}'
@@ -446,15 +455,15 @@ def _render_scheduled_parts(
             create_part_visual_loop(ffmpeg_exe, media_path, resolved_type, mascot_mov, wm_png, overlay_png, visual_clip,
                                     duration=shot_duration, chapter_opening=(visual_idx == 1), archive_caption=caption, text_cues=cues,
                                     illustration_caption=illustration_caption, video_credit=video_credit,
-                                    playback_rate=metadata.get("playback_rate", 1.0), limit_bitrate=limit_bitrate)
+                                    playback_rate=playback_rate, limit_bitrate=limit_bitrate)
             visual_clips.append(visual_clip)
             manifest.append({"part": p_idx, "visual": visual_idx, "query": query,
                              "source": media_path.name, "duration": shot_duration,
                              "media_type": resolved_type, "style_version": VISUAL_STYLE_VERSION,
                              "illustrative": illustrative, "source_label": illustration_caption or video_credit or caption,
                              **({"credit": video_credit} if video_credit else {}),
-                             **{key: metadata[key] for key in ("provider", "source_url", "license", "playback_rate")
-                                if key in metadata}})
+                             **{key: metadata[key] for key in ("provider", "source_url", "license") if key in metadata},
+                             **({"playback_rate": playback_rate} if playback_rate != 1.0 else {})})
             atomic_json(manifest_path, manifest)
         visual_list = work / f"part_{p_idx:02d}_visuals.txt"
         visual_list.write_text("\n".join(f"file '{p.name}'" for p in visual_clips), encoding="utf-8")
