@@ -3,6 +3,10 @@ import re
 
 
 _CONTEXT_QUERIES = (
+    (r'\b(?:magellanic|lmc|smc)\b',
+     ('Large Magellanic Cloud', 'Small Magellanic Cloud', 'Magellanic Stream', 'Tarantula Nebula',
+      'dwarf galaxy', 'satellite galaxies', 'interacting galaxies', 'galaxy simulation',
+      'galaxy', 'Milky Way', 'Hubble deep field', 'star field')),
     (r'\b(?:chariklo|haumea|rings?|shepherd moons?)\b',
      ('ring system', 'planetary rings', 'Saturn rings', 'Cassini Saturn', 'Uranus rings', 'ringed planet',
       'Saturn moons', 'Voyager Saturn', 'outer solar system', 'solar system')),
