@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "episode": "long_20261227_how_astronomers_find_planets_without_suns.json",
+  "fingerprint": "5cf569985bda1bc56a1de207beff8bdcf7ab11ad8776b9d1fc8e269991d8eab1",
+  "completed": false,
+  "slots": {
+    "long": {},
+    "short_1": {},
+    "short_2": {},
+    "short_3": {},
+    "short_4": {}
+  },
+  "config": {
+    "privacy": "public"
+  }
+}
