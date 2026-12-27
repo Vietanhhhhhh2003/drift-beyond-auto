@@ -1,0 +1,43 @@
+﻿name: The Last Light January script generation
+
+on:
+  push:
+    branches: [codex/the-last-light-jan-2027]
+
+permissions:
+  contents: read
+
+jobs:
+  narration:
+    if: github.repository == 'Vietanhhhhhh2003/drift-beyond-auto'
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests 'pydantic>=2,<3'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            generated
+            generation-checkpoints
+          key: the-last-light-202701-${{ matrix.shard }}-${{ github.run_attempt }}
+          restore-keys: the-last-light-202701-${{ matrix.shard }}-
+      - name: Write staged narration scripts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -u generate_last_light.py --shard ${{ matrix.shard }} --shards 6
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: the-last-light-scripts-${{ matrix.shard }}
+          path: generated/*.json
+          if-no-files-found: ignore
+          retention-days: 7
