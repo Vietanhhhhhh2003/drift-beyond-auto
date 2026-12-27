@@ -4,7 +4,15 @@
   "fingerprint": "5cf569985bda1bc56a1de207beff8bdcf7ab11ad8776b9d1fc8e269991d8eab1",
   "completed": false,
   "slots": {
-    "long": {},
+    "long": {
+      "rendered_files": {
+        "long_20261227_how_astronomers_find_planets_without_suns.mp4": "2cb19bec663f7e96c905fcaafe480d4b09a324cb1c6531d1fe4bf8ff71fc335b",
+        "long_20261227_how_astronomers_find_planets_without_suns_youtube_meta.txt": "e9d5f65d71cb3835c361a044bffc1c9e8919f2e7518c276e31f1ed1878c46241",
+        "long_20261227_how_astronomers_find_planets_without_suns_thumbnail.jpg": "a77cb901dc4a003b0d7289ddbaa54516567ccdd9eb2d2bf6ed887a23e54155d9"
+      },
+      "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
+      "phase": "rendered"
+    },
     "short_1": {},
     "short_2": {},
     "short_3": {},
