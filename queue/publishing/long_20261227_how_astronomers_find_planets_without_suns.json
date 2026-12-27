@@ -16,7 +16,15 @@
       "started_at": "2026-12-27T04:56:41.461666+00:00",
       "video_id": "7CwiPfDI4NQ"
     },
-    "short_1": {},
+    "short_1": {
+      "rendered_files": {
+        "long_20261227_how_astronomers_find_planets_without_suns_short_01.mp4": "4d2ec66c20717f6989b928efa5ce5f2dcf6527bb40e0b6fd7b5b388b4cd2d133",
+        "long_20261227_how_astronomers_find_planets_without_suns_short_01.srt": "4b3e045105c32ba6b36dd5348a3ad5ef65f37753fc8ae20b8b26ccbd2c8e2f4c",
+        "long_20261227_how_astronomers_find_planets_without_suns_short_01_youtube_meta.txt": "1d5b7b2222637d93a4ebe31316b956cc5a1d1f672ede6fc4e25f5956adf8c0d6"
+      },
+      "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
+      "phase": "rendered"
+    },
     "short_2": {},
     "short_3": {},
     "short_4": {}
