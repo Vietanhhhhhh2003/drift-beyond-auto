@@ -3,6 +3,7 @@
 on:
   push:
     branches: [codex/the-last-light-jan-2027]
+    paths: [generate_last_light.py, THE_LAST_LIGHT_2027_01.md]
 
 permissions:
   contents: read

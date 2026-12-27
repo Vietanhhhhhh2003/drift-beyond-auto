@@ -1,0 +1,32 @@
+﻿name: The Last Light generation diagnostic
+
+on:
+  push:
+    branches: [codex/the-last-light-jan-2027]
+    paths: [.github/workflows/the_last_light_diagnostic.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests 'pydantic>=2,<3'
+      - name: Verify Gemini throughput
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -u - <<'PY'
+          from generate_last_light import Gemini
+          from time import monotonic
+          start = monotonic()
+          provider = Gemini()
+          text = provider("Write 1,750 words of original, calm English spoken narration about how a depth sensor can track the descent of an ocean research instrument. Develop new observations throughout. Return only complete spoken prose. Target 1,750 words.", 4100)
+          print(f"One segment test returned {len(text.split()):,} words in {round(monotonic()-start)} seconds.")
+          PY
