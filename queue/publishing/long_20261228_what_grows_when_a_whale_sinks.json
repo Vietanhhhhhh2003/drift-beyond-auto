@@ -4,7 +4,15 @@
   "fingerprint": "2dacef504bc0ea22e78939fab51b6502b9e7a779b5385d6a345ce6103203a77d",
   "completed": false,
   "slots": {
-    "long": {},
+    "long": {
+      "rendered_files": {
+        "long_20261228_what_grows_when_a_whale_sinks.mp4": "de6cb2748df034f3286d0fc48d925af81bda21e2b0f8b51333bebcbded33fcbd",
+        "long_20261228_what_grows_when_a_whale_sinks_youtube_meta.txt": "e40b319636c50e70c86ca11c0205ee72bc4bfec5a4954b0b36df3743cbd9200c",
+        "long_20261228_what_grows_when_a_whale_sinks_thumbnail.jpg": "939a150c83ee32fb7a786e43195882feecddca020f8224dabe4f09e1499afcaf"
+      },
+      "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
+      "phase": "rendered"
+    },
     "short_1": {},
     "short_2": {},
     "short_3": {},
