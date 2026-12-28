@@ -16,7 +16,15 @@
       "started_at": "2026-12-28T05:11:46.234027+00:00",
       "video_id": "6rWIyTza5Zg"
     },
-    "short_1": {},
+    "short_1": {
+      "rendered_files": {
+        "long_20261228_what_grows_when_a_whale_sinks_short_01.mp4": "fda087d96a4a82f784504dc0d21636dfa22c03fe8d5893bdf6d5f6e8da9e71a3",
+        "long_20261228_what_grows_when_a_whale_sinks_short_01.srt": "34ba00da2326429108f904f3ed4f4ce944838aee4cdf92b599d473b0cd0082c3",
+        "long_20261228_what_grows_when_a_whale_sinks_short_01_youtube_meta.txt": "6eb5f198d5777a0f18b558e179fa6cfce97c9da74fc81d86a754777d8fd2d3c7"
+      },
+      "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
+      "phase": "rendered"
+    },
     "short_2": {},
     "short_3": {},
     "short_4": {}
