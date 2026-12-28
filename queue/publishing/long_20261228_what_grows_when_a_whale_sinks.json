@@ -59,9 +59,10 @@
         "long_20261228_what_grows_when_a_whale_sinks_short_04_youtube_meta.txt": "cf25601596f22271aedc19d4ad7f7a3cbc5aa1278dab02dbd5d70d48e02e6af7"
       },
       "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
-      "phase": "uploading",
+      "phase": "uploaded",
       "attempt_id": "9c5931b81ce54a91b2f5c13165d160b4",
-      "started_at": "2026-12-28T05:18:37.648138+00:00"
+      "started_at": "2026-12-28T05:18:37.648138+00:00",
+      "video_id": "om_ZJEUh2pA"
     }
   },
   "config": {
