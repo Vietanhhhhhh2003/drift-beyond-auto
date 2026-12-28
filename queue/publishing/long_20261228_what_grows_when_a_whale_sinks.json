@@ -2,7 +2,7 @@
   "version": 1,
   "episode": "long_20261228_what_grows_when_a_whale_sinks.json",
   "fingerprint": "2dacef504bc0ea22e78939fab51b6502b9e7a779b5385d6a345ce6103203a77d",
-  "completed": false,
+  "completed": true,
   "slots": {
     "long": {
       "rendered_files": {
