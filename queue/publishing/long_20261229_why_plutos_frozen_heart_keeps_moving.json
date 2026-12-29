@@ -2,7 +2,7 @@
   "version": 1,
   "episode": "long_20261229_why_plutos_frozen_heart_keeps_moving.json",
   "fingerprint": "40f186753f6855c1b02b7944bcbd99ed200eff0b92aca598f0366b6dad42d51e",
-  "completed": false,
+  "completed": true,
   "slots": {
     "long": {
       "rendered_files": {
