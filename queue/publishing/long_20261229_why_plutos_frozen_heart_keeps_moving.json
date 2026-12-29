@@ -4,7 +4,15 @@
   "fingerprint": "40f186753f6855c1b02b7944bcbd99ed200eff0b92aca598f0366b6dad42d51e",
   "completed": false,
   "slots": {
-    "long": {},
+    "long": {
+      "rendered_files": {
+        "long_20261229_why_plutos_frozen_heart_keeps_moving.mp4": "d2df4a8e822c510bcd6bdc08c645539954a2ebceb5ce4a5137d27db62184d401",
+        "long_20261229_why_plutos_frozen_heart_keeps_moving_youtube_meta.txt": "a49345a54cca0c4b73a4e1ea9cc34316ef4322a2201e45da1bf8afd99a9ea5b1",
+        "long_20261229_why_plutos_frozen_heart_keeps_moving_thumbnail.jpg": "ccfcef5ef48c279bae9794b26e155ead4358f12adbb00ab0bb5c61fa7e03178f"
+      },
+      "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
+      "phase": "rendered"
+    },
     "short_1": {},
     "short_2": {},
     "short_3": {},
