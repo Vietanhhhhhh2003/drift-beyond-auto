@@ -47,9 +47,10 @@
         "long_20261229_why_plutos_frozen_heart_keeps_moving_short_03_youtube_meta.txt": "f07892ba8e462ac13c029324ba00a9e3e3cbdab04634410a3ecab931dd9af9eb"
       },
       "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
-      "phase": "uploading",
+      "phase": "uploaded",
       "attempt_id": "c2a41245474f4bc593321af52f9def41",
-      "started_at": "2026-12-29T08:42:03.583835+00:00"
+      "started_at": "2026-12-29T08:42:03.583835+00:00",
+      "video_id": "k1vII4injjw"
     },
     "short_4": {}
   },
