@@ -28,7 +28,15 @@
       "started_at": "2026-12-29T08:40:15.292738+00:00",
       "video_id": "v7bmIE-oYKo"
     },
-    "short_2": {},
+    "short_2": {
+      "rendered_files": {
+        "long_20261229_why_plutos_frozen_heart_keeps_moving_short_02.mp4": "c7172d463f0398bc73dfa05733ff67553a26cf1280102561904941d82fcac583",
+        "long_20261229_why_plutos_frozen_heart_keeps_moving_short_02.srt": "adee7508511cd3f69a0ef816d6da1f08011ad13fea6686d36552f1677afed1eb",
+        "long_20261229_why_plutos_frozen_heart_keeps_moving_short_02_youtube_meta.txt": "b3de4750da73934a69426b9396db31c825977d4ec1a6d619692387de3f1f0890"
+      },
+      "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
+      "phase": "rendered"
+    },
     "short_3": {},
     "short_4": {}
   },
