@@ -59,7 +59,9 @@
         "long_20261231_how_earth_became_a_telescope_for_m87_short_04_youtube_meta.txt": "e88a869dff8a9ab192ac57bc9127243c16ea3a71f9abb3e1928f126e7a5fd72d"
       },
       "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
-      "phase": "rendered"
+      "phase": "uploading",
+      "attempt_id": "5148f4cb0a924af1ab4a0880efbeb90d",
+      "started_at": "2026-12-31T05:07:38.645913+00:00"
     }
   },
   "config": {
