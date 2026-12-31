@@ -2,7 +2,7 @@
   "version": 1,
   "episode": "long_20261231_how_earth_became_a_telescope_for_m87.json",
   "fingerprint": "5074d4725abe6342a161669322e300fd7d96a9d1b45f86f1eb8e5fd49db9cb17",
-  "completed": false,
+  "completed": true,
   "slots": {
     "long": {
       "rendered_files": {
