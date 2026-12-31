@@ -40,7 +40,15 @@
       "started_at": "2026-12-31T05:06:16.823344+00:00",
       "video_id": "lCXBcwZJKTo"
     },
-    "short_3": {},
+    "short_3": {
+      "rendered_files": {
+        "long_20261231_how_earth_became_a_telescope_for_m87_short_03.mp4": "36db37c134c429f1fc707f9922dc93b31c62a141a63725130376e22c5ff041b2",
+        "long_20261231_how_earth_became_a_telescope_for_m87_short_03.srt": "0ad7e841e3b1ddd567874ff92866df470747c06ea7691ba47afc6f124068b782",
+        "long_20261231_how_earth_became_a_telescope_for_m87_short_03_youtube_meta.txt": "3b9436f26151e5901ef54034eef45f07f04f799c2b2908bbc9fd5070d0181561"
+      },
+      "render_version": "696bf1fb10b82c1eb0f1d41b0a8a29956813238dfb572a09dcf2aeab51f7042c",
+      "phase": "rendered"
+    },
     "short_4": {}
   },
   "config": {
