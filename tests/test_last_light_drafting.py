@@ -31,3 +31,13 @@ class LastLightDraftTests(unittest.TestCase):
         episodes = read_plan()
         self.assertEqual([ep.number for ep in episodes], list(range(1, 23)))
         self.assertTrue(all(len(ep.chapters) == 6 and ep.sources and len(ep.archive_queries) >= 2 for ep in episodes))
+
+    def test_short_but_complete_beats_accumulate_past_old_retry_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "2-2.json"
+            opening = json.dumps({"narration": prose("opening", 120), "visual_query": "CTD cast",
+                                  "context_visual_queries": ["survey ship", "ocean surface"]})
+            provider = MagicMock(side_effect=[opening, *[prose(f"beat{index}-", 120) for index in range(1, 14)]])
+            scene = write_scene(provider, "Use the episode brief.", path, description="scene 2")
+            self.assertEqual(len(scene["narration"].split()), 1560)
+            self.assertEqual(provider.call_count, 13)

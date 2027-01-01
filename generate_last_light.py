@@ -172,9 +172,10 @@ def write_scene(provider: Gemini, prompt: str, checkpoint: Path, *, description:
     partial = checkpoint.with_suffix(".partial.json")
     scene = json.loads(partial.read_text(encoding="utf-8")) if partial.is_file() else {}
     prose = scene.get("narration", "")
-    for attempt in range(7):
-        if len(prose.split()) >= 1520:
-            break
+    stalled = 0
+    beat_number = len(prose.split()) // 450
+    while len(prose.split()) < 1520 and stalled < 5:
+        stalled += 1
         if not prose:
             try:
                 first = json.loads(provider(f"{prompt}\nWrite only the first 650–850 words for now.", fields=SCENE_FIELDS))
@@ -187,11 +188,11 @@ def write_scene(provider: Gemini, prompt: str, checkpoint: Path, *, description:
             section = clean_prose(str(first.get("narration", "")))
         else:
             beat = ("a distinct comparison or observation", "the mechanism that could produce it",
-                    "the limits of that evidence and a forward transition")[attempt % 3]
+                    "the limits of that evidence and a forward transition")[beat_number % 3]
             section = clean_prose(provider(f"{prompt}\nThe draft already contains this narration:\n{prose}\n"
                                           f"Continue with 550–750 new words developing {beat}. Output only the new prose, "
                                           "with complete sentences and no recap. Do not repeat the opening."))
-        if len(section.split()) < 250 or section[:120] in prose:
+        if len(section.split()) < 100 or section[:120] in prose:
             print(f"{description}: retrying incomplete beat ({len(section.split())} words)", flush=True)
             continue
         if not prose:
@@ -201,6 +202,8 @@ def write_scene(provider: Gemini, prompt: str, checkpoint: Path, *, description:
             prose = clean_prose(" ".join(prose.split()[:2250]))
         scene["narration"] = prose
         atomic_json(partial, scene)
+        stalled = 0
+        beat_number += 1
         print(f"{description}: checkpoint at {len(prose.split())} words", flush=True)
     if not 1520 <= len(prose.split()) <= 2250:
         raise RuntimeError(f"{description} has only {len(prose.split())} completed narration words")
