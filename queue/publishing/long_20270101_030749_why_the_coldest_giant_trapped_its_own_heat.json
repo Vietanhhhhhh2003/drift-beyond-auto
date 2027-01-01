@@ -35,9 +35,10 @@
         "long_20270101_030749_why_the_coldest_giant_trapped_its_own_heat_short_02_youtube_meta.txt": "4985ec0210017276e5799fdc8fd15ecdf922f27cf726ad0da82e8a2866333b03"
       },
       "render_version": "504bff2d961e0d784a41fb95aa3fc13be02d3e24343a6610679d31e4083cb0ca",
-      "phase": "uploading",
+      "phase": "uploaded",
       "attempt_id": "8e73be2815a945f7a9c47fe22a71136e",
-      "started_at": "2027-01-01T09:26:17.033366+00:00"
+      "started_at": "2027-01-01T09:26:17.033366+00:00",
+      "video_id": "TUZK7baJGzg"
     }
   },
   "config": {
