@@ -69,6 +69,7 @@ jobs:
           key: last-light-draft-${{ matrix.episode }}-${{ hashFiles('generate_last_light.py', 'THE_LAST_LIGHT_2027_01*.md') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             last-light-draft-${{ matrix.episode }}-${{ hashFiles('generate_last_light.py', 'THE_LAST_LIGHT_2027_01*.md') }}-
+            last-light-draft-${{ matrix.episode }}-
       - name: Generate review draft and save each completed scene
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

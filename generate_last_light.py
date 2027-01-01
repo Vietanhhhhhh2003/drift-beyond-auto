@@ -19,6 +19,13 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 ROOT = Path(__file__).resolve().parent
 URLS = re.compile(r"\]\((https://[^)]+)\)")
 PREFERRED = ("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3-flash-preview")
+TEXT = {"type": "STRING"}
+TEXT_LIST = {"type": "ARRAY", "items": TEXT}
+SCENE_FIELDS = {"narration": TEXT, "visual_query": TEXT, "context_visual_queries": TEXT_LIST}
+SHORT_FIELDS = {"title": TEXT, "hook": TEXT, "narration": TEXT, "visual_query": TEXT}
+META_FIELDS = {"description": TEXT, "thumbnail_text": TEXT, "thumbnail_query": TEXT, "tags": TEXT_LIST,
+               "short_clips": {"type": "ARRAY", "items": {
+                   "type": "OBJECT", "properties": SHORT_FIELDS, "required": list(SHORT_FIELDS)}}}
 
 
 @dataclass(frozen=True)
@@ -84,10 +91,11 @@ class Gemini:
             raise RuntimeError("The configured Gemini key has no compatible text model")
         self.next_request = 0.0
 
-    def __call__(self, prompt: str, *, as_json: bool = False) -> str:
+    def __call__(self, prompt: str, *, fields: dict | None = None) -> str:
         config = {"temperature": 0.65, "maxOutputTokens": 4096}
-        if as_json:
+        if fields:
             config["responseMimeType"] = "application/json"
+            config["responseSchema"] = {"type": "OBJECT", "properties": fields, "required": list(fields)}
         last = "no response"
         for attempt in range(8):
             if not self.models:
@@ -183,7 +191,12 @@ Write about 1700–1850 words. Finish the prose with a full sentence. No timesta
 Choose a search phrase appropriate for footage of the evidence. Generic footage must remain context.
 """
                 for retry in range(3):
-                    scene = json.loads(provider(prompt, as_json=True))
+                    try:
+                        scene = json.loads(provider(prompt, fields=SCENE_FIELDS))
+                    except json.JSONDecodeError:
+                        continue
+                    if not isinstance(scene, dict):
+                        continue
                     narration = " ".join(str(scene.get("narration", "")).split())
                     if 800 <= len(narration.split()) < 1450:
                         continuation = provider(f"{base}\nContinue this excerpt without repetition. "
@@ -211,14 +224,21 @@ Choose a search phrase appropriate for footage of the evidence. Generic footage 
     words = sum(len(scene["narration"].split()) for scene in scenes)
     if not 27000 <= words <= 39000 or len({s["narration"] for s in scenes}) != 18:
         raise RuntimeError(f"Episode {episode.number} length/uniqueness check failed ({words} words)")
-    meta = json.loads(provider(f"""{base}
+    prompt = f"""{base}
 Return English YouTube metadata JSON with description, thumbnail_text, thumbnail_query, tags, and short_clips.
 Write four short_clips. Each has title, hook, narration (60–85 words), and visual_query.
 Each Short explains a different observation from the outline. Avoid visual claims that the source does not show.
 In the description say the story is original narration supported by named categories of archived evidence and original analysis.
 Do not claim a runtime or imply the channel captured archival imagery.
-""", as_json=True))
-    if len(meta.get("short_clips", [])) != 4:
+"""
+    for _ in range(3):
+        try:
+            meta = json.loads(provider(prompt, fields=META_FIELDS))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(meta, dict) and isinstance(meta.get("short_clips"), list) and len(meta["short_clips"]) == 4:
+            break
+    else:
         raise RuntimeError(f"Episode {episode.number} metadata needs four Shorts")
     for short in meta["short_clips"]:
         short["context_visual_queries"] = episode.archive_queries
