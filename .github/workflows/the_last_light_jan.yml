@@ -1,0 +1,88 @@
+name: Draft The Last Light
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Episode 1–22, or 0 for the full month'
+        type: number
+        default: 0
+
+permissions:
+  contents: read
+
+concurrency:
+  group: the-last-light-drafts
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      episodes: ${{ steps.plan.outputs.episodes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.lock
+      - name: Validate January plan
+        id: plan
+        env:
+          REQUESTED_EPISODE: ${{ inputs.episode }}
+        run: |
+          python generate_last_light.py --plan-only
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          pick = int(os.environ["REQUESTED_EPISODE"])
+          if not 0 <= pick <= 22:
+              raise SystemExit("Episode must be between 0 and 22")
+          episodes = [pick] if pick else list(range(1, 23))
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as stream:
+              print(f"episodes={json.dumps(episodes)}", file=stream)
+          PY
+  narration:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        episode: ${{ fromJSON(needs.plan.outputs.episodes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install -r requirements.lock
+      - uses: actions/cache/restore@v4
+        id: checkpoints
+        with:
+          path: output/the-last-light/
+          key: last-light-draft-${{ matrix.episode }}-${{ hashFiles('generate_last_light.py', 'THE_LAST_LIGHT_2027_01*.md') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            last-light-draft-${{ matrix.episode }}-${{ hashFiles('generate_last_light.py', 'THE_LAST_LIGHT_2027_01*.md') }}-
+      - name: Generate review draft and save each completed scene
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EPISODE: ${{ matrix.episode }}
+        run: python -u generate_last_light.py --episode "$EPISODE"
+      - uses: actions/cache/save@v4
+        if: always() && steps.checkpoints.outcome == 'success'
+        with:
+          path: output/the-last-light/
+          key: ${{ steps.checkpoints.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: last-light-draft-${{ matrix.episode }}-attempt-${{ github.run_attempt }}
+          path: output/the-last-light/
+          if-no-files-found: warn
+          retention-days: 60
