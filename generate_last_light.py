@@ -18,7 +18,7 @@ from drift_beyond.infrastructure.runtime_state import atomic_json
 API = "https://generativelanguage.googleapis.com/v1beta"
 ROOT = Path(__file__).resolve().parent
 URLS = re.compile(r"\]\((https://[^)]+)\)")
-PREFERRED = ("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3-flash-preview")
+PREFERRED = ("gemini-3-flash-preview", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest")
 TEXT = {"type": "STRING"}
 TEXT_LIST = {"type": "ARRAY", "items": TEXT}
 SCENE_FIELDS = {"narration": TEXT, "visual_query": TEXT, "context_visual_queries": TEXT_LIST}
@@ -84,7 +84,7 @@ class Gemini:
             if not page:
                 break
         names = {name for name in names if "flash" in name and not re.search(
-            r"audio|image|tts|live|robotics|computer|embedding", name)}
+            r"audio|image|tts|live|robotics|computer|embedding|omni", name)}
         self.models = [name for name in PREFERRED if name in names]
         self.models.extend(sorted(names.difference(self.models), reverse=True))
         if not self.models:
@@ -92,7 +92,7 @@ class Gemini:
         self.next_request = 0.0
 
     def __call__(self, prompt: str, *, fields: dict | None = None) -> str:
-        config = {"temperature": 0.65, "maxOutputTokens": 4096}
+        config = {"temperature": 0.65, "maxOutputTokens": 6144}
         if fields:
             config["responseMimeType"] = "application/json"
             config["responseSchema"] = {"type": "OBJECT", "properties": fields, "required": list(fields)}
@@ -101,12 +101,20 @@ class Gemini:
             if not self.models:
                 break
             model = self.models[0]
+            model_config = dict(config)
+            if model.startswith(("gemini-3-", "gemini-3.")):
+                model_config["thinkingConfig"] = {"thinkingLevel": "LOW"}
             time.sleep(max(0, self.next_request - time.monotonic()))
             self.next_request = time.monotonic() + 8
             try:
                 response = self.session.post(f"{API}/models/{model}:generateContent", timeout=(15, 135),
                                              json={"contents": [{"parts": [{"text": prompt}]}],
-                                                   "generationConfig": config})
+                                                   "generationConfig": model_config})
+                if response.status_code == 400 and "thinkingConfig" in model_config:
+                    model_config.pop("thinkingConfig")
+                    response = self.session.post(f"{API}/models/{model}:generateContent", timeout=(15, 135),
+                                                 json={"contents": [{"parts": [{"text": prompt}]}],
+                                                       "generationConfig": model_config})
                 if response.status_code in (401, 403):
                     raise RuntimeError(f"Gemini authentication HTTP {response.status_code}")
                 if response.status_code in (400, 404):
@@ -154,6 +162,51 @@ def source_notes(episode: Brief) -> str:
     return "\n\n".join(notes)
 
 
+def clean_prose(text: str) -> str:
+    text = " ".join(text.split()).strip()
+    endings = list(re.finditer(r"""[.!?][”"']?(?=\s|$)""", text))
+    return text[:endings[-1].end()] if endings else ""
+
+
+def write_scene(provider: Gemini, prompt: str, checkpoint: Path, *, description: str) -> dict:
+    partial = checkpoint.with_suffix(".partial.json")
+    scene = json.loads(partial.read_text(encoding="utf-8")) if partial.is_file() else {}
+    prose = scene.get("narration", "")
+    for attempt in range(7):
+        if len(prose.split()) >= 1520:
+            break
+        if not prose:
+            try:
+                first = json.loads(provider(f"{prompt}\nWrite only the first 650–850 words for now.", fields=SCENE_FIELDS))
+            except json.JSONDecodeError:
+                continue
+            if (not isinstance(first, dict) or not isinstance(first.get("visual_query"), str)
+                    or not first["visual_query"].strip() or not isinstance(first.get("context_visual_queries"), list)
+                    or len(first["context_visual_queries"]) < 2):
+                continue
+            section = clean_prose(str(first.get("narration", "")))
+        else:
+            beat = ("a distinct comparison or observation", "the mechanism that could produce it",
+                    "the limits of that evidence and a forward transition")[attempt % 3]
+            section = clean_prose(provider(f"{prompt}\nThe draft already contains this narration:\n{prose}\n"
+                                          f"Continue with 550–750 new words developing {beat}. Output only the new prose, "
+                                          "with complete sentences and no recap. Do not repeat the opening."))
+        if len(section.split()) < 250 or section[:120] in prose:
+            print(f"{description}: retrying incomplete beat ({len(section.split())} words)", flush=True)
+            continue
+        if not prose:
+            scene = first
+        prose = f"{prose} {section}".strip()
+        if len(prose.split()) > 2250:
+            prose = clean_prose(" ".join(prose.split()[:2250]))
+        scene["narration"] = prose
+        atomic_json(partial, scene)
+        print(f"{description}: checkpoint at {len(prose.split())} words", flush=True)
+    if not 1520 <= len(prose.split()) <= 2250:
+        raise RuntimeError(f"{description} has only {len(prose.split())} completed narration words")
+    return scene
+
+
 def draft_episode(provider: Gemini, episode: Brief, output: Path) -> Path:
     slug = re.sub(r"[^a-z0-9]+", "_", episode.title.lower()).strip("_")
     dest = output / "scripts" / f"long_202701{episode.day}_the_last_light_{episode.number:02d}_{slug}.json"
@@ -186,38 +239,17 @@ Never invent observations, footage, measurements, geographic locations, quotes, 
 Chapter {chapter_idx}, {chapter_title}. Focus: {focus}. Write only scene {section} of this chapter.
 Cover {role}. Continue after this prior ending without recapping it: {previous[-900:]}
 {opener}
-Return JSON keys narration, visual_query, context_visual_queries (two or three relevant visual archive search phrases).
-Write about 1700–1850 words. Finish the prose with a full sentence. No timestamps, citations or directions in the narration.
+Finish prose with a full sentence. No timestamps, citations or directions in the narration.
 Choose a search phrase appropriate for footage of the evidence. Generic footage must remain context.
 """
-                for retry in range(3):
-                    try:
-                        scene = json.loads(provider(prompt, fields=SCENE_FIELDS))
-                    except json.JSONDecodeError:
-                        continue
-                    if not isinstance(scene, dict):
-                        continue
-                    narration = " ".join(str(scene.get("narration", "")).split())
-                    if 800 <= len(narration.split()) < 1450:
-                        continuation = provider(f"{base}\nContinue this excerpt without repetition. "
-                                                f"Write 750–900 words of new, connected narration on {role}. "
-                                                f"Output prose only, finishing with a full sentence.\n{narration[-1400:]}")
-                        narration += " " + " ".join(continuation.split())
-                    words = len(narration.split())
-                    if (1450 <= words <= 2300 and re.search(r"[.!?][”\"]?$", narration)
-                            and isinstance(scene.get("visual_query"), str) and scene["visual_query"].strip()
-                            and isinstance(scene.get("context_visual_queries"), list)
-                            and len(scene["context_visual_queries"]) >= 2):
-                        scene["narration"] = narration
-                        break
-                    prompt += f"\nAttempt {retry + 1} had {words} words or incomplete metadata. Complete all fields."
-                else:
-                    raise RuntimeError(f"Episode {episode.number}, scene {chapter_idx}.{section} did not validate")
+                scene = write_scene(provider, prompt, path, description=f"Episode {episode.number:02} scene {chapter_idx}.{section}")
+                words = len(scene["narration"].split())
                 scene.update(chapter_title=f"{chapter_title} · {section}", query=scene["visual_query"],
                              source_links=episode.sources)
                 scene["context_visual_queries"] = list(dict.fromkeys(
                     [*scene["context_visual_queries"], *episode.archive_queries]))
                 atomic_json(path, scene)
+                path.with_suffix(".partial.json").unlink(missing_ok=True)
                 print(f"Episode {episode.number:02}: saved scene {chapter_idx}.{section} ({words} words)", flush=True)
             previous = scene["narration"]
             scenes.append(scene)
