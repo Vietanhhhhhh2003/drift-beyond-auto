@@ -16,7 +16,15 @@
       "started_at": "2027-01-01T09:20:04.060551+00:00",
       "video_id": "sLbXstWUUUc"
     },
-    "short_1": {},
+    "short_1": {
+      "rendered_files": {
+        "long_20270101_030749_why_the_coldest_giant_trapped_its_own_heat_short_01.mp4": "febcb951467fe44b1e2e1ed2ba2a90755f5dc53de3f6f754c90cb539ad1b85de",
+        "long_20270101_030749_why_the_coldest_giant_trapped_its_own_heat_short_01.srt": "5c55e6b4edd003aa258fe1b54a1778cf88cd0afc35e55534fcb7640beb79e5d3",
+        "long_20270101_030749_why_the_coldest_giant_trapped_its_own_heat_short_01_youtube_meta.txt": "2729c0180a162da5356c816bb7a210aa472b7c2bcc132b4bdfaca0f62a964d07"
+      },
+      "render_version": "504bff2d961e0d784a41fb95aa3fc13be02d3e24343a6610679d31e4083cb0ca",
+      "phase": "rendered"
+    },
     "short_2": {}
   },
   "config": {
