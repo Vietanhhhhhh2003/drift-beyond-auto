@@ -4,7 +4,15 @@
   "fingerprint": "8dcb1a0eed439c7269ab167c8d433f418ac89c555029a3bca8e5e2fe71ff704c",
   "completed": false,
   "slots": {
-    "long": {},
+    "long": {
+      "rendered_files": {
+        "long_20270101_030749_why_the_coldest_giant_trapped_its_own_heat.mp4": "0dfa526ba10f5c5954e01d6f64a7977b3fa741e4095acc50653bf64d9423657a",
+        "long_20270101_030749_why_the_coldest_giant_trapped_its_own_heat_youtube_meta.txt": "c34716aee0411c4ee292f969e4e71926da62fa203095a646c48a79ee1b4bd46b",
+        "long_20270101_030749_why_the_coldest_giant_trapped_its_own_heat_thumbnail.jpg": "5f9676f370a736796724f6bd5ed38602780d473e38bb0e98e713fc1eeca3171d"
+      },
+      "render_version": "e3532ad1e60cb55fed92d1224ec3a2a6c3dd298029d36f0cb4f40ec3ea2ecdd8",
+      "phase": "rendered"
+    },
     "short_1": {},
     "short_2": {}
   },
