@@ -66,6 +66,12 @@ class ContextFootageTests(unittest.TestCase):
         self.assertIn("Saturn rings", queries)
         self.assertIn("Uranus rings", queries)
 
+    def test_protoplanet_collision_search_includes_planet_formation_archives(self):
+        queries = broader_visual_queries("protoplanet giant collision")
+        self.assertIn("planet formation", queries)
+        self.assertIn("asteroid impact", queries)
+        self.assertIn("solar system", queries)
+
     def test_nasa_science_skips_short_photojournal_clips_and_duplicate_encodes(self):
         session = MagicMock()
         base = "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia"

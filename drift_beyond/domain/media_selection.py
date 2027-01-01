@@ -3,6 +3,25 @@ import re
 
 
 _CONTEXT_QUERIES = (
+    (r'\b(?:protoplanet\w*|planetesimals?|planetary collisions?|giant (?:impact|collision)s?|planet formation)\b',
+     ('giant impact', 'planet formation', 'protoplanetary disk', 'planetary accretion',
+      'asteroid impact', 'asteroid belt', 'early solar system', 'solar system')),
+    (r'\b(?:uranus|neptune|ice giants?|outer solar system)\b',
+     ('Uranus', 'Neptune', 'Voyager', 'planetary rings', 'outer planets', 'solar system')),
+    (r'\b(?:miranda|ariel|umbriel|titania|oberon|icy moons?|verona rupes)\b',
+     ('Uranus moons', 'Uranus', 'Voyager', 'icy satellites', 'Europa', 'Enceladus',
+      'Galilean moons', 'outer planets', 'solar system')),
+    (r'\b(?:planetary (?:interior|mantle|atmosphere)|convection|geodynamo|superionic)\b',
+     ('planetary atmosphere', 'gas giant', 'Jupiter atmosphere', 'Saturn atmosphere',
+      'planetary interior', 'exoplanet atmosphere', 'planetary science')),
+    (r'\b(?:diamond anvil|high pressure|laser (?:compression|shock)|synchrotron|physics laboratory)\b',
+     ('high pressure experiment', 'laser laboratory', 'optics laboratory', 'physics laboratory',
+      'laboratory experiment', 'particle accelerator')),
+    (r'\b(?:magnetospheres?|magnetometers?|magnetic fields?|geodynamo)\b',
+     ('magnetosphere', 'Earth magnetic field', 'Jupiter magnetosphere', 'solar wind', 'aurora')),
+    (r'\b(?:voyager|orbiter|spacecraft|space probes?)\b',
+     ('Voyager spacecraft', 'space probe', 'planetary mission', 'spacecraft animation',
+      'Deep Space Network', 'spacecraft trajectory')),
     (r'\b(?:magellanic|lmc|smc)\b',
      ('Large Magellanic Cloud', 'Small Magellanic Cloud', 'Magellanic Stream', 'Tarantula Nebula',
       'dwarf galaxy', 'satellite galaxies', 'interacting galaxies', 'galaxy simulation',
@@ -43,7 +62,10 @@ def is_earth_moon_query(query: str) -> bool:
     query = query.lower()
     if 'apollo' in query or 'lunar' in query:
         return True
-    other_world = re.search(r'\b(europa|titan|enceladus|jupiter|mars|saturn|uranus|neptune|triton|ganymede|callisto|io)\b', query)
+    other_world = re.search(
+        r'\b(europa|titan|enceladus|jupiter|mars|saturn|uranus|neptune|triton|ganymede|callisto|io|'
+        r'miranda|ariel|umbriel|titania|oberon|icy moon)\b', query,
+    )
     return bool(re.search(r'\bmoon\b', query)) and not other_world
 
 

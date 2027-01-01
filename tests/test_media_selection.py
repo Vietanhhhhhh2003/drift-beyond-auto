@@ -8,6 +8,8 @@ class LunarMediaSelectionTests(unittest.TestCase):
         self.assertTrue(is_earth_moon_query('Moon tidal deformation'))
         self.assertFalse(is_earth_moon_query('Europa ice moon'))
         self.assertFalse(is_earth_moon_query('Saturn moon Titan'))
+        self.assertFalse(is_earth_moon_query('Miranda moon Verona Rupes'))
+        self.assertFalse(is_earth_moon_query('Ariel moon surface grabens'))
 
     def test_keyword_matched_public_events_are_rejected(self):
         self.assertFalse(is_lunar_documentary_asset({'title': 'Apollo Moon Parade', 'description': 'Celebrating lunar surface exploration'}))

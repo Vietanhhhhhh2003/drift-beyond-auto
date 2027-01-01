@@ -379,11 +379,12 @@ def _render_scheduled_parts(
         exhausted_queries: set[tuple[str, str, float]] = set()
         plan = footage_plan(use_dur, visual_seconds)
         visuals_per_part = len(plan)
-        context_queries = list(dict.fromkeys([
-            *(context_queries_by_part or {}).get(p_idx, []),
-            *broader_visual_queries(part_query),
+        explicit_context = (context_queries_by_part or {}).get(p_idx, [])
+        queries = list(dict.fromkeys([
+            part_query, *explicit_context,
+            *(broader for query in (part_query, *explicit_context) for broader in broader_visual_queries(query)),
         ]))
-        queries = list(dict.fromkeys([part_query, *context_queries]))
+        context_queries = queries[1:]
         lunar = is_earth_moon_query(part_query)
         if lunar:
             queries.extend(["Apollo Moon", "lunar surface", "Moon geology"])
