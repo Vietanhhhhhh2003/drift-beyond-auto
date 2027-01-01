@@ -8,7 +8,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7649286",
+    "source_url": "https://api.pexels.com/v1/videos/7649286",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -19,7 +25,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "5310323",
+    "source_url": "https://api.pexels.com/v1/videos/5310323",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -30,7 +42,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7894799",
+    "source_url": "https://api.pexels.com/v1/videos/7894799",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -41,7 +59,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34931972",
+    "source_url": "https://api.pexels.com/v1/videos/34931972",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -52,7 +76,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596264",
+    "source_url": "https://api.pexels.com/v1/photos/30596264",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -63,7 +93,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34667970",
+    "source_url": "https://api.pexels.com/v1/videos/34667970",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -74,7 +110,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34996597",
+    "source_url": "https://api.pexels.com/v1/videos/34996597",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -85,7 +127,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "6156511",
+    "source_url": "https://api.pexels.com/v1/videos/6156511",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -96,7 +144,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34823667",
+    "source_url": "https://api.pexels.com/v1/videos/34823667",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -107,7 +161,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596257",
+    "source_url": "https://api.pexels.com/v1/photos/30596257",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -118,7 +178,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "37027155",
+    "source_url": "https://api.pexels.com/v1/videos/37027155",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -129,7 +195,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34960092",
+    "source_url": "https://api.pexels.com/v1/videos/34960092",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -140,7 +212,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34981544",
+    "source_url": "https://api.pexels.com/v1/videos/34981544",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -151,7 +229,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7664945",
+    "source_url": "https://api.pexels.com/v1/videos/7664945",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -162,7 +246,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "20376391",
+    "source_url": "https://api.pexels.com/v1/photos/20376391",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -173,7 +263,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7664806",
+    "source_url": "https://api.pexels.com/v1/videos/7664806",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -184,7 +280,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7664918",
+    "source_url": "https://api.pexels.com/v1/videos/7664918",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -195,7 +297,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7894789",
+    "source_url": "https://api.pexels.com/v1/videos/7894789",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -206,7 +314,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7664779",
+    "source_url": "https://api.pexels.com/v1/videos/7664779",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -217,7 +331,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596248",
+    "source_url": "https://api.pexels.com/v1/photos/30596248",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -228,7 +348,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "33430408",
+    "source_url": "https://api.pexels.com/v1/videos/33430408",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -239,7 +365,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34333825",
+    "source_url": "https://api.pexels.com/v1/videos/34333825",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -250,7 +382,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7615678",
+    "source_url": "https://api.pexels.com/v1/videos/7615678",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -261,7 +399,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "40254606",
+    "source_url": "https://api.pexels.com/v1/videos/40254606",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -272,7 +416,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596232",
+    "source_url": "https://api.pexels.com/v1/photos/30596232",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -283,7 +433,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34707892",
+    "source_url": "https://api.pexels.com/v1/videos/34707892",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -294,7 +450,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7624427",
+    "source_url": "https://api.pexels.com/v1/videos/7624427",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -305,7 +467,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7615674",
+    "source_url": "https://api.pexels.com/v1/videos/7615674",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -316,7 +484,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10415311",
+    "source_url": "https://api.pexels.com/v1/videos/10415311",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -327,7 +501,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596261",
+    "source_url": "https://api.pexels.com/v1/photos/30596261",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -338,7 +518,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38594546",
+    "source_url": "https://api.pexels.com/v1/videos/38594546",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -349,7 +535,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "29780212",
+    "source_url": "https://api.pexels.com/v1/videos/29780212",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -360,7 +552,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "856142",
+    "source_url": "https://api.pexels.com/v1/videos/856142",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -371,7 +569,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "11782334",
+    "source_url": "https://api.pexels.com/v1/videos/11782334",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -382,7 +586,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596237",
+    "source_url": "https://api.pexels.com/v1/photos/30596237",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -393,7 +603,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "854913",
+    "source_url": "https://api.pexels.com/v1/videos/854913",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -404,7 +620,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "9385711",
+    "source_url": "https://api.pexels.com/v1/videos/9385711",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -415,7 +637,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38495286",
+    "source_url": "https://api.pexels.com/v1/videos/38495286",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -426,7 +654,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7615677",
+    "source_url": "https://api.pexels.com/v1/videos/7615677",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -437,7 +671,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596312",
+    "source_url": "https://api.pexels.com/v1/photos/30596312",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -448,7 +688,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "20481080",
+    "source_url": "https://api.pexels.com/v1/videos/20481080",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -459,7 +705,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "29780173",
+    "source_url": "https://api.pexels.com/v1/videos/29780173",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -470,7 +722,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36061451",
+    "source_url": "https://api.pexels.com/v1/videos/36061451",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -481,7 +739,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "3578202",
+    "source_url": "https://api.pexels.com/v1/videos/3578202",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -492,7 +756,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596894",
+    "source_url": "https://api.pexels.com/v1/photos/30596894",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -503,7 +773,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "3993965",
+    "source_url": "https://api.pexels.com/v1/videos/3993965",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -514,7 +790,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34997864",
+    "source_url": "https://api.pexels.com/v1/videos/34997864",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -525,7 +807,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "35986852",
+    "source_url": "https://api.pexels.com/v1/videos/35986852",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -536,7 +824,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7615703",
+    "source_url": "https://api.pexels.com/v1/videos/7615703",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -547,7 +841,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596260",
+    "source_url": "https://api.pexels.com/v1/photos/30596260",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -558,7 +858,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "27034709",
+    "source_url": "https://api.pexels.com/v1/videos/27034709",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -569,7 +875,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "854225",
+    "source_url": "https://api.pexels.com/v1/videos/854225",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -580,7 +892,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34958561",
+    "source_url": "https://api.pexels.com/v1/videos/34958561",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -591,7 +909,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7649288",
+    "source_url": "https://api.pexels.com/v1/videos/7649288",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 1,
@@ -602,7 +926,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "12244842",
+    "source_url": "https://api.pexels.com/v1/photos/12244842",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -613,7 +943,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10469564",
+    "source_url": "https://api.pexels.com/v1/videos/10469564",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -624,7 +960,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "5921369",
+    "source_url": "https://api.pexels.com/v1/videos/5921369",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -635,7 +977,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "20481076",
+    "source_url": "https://api.pexels.com/v1/videos/20481076",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -646,7 +994,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38614972",
+    "source_url": "https://api.pexels.com/v1/videos/38614972",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -657,7 +1011,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Rotation Stand"
+    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Rotation Stand",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20210804-PH-KLS01_0024",
+    "source_url": "https://images.nasa.gov/details/KSC-20210804-PH-KLS01_0024",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -668,7 +1026,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "31945299",
+    "source_url": "https://api.pexels.com/v1/videos/31945299",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -679,7 +1043,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "31271016",
+    "source_url": "https://api.pexels.com/v1/videos/31271016",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -690,7 +1060,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "953890",
+    "source_url": "https://api.pexels.com/v1/videos/953890",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -701,7 +1077,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "27034714",
+    "source_url": "https://api.pexels.com/v1/videos/27034714",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -712,7 +1094,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Dolly Operations"
+    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Dolly Operations",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20210908-PH-KLS01_0025",
+    "source_url": "https://images.nasa.gov/details/KSC-20210908-PH-KLS01_0025",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -723,7 +1109,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38788509",
+    "source_url": "https://api.pexels.com/v1/videos/38788509",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -734,7 +1126,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "37424360",
+    "source_url": "https://api.pexels.com/v1/videos/37424360",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -745,7 +1143,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "4702442",
+    "source_url": "https://api.pexels.com/v1/videos/4702442",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -756,7 +1160,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "8295518",
+    "source_url": "https://api.pexels.com/v1/videos/8295518",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -767,7 +1177,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Rotation Stand"
+    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Rotation Stand",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20210804-PH-KLS01_0041",
+    "source_url": "https://images.nasa.gov/details/KSC-20210804-PH-KLS01_0041",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -778,7 +1192,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "4296857",
+    "source_url": "https://api.pexels.com/v1/videos/4296857",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -789,7 +1209,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36480136",
+    "source_url": "https://api.pexels.com/v1/videos/36480136",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -800,7 +1226,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "40019046",
+    "source_url": "https://api.pexels.com/v1/videos/40019046",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -811,7 +1243,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "27034713",
+    "source_url": "https://api.pexels.com/v1/videos/27034713",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -822,7 +1260,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Dolly Operations"
+    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Dolly Operations",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20210908-PH-KLS01_0010",
+    "source_url": "https://images.nasa.gov/details/KSC-20210908-PH-KLS01_0010",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -833,7 +1275,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30727684",
+    "source_url": "https://api.pexels.com/v1/videos/30727684",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -844,7 +1292,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "1851190",
+    "source_url": "https://api.pexels.com/v1/videos/1851190",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -855,7 +1309,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36233104",
+    "source_url": "https://api.pexels.com/v1/videos/36233104",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -866,7 +1326,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "27034708",
+    "source_url": "https://api.pexels.com/v1/videos/27034708",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -877,7 +1343,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Rotation"
+    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Rotation",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20210901-PH-GEB01_0002",
+    "source_url": "https://images.nasa.gov/details/KSC-20210901-PH-GEB01_0002",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -888,7 +1358,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "6497931",
+    "source_url": "https://api.pexels.com/v1/videos/6497931",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -899,7 +1375,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "41442315",
+    "source_url": "https://api.pexels.com/v1/videos/41442315",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -910,7 +1392,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "11056560",
+    "source_url": "https://api.pexels.com/v1/videos/11056560",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -921,7 +1409,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "3927574",
+    "source_url": "https://api.pexels.com/v1/videos/3927574",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -932,7 +1426,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Rotation"
+    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Rotation",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20210901-PH-GEB01_0047",
+    "source_url": "https://images.nasa.gov/details/KSC-20210901-PH-GEB01_0047",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -943,7 +1441,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "15283120",
+    "source_url": "https://api.pexels.com/v1/videos/15283120",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -954,7 +1458,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "856359",
+    "source_url": "https://api.pexels.com/v1/videos/856359",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -965,7 +1475,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "27034712",
+    "source_url": "https://api.pexels.com/v1/videos/27034712",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -976,7 +1492,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10523573",
+    "source_url": "https://api.pexels.com/v1/videos/10523573",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -987,7 +1509,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Rotation"
+    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Rotation",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20210901-PH-GEB01_0012",
+    "source_url": "https://images.nasa.gov/details/KSC-20210901-PH-GEB01_0012",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -998,7 +1524,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "29724123",
+    "source_url": "https://api.pexels.com/v1/videos/29724123",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1009,7 +1541,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "9021960",
+    "source_url": "https://api.pexels.com/v1/videos/9021960",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1020,7 +1558,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "6213410",
+    "source_url": "https://api.pexels.com/v1/videos/6213410",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1031,7 +1575,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "39298904",
+    "source_url": "https://api.pexels.com/v1/videos/39298904",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1042,7 +1592,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Rotation"
+    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Rotation",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20210901-PH-GEB01_0004",
+    "source_url": "https://images.nasa.gov/details/KSC-20210901-PH-GEB01_0004",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -1053,7 +1607,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10881198",
+    "source_url": "https://api.pexels.com/v1/videos/10881198",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1064,7 +1624,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10157156",
+    "source_url": "https://api.pexels.com/v1/videos/10157156",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1075,7 +1641,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "27379422",
+    "source_url": "https://api.pexels.com/v1/videos/27379422",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1086,7 +1658,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "855261",
+    "source_url": "https://api.pexels.com/v1/videos/855261",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1097,7 +1675,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Dolly Operations"
+    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Dolly Operations",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20210908-PH-KLS01_0004",
+    "source_url": "https://images.nasa.gov/details/KSC-20210908-PH-KLS01_0004",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -1108,7 +1690,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34666631",
+    "source_url": "https://api.pexels.com/v1/videos/34666631",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1119,7 +1707,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "14616660",
+    "source_url": "https://api.pexels.com/v1/videos/14616660",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1130,7 +1724,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "14047217",
+    "source_url": "https://api.pexels.com/v1/videos/14047217",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1141,7 +1741,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "27034803",
+    "source_url": "https://api.pexels.com/v1/videos/27034803",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1152,7 +1758,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Rotation Stand"
+    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Lift to Rotation Stand",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20210804-PH-KLS01_0001",
+    "source_url": "https://images.nasa.gov/details/KSC-20210804-PH-KLS01_0001",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -1163,7 +1773,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7670835",
+    "source_url": "https://api.pexels.com/v1/videos/7670835",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1174,7 +1790,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "33293705",
+    "source_url": "https://api.pexels.com/v1/videos/33293705",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1185,7 +1807,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "37943307",
+    "source_url": "https://api.pexels.com/v1/videos/37943307",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1196,7 +1824,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "33430411",
+    "source_url": "https://api.pexels.com/v1/videos/33430411",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 2,
@@ -1207,7 +1841,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Rotation"
+    "source_label": "NASA ARCHIVE  /  Lucy Spacecraft Rotation",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20210901-PH-GEB01_0018",
+    "source_url": "https://images.nasa.gov/details/KSC-20210901-PH-GEB01_0018",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1218,7 +1856,11 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Psyche Live Launch Coverage"
+    "source_label": "NASA ARCHIVE  /  Psyche Live Launch Coverage",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20231013-VP-MMS01-0001-SpaceX_Psyche_Live_Launch_Show_HD-WON_M1708",
+    "source_url": "https://images.nasa.gov/details/KSC-20231013-VP-MMS01-0001-SpaceX_Psyche_Live_Launch_Show_HD-WON_M1708",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1240,7 +1882,11 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  NASA Psyche Mission: Join the Journey "
+    "source_label": "NASA ARCHIVE  /  NASA Psyche Mission: Join the Journey ",
+    "provider": "NASA Image and Video Library",
+    "source_id": "220031_ASU_Psyche_MissionTrailer2022",
+    "source_url": "https://images.nasa.gov/details/220031_ASU_Psyche_MissionTrailer2022",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1251,7 +1897,11 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  SpaceX's CRS-21 Mission to the Space Station: What's On Board"
+    "source_label": "NASA ARCHIVE  /  SpaceX's CRS-21 Mission to the Space Station: What's On Board",
+    "provider": "NASA Image and Video Library",
+    "source_id": "SpX-21_Whats_On_Board",
+    "source_url": "https://images.nasa.gov/details/SpX-21_Whats_On_Board",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1262,7 +1912,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Map of Dark Materials on Vesta"
+    "source_label": "NASA ARCHIVE  /  Map of Dark Materials on Vesta",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA15238",
+    "source_url": "https://images.nasa.gov/details/PIA15238",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1273,7 +1927,11 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Psyche Prelaunch News Conference "
+    "source_label": "NASA ARCHIVE  /  Psyche Prelaunch News Conference ",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20231011-VP-CDC01-0001-SpaceX_Psyche_PreLaunch_Briefing_HD-WON_M1709",
+    "source_url": "https://images.nasa.gov/details/KSC-20231011-VP-CDC01-0001-SpaceX_Psyche_PreLaunch_Briefing_HD-WON_M1709",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1284,7 +1942,11 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Psyche Mission & Science Briefing "
+    "source_label": "NASA ARCHIVE  /  Psyche Mission & Science Briefing ",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20231010-VP-CDC01-0001-SpaceX_Psyche_Science_Briefing_HD-WON_M1710",
+    "source_url": "https://images.nasa.gov/details/KSC-20231010-VP-CDC01-0001-SpaceX_Psyche_Science_Briefing_HD-WON_M1710",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1295,7 +1957,7 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Farewell to NEOWISE: NASA\u2019s Asteroid-Hunting Telescope "
+    "source_label": "NASA ARCHIVE  /  Farewell to NEOWISE: NASA’s Asteroid-Hunting Telescope "
   },
   {
     "part": 3,
@@ -1306,7 +1968,11 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  NASA Science Live: OSIRIS-REx - X Marks the Spot   [Episode 13]"
+    "source_label": "NASA ARCHIVE  /  NASA Science Live: OSIRIS-REx - X Marks the Spot   [Episode 13]",
+    "provider": "NASA Image and Video Library",
+    "source_id": "GSFC_2019_1212_M13504_NSLep13",
+    "source_url": "https://images.nasa.gov/details/GSFC_2019_1212_M13504_NSLep13",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1317,7 +1983,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  NEOWISE: Back to Hunt More Asteroids Artist Concept"
+    "source_label": "NASA ARCHIVE  /  NEOWISE: Back to Hunt More Asteroids Artist Concept",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA17254",
+    "source_url": "https://images.nasa.gov/details/PIA17254",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1328,7 +1998,11 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  NASA\u2019s Psyche Spacecraft Prepares for Trip to Asteroid by Testing Solar Arrays"
+    "source_label": "NASA ARCHIVE  /  NASA’s Psyche Spacecraft Prepares for Trip to Asteroid by Testing Solar Arrays",
+    "provider": "NASA Image and Video Library",
+    "source_id": "JPL-20220304-NASAs_Psyche_Spacecraft_Tests_Out_Its_Solar_Arrays",
+    "source_url": "https://images.nasa.gov/details/JPL-20220304-NASAs_Psyche_Spacecraft_Tests_Out_Its_Solar_Arrays",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1339,7 +2013,7 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Science and Supplies Delivered to the Space Station on This Week @NASA \u2013 November 17, 2023"
+    "source_label": "NASA ARCHIVE  /  Science and Supplies Delivered to the Space Station on This Week @NASA – November 17, 2023"
   },
   {
     "part": 3,
@@ -1350,7 +2024,7 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Stepping Out for a Spacewalk at the Space Station on This Week @NASA \u2013 November 3, 2023"
+    "source_label": "NASA ARCHIVE  /  Stepping Out for a Spacewalk at the Space Station on This Week @NASA – November 3, 2023"
   },
   {
     "part": 3,
@@ -1361,7 +2035,7 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  The Cause of a Christmas Eve Quake on Mars on This Week @NASA \u2013 October 28, 2022"
+    "source_label": "NASA ARCHIVE  /  The Cause of a Christmas Eve Quake on Mars on This Week @NASA – October 28, 2022"
   },
   {
     "part": 3,
@@ -1372,7 +2046,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Closest View of Helene"
+    "source_label": "NASA ARCHIVE  /  Closest View of Helene",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA12653",
+    "source_url": "https://images.nasa.gov/details/PIA12653",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1383,7 +2061,7 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Tracking a Mission\u2019s Historic Return to Earth on This Week @NASA \u2013 September 22, 2023"
+    "source_label": "NASA ARCHIVE  /  Tracking a Mission’s Historic Return to Earth on This Week @NASA – September 22, 2023"
   },
   {
     "part": 3,
@@ -1394,7 +2072,7 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  The Results of Our DART Planetary Defense Test on This Week @NASA \u2013 October 14, 2022"
+    "source_label": "NASA ARCHIVE  /  The Results of Our DART Planetary Defense Test on This Week @NASA – October 14, 2022"
   },
   {
     "part": 3,
@@ -1405,7 +2083,7 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Ready for the Webb Space Telescope's First Full-Color Images on This Week @NASA \u2013 July 8 2022"
+    "source_label": "NASA ARCHIVE  /  Ready for the Webb Space Telescope's First Full-Color Images on This Week @NASA – July 8 2022"
   },
   {
     "part": 3,
@@ -1416,7 +2094,7 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Our SpaceX Crew-6 Mission Safely Returns to Earth on This Week @NASA \u2013 September 8, 2023"
+    "source_label": "NASA ARCHIVE  /  Our SpaceX Crew-6 Mission Safely Returns to Earth on This Week @NASA – September 8, 2023"
   },
   {
     "part": 3,
@@ -1427,7 +2105,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Contrasting Deposits on Vesta"
+    "source_label": "NASA ARCHIVE  /  Contrasting Deposits on Vesta",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA15220",
+    "source_url": "https://images.nasa.gov/details/PIA15220",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1449,7 +2131,7 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  The Next Commercial Crew Test Mission to the Space Station on This Week @NASA \u2013 May 20, 2022"
+    "source_label": "NASA ARCHIVE  /  The Next Commercial Crew Test Mission to the Space Station on This Week @NASA – May 20, 2022"
   },
   {
     "part": 3,
@@ -1460,7 +2142,11 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  TESS Rounds Up its First Planets, Snares Far-flung Supernovae"
+    "source_label": "NASA ARCHIVE  /  TESS Rounds Up its First Planets, Snares Far-flung Supernovae",
+    "provider": "NASA Image and Video Library",
+    "source_id": "GSFC_20190107_TESS_m12853_1stPlanet4k",
+    "source_url": "https://images.nasa.gov/details/GSFC_20190107_TESS_m12853_1stPlanet4k",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1471,7 +2157,7 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  A Spacecraft Changes Parking Spots at the Space Station on This Week @NASA \u2013 May 12, 2023"
+    "source_label": "NASA ARCHIVE  /  A Spacecraft Changes Parking Spots at the Space Station on This Week @NASA – May 12, 2023"
   },
   {
     "part": 3,
@@ -1482,7 +2168,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Triple-Crater in Elysium Planitia"
+    "source_label": "NASA ARCHIVE  /  Triple-Crater in Elysium Planitia",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA19138",
+    "source_url": "https://images.nasa.gov/details/PIA19138",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1493,7 +2183,11 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  NASA\u2019s SPHEREX and PUNCH Missions Launch from Vandenberg Space Force Base (Highlights)"
+    "source_label": "NASA ARCHIVE  /  NASA’s SPHEREX and PUNCH Missions Launch from Vandenberg Space Force Base (Highlights)",
+    "provider": "NASA Image and Video Library",
+    "source_id": "JPL-20250313-SPHERXf-0001-SPHEREx_and_PUNCH_Launch",
+    "source_url": "https://images.nasa.gov/details/JPL-20250313-SPHERXf-0001-SPHEREx_and_PUNCH_Launch",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1504,7 +2198,7 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  The Artemis II Moon Mission Crew Visits D.C. on This Week @NASA \u2013 May 19, 2023"
+    "source_label": "NASA ARCHIVE  /  The Artemis II Moon Mission Crew Visits D.C. on This Week @NASA – May 19, 2023"
   },
   {
     "part": 3,
@@ -1515,7 +2209,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "31228270",
+    "source_url": "https://api.pexels.com/v1/videos/31228270",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1526,7 +2226,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "33496061",
+    "source_url": "https://api.pexels.com/v1/videos/33496061",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1537,7 +2243,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Martian Thunderbird"
+    "source_label": "NASA ARCHIVE  /  Martian Thunderbird",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA17626",
+    "source_url": "https://images.nasa.gov/details/PIA17626",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1548,7 +2258,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "32849524",
+    "source_url": "https://api.pexels.com/v1/videos/32849524",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1559,7 +2275,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38996729",
+    "source_url": "https://api.pexels.com/v1/videos/38996729",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1570,7 +2292,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36246664",
+    "source_url": "https://api.pexels.com/v1/videos/36246664",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1581,7 +2309,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "35225203",
+    "source_url": "https://api.pexels.com/v1/videos/35225203",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1592,7 +2326,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Cratered Cones in Tartarus Montes"
+    "source_label": "NASA ARCHIVE  /  Cratered Cones in Tartarus Montes",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA17673",
+    "source_url": "https://images.nasa.gov/details/PIA17673",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1603,7 +2341,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "33353945",
+    "source_url": "https://api.pexels.com/v1/videos/33353945",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1614,7 +2358,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "32921766",
+    "source_url": "https://api.pexels.com/v1/videos/32921766",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1625,7 +2375,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34854368",
+    "source_url": "https://api.pexels.com/v1/videos/34854368",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1636,7 +2392,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34707820",
+    "source_url": "https://api.pexels.com/v1/videos/34707820",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1647,7 +2409,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Crater in Shadow on Vesta"
+    "source_label": "NASA ARCHIVE  /  Crater in Shadow on Vesta",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA15222",
+    "source_url": "https://images.nasa.gov/details/PIA15222",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1658,7 +2424,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "20481077",
+    "source_url": "https://api.pexels.com/v1/videos/20481077",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1669,7 +2441,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38340249",
+    "source_url": "https://api.pexels.com/v1/videos/38340249",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1680,7 +2458,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "32009477",
+    "source_url": "https://api.pexels.com/v1/videos/32009477",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1691,7 +2475,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38426444",
+    "source_url": "https://api.pexels.com/v1/videos/38426444",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1702,7 +2492,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Flying by Helene"
+    "source_label": "NASA ARCHIVE  /  Flying by Helene",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA12758",
+    "source_url": "https://images.nasa.gov/details/PIA12758",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1713,7 +2507,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34651404",
+    "source_url": "https://api.pexels.com/v1/videos/34651404",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1724,7 +2524,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "35003830",
+    "source_url": "https://api.pexels.com/v1/videos/35003830",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1735,7 +2541,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34759247",
+    "source_url": "https://api.pexels.com/v1/videos/34759247",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1746,7 +2558,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "35831726",
+    "source_url": "https://api.pexels.com/v1/videos/35831726",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1757,7 +2575,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Buried Craters on Vesta"
+    "source_label": "NASA ARCHIVE  /  Buried Craters on Vesta",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA15223",
+    "source_url": "https://images.nasa.gov/details/PIA15223",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -1768,7 +2590,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "29724122",
+    "source_url": "https://api.pexels.com/v1/videos/29724122",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1779,7 +2607,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36075935",
+    "source_url": "https://api.pexels.com/v1/videos/36075935",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1790,7 +2624,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36645040",
+    "source_url": "https://api.pexels.com/v1/videos/36645040",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1801,7 +2641,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36060437",
+    "source_url": "https://api.pexels.com/v1/videos/36060437",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 3,
@@ -1812,7 +2658,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  A Global View of Vesta"
+    "source_label": "NASA ARCHIVE  /  A Global View of Vesta",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA15144",
+    "source_url": "https://images.nasa.gov/details/PIA15144",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -1823,7 +2673,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "13652990",
+    "source_url": "https://api.pexels.com/v1/videos/13652990",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1834,7 +2690,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "9010958",
+    "source_url": "https://api.pexels.com/v1/videos/9010958",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1845,7 +2707,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "9318311",
+    "source_url": "https://api.pexels.com/v1/videos/9318311",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1856,7 +2724,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36463039",
+    "source_url": "https://api.pexels.com/v1/videos/36463039",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1867,7 +2741,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "40842974",
+    "source_url": "https://api.pexels.com/v1/photos/40842974",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1878,7 +2758,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36437881",
+    "source_url": "https://api.pexels.com/v1/videos/36437881",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1889,7 +2775,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "40607767",
+    "source_url": "https://api.pexels.com/v1/videos/40607767",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1900,7 +2792,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30570684",
+    "source_url": "https://api.pexels.com/v1/videos/30570684",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1911,7 +2809,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "31174608",
+    "source_url": "https://api.pexels.com/v1/videos/31174608",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1922,7 +2826,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "15071002",
+    "source_url": "https://api.pexels.com/v1/photos/15071002",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1933,7 +2843,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "29499256",
+    "source_url": "https://api.pexels.com/v1/videos/29499256",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1944,7 +2860,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30625423",
+    "source_url": "https://api.pexels.com/v1/videos/30625423",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1955,7 +2877,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "9320779",
+    "source_url": "https://api.pexels.com/v1/videos/9320779",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1966,7 +2894,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "31672039",
+    "source_url": "https://api.pexels.com/v1/videos/31672039",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1977,7 +2911,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "12940662",
+    "source_url": "https://api.pexels.com/v1/photos/12940662",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1988,7 +2928,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "39681999",
+    "source_url": "https://api.pexels.com/v1/videos/39681999",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -1999,7 +2945,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7624529",
+    "source_url": "https://api.pexels.com/v1/videos/7624529",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2010,7 +2962,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "11743017",
+    "source_url": "https://api.pexels.com/v1/videos/11743017",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2021,7 +2979,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "8493721",
+    "source_url": "https://api.pexels.com/v1/videos/8493721",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2032,7 +2996,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "3944256",
+    "source_url": "https://api.pexels.com/v1/photos/3944256",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2043,7 +3013,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "31672036",
+    "source_url": "https://api.pexels.com/v1/videos/31672036",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2054,7 +3030,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10583331",
+    "source_url": "https://api.pexels.com/v1/videos/10583331",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2065,7 +3047,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "13141285",
+    "source_url": "https://api.pexels.com/v1/videos/13141285",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2076,7 +3064,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "32382165",
+    "source_url": "https://api.pexels.com/v1/videos/32382165",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2087,7 +3081,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "29574864",
+    "source_url": "https://api.pexels.com/v1/photos/29574864",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2098,7 +3098,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34476904",
+    "source_url": "https://api.pexels.com/v1/videos/34476904",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2109,7 +3115,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "3052085",
+    "source_url": "https://api.pexels.com/v1/videos/3052085",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2120,7 +3132,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "19860873",
+    "source_url": "https://api.pexels.com/v1/videos/19860873",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2131,7 +3149,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "32332978",
+    "source_url": "https://api.pexels.com/v1/videos/32332978",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2142,7 +3166,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "31550804",
+    "source_url": "https://api.pexels.com/v1/photos/31550804",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2153,7 +3183,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7292181",
+    "source_url": "https://api.pexels.com/v1/videos/7292181",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2164,7 +3200,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "28309320",
+    "source_url": "https://api.pexels.com/v1/videos/28309320",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2175,7 +3217,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "4173984",
+    "source_url": "https://api.pexels.com/v1/videos/4173984",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2186,7 +3234,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "32332988",
+    "source_url": "https://api.pexels.com/v1/videos/32332988",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2197,7 +3251,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38436600",
+    "source_url": "https://api.pexels.com/v1/photos/38436600",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2208,7 +3268,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "28759825",
+    "source_url": "https://api.pexels.com/v1/videos/28759825",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2219,7 +3285,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "4474118",
+    "source_url": "https://api.pexels.com/v1/videos/4474118",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2230,7 +3302,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38293404",
+    "source_url": "https://api.pexels.com/v1/videos/38293404",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2241,7 +3319,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "33918696",
+    "source_url": "https://api.pexels.com/v1/videos/33918696",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2252,7 +3336,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7348498",
+    "source_url": "https://api.pexels.com/v1/photos/7348498",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2263,7 +3353,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "3051719",
+    "source_url": "https://api.pexels.com/v1/videos/3051719",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2274,7 +3370,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "17354016",
+    "source_url": "https://api.pexels.com/v1/videos/17354016",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2285,7 +3387,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "8493388",
+    "source_url": "https://api.pexels.com/v1/videos/8493388",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2296,7 +3404,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "16553547",
+    "source_url": "https://api.pexels.com/v1/videos/16553547",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2307,7 +3421,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30176537",
+    "source_url": "https://api.pexels.com/v1/photos/30176537",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2318,7 +3438,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "3010402",
+    "source_url": "https://api.pexels.com/v1/videos/3010402",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2329,7 +3455,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7624533",
+    "source_url": "https://api.pexels.com/v1/videos/7624533",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2340,7 +3472,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10634551",
+    "source_url": "https://api.pexels.com/v1/videos/10634551",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2351,7 +3489,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "28847639",
+    "source_url": "https://api.pexels.com/v1/videos/28847639",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2362,7 +3506,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "13596714",
+    "source_url": "https://api.pexels.com/v1/photos/13596714",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2373,7 +3523,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "19797346",
+    "source_url": "https://api.pexels.com/v1/videos/19797346",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2384,7 +3540,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "3010130",
+    "source_url": "https://api.pexels.com/v1/videos/3010130",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2395,7 +3557,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "16276849",
+    "source_url": "https://api.pexels.com/v1/videos/16276849",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2406,7 +3574,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "27083700",
+    "source_url": "https://api.pexels.com/v1/videos/27083700",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 4,
@@ -2417,7 +3591,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "8474787",
+    "source_url": "https://api.pexels.com/v1/photos/8474787",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2428,7 +3608,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36288788",
+    "source_url": "https://api.pexels.com/v1/videos/36288788",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2439,7 +3625,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "13566354",
+    "source_url": "https://api.pexels.com/v1/videos/13566354",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2450,7 +3642,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "37543258",
+    "source_url": "https://api.pexels.com/v1/videos/37543258",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2461,7 +3659,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "8387491",
+    "source_url": "https://api.pexels.com/v1/videos/8387491",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2472,7 +3676,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596267",
+    "source_url": "https://api.pexels.com/v1/photos/30596267",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2483,7 +3693,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "14299003",
+    "source_url": "https://api.pexels.com/v1/videos/14299003",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2494,7 +3710,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "41444008",
+    "source_url": "https://api.pexels.com/v1/videos/41444008",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2505,7 +3727,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10117952",
+    "source_url": "https://api.pexels.com/v1/videos/10117952",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2516,7 +3744,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "37533796",
+    "source_url": "https://api.pexels.com/v1/videos/37533796",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2527,7 +3761,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "12990385",
+    "source_url": "https://api.pexels.com/v1/photos/12990385",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2538,7 +3778,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10183486",
+    "source_url": "https://api.pexels.com/v1/videos/10183486",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2549,7 +3795,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7985892",
+    "source_url": "https://api.pexels.com/v1/videos/7985892",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2560,7 +3812,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "16788543",
+    "source_url": "https://api.pexels.com/v1/videos/16788543",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2571,7 +3829,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "27009027",
+    "source_url": "https://api.pexels.com/v1/videos/27009027",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2582,7 +3846,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "60132",
+    "source_url": "https://api.pexels.com/v1/photos/60132",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2593,7 +3863,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "32692500",
+    "source_url": "https://api.pexels.com/v1/videos/32692500",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2604,7 +3880,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "35532015",
+    "source_url": "https://api.pexels.com/v1/videos/35532015",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2615,7 +3897,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "4074039",
+    "source_url": "https://api.pexels.com/v1/videos/4074039",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2626,7 +3914,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10241357",
+    "source_url": "https://api.pexels.com/v1/videos/10241357",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2637,7 +3931,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "12491626",
+    "source_url": "https://api.pexels.com/v1/photos/12491626",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2648,7 +3948,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "6527496",
+    "source_url": "https://api.pexels.com/v1/videos/6527496",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2659,7 +3965,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30538782",
+    "source_url": "https://api.pexels.com/v1/videos/30538782",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2670,7 +3982,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "3978418",
+    "source_url": "https://api.pexels.com/v1/videos/3978418",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2681,7 +3999,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "39517990",
+    "source_url": "https://api.pexels.com/v1/videos/39517990",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2692,7 +4016,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596283",
+    "source_url": "https://api.pexels.com/v1/photos/30596283",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2703,7 +4033,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "4098913",
+    "source_url": "https://api.pexels.com/v1/videos/4098913",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2714,7 +4050,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "18686281",
+    "source_url": "https://api.pexels.com/v1/videos/18686281",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2725,7 +4067,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "35279738",
+    "source_url": "https://api.pexels.com/v1/videos/35279738",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2736,7 +4084,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38785139",
+    "source_url": "https://api.pexels.com/v1/videos/38785139",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2747,7 +4101,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596210",
+    "source_url": "https://api.pexels.com/v1/photos/30596210",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2758,7 +4118,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36005535",
+    "source_url": "https://api.pexels.com/v1/videos/36005535",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2769,7 +4135,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "8551661",
+    "source_url": "https://api.pexels.com/v1/videos/8551661",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2780,7 +4152,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34627852",
+    "source_url": "https://api.pexels.com/v1/videos/34627852",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2791,7 +4169,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "15938885",
+    "source_url": "https://api.pexels.com/v1/videos/15938885",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2802,7 +4186,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596265",
+    "source_url": "https://api.pexels.com/v1/photos/30596265",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2813,7 +4203,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "37971896",
+    "source_url": "https://api.pexels.com/v1/videos/37971896",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2824,7 +4220,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "11926243",
+    "source_url": "https://api.pexels.com/v1/videos/11926243",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2835,7 +4237,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "13298357",
+    "source_url": "https://api.pexels.com/v1/videos/13298357",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2846,7 +4254,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "18548120",
+    "source_url": "https://api.pexels.com/v1/videos/18548120",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2857,7 +4271,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596280",
+    "source_url": "https://api.pexels.com/v1/photos/30596280",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2868,7 +4288,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "11532247",
+    "source_url": "https://api.pexels.com/v1/videos/11532247",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2879,7 +4305,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10230333",
+    "source_url": "https://api.pexels.com/v1/videos/10230333",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2890,7 +4322,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "5498902",
+    "source_url": "https://api.pexels.com/v1/videos/5498902",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2901,7 +4339,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7691713",
+    "source_url": "https://api.pexels.com/v1/videos/7691713",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2912,7 +4356,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596235",
+    "source_url": "https://api.pexels.com/v1/photos/30596235",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2923,7 +4373,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36636985",
+    "source_url": "https://api.pexels.com/v1/videos/36636985",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2934,7 +4390,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34833235",
+    "source_url": "https://api.pexels.com/v1/videos/34833235",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2945,7 +4407,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7846677",
+    "source_url": "https://api.pexels.com/v1/videos/7846677",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2956,7 +4424,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "14211379",
+    "source_url": "https://api.pexels.com/v1/videos/14211379",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2967,7 +4441,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596276",
+    "source_url": "https://api.pexels.com/v1/photos/30596276",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2978,7 +4458,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34328798",
+    "source_url": "https://api.pexels.com/v1/videos/34328798",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -2989,7 +4475,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10117956",
+    "source_url": "https://api.pexels.com/v1/videos/10117956",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -3000,7 +4492,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10438249",
+    "source_url": "https://api.pexels.com/v1/videos/10438249",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -3011,7 +4509,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "3986759",
+    "source_url": "https://api.pexels.com/v1/videos/3986759",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 5,
@@ -3022,7 +4526,13 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30596246",
+    "source_url": "https://api.pexels.com/v1/photos/30596246",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3033,7 +4543,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30994926",
+    "source_url": "https://api.pexels.com/v1/videos/30994926",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3044,7 +4560,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34645670",
+    "source_url": "https://api.pexels.com/v1/videos/34645670",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3055,7 +4577,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "27410799",
+    "source_url": "https://api.pexels.com/v1/videos/27410799",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3066,7 +4594,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "30517477",
+    "source_url": "https://api.pexels.com/v1/videos/30517477",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3077,7 +4611,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  KSC-2014-3243"
+    "source_label": "NASA ARCHIVE  /  KSC-2014-3243",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-2014-3243",
+    "source_url": "https://images.nasa.gov/details/KSC-2014-3243",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -3088,7 +4626,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "10861620",
+    "source_url": "https://api.pexels.com/v1/videos/10861620",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3099,7 +4643,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "18864224",
+    "source_url": "https://api.pexels.com/v1/videos/18864224",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3110,7 +4660,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38645820",
+    "source_url": "https://api.pexels.com/v1/videos/38645820",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3121,7 +4677,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "12336989",
+    "source_url": "https://api.pexels.com/v1/videos/12336989",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3132,7 +4694,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Orion Underway Recovery Test 5 (URT-5) - Orion Boiler Plate Test"
+    "source_label": "NASA ARCHIVE  /  Orion Underway Recovery Test 5 (URT-5) - Orion Boiler Plate Test",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20161020-PH_SWW01_0007",
+    "source_url": "https://images.nasa.gov/details/KSC-20161020-PH_SWW01_0007",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -3143,7 +4709,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38794635",
+    "source_url": "https://api.pexels.com/v1/videos/38794635",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3154,7 +4726,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7959328",
+    "source_url": "https://api.pexels.com/v1/videos/7959328",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3165,7 +4743,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "40320826",
+    "source_url": "https://api.pexels.com/v1/videos/40320826",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3176,7 +4760,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36967258",
+    "source_url": "https://api.pexels.com/v1/videos/36967258",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3187,7 +4777,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  KSC-2014-3253"
+    "source_label": "NASA ARCHIVE  /  KSC-2014-3253",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-2014-3253",
+    "source_url": "https://images.nasa.gov/details/KSC-2014-3253",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -3198,7 +4792,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "25744124",
+    "source_url": "https://api.pexels.com/v1/videos/25744124",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3209,7 +4809,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "33495782",
+    "source_url": "https://api.pexels.com/v1/videos/33495782",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3220,7 +4826,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "12286636",
+    "source_url": "https://api.pexels.com/v1/videos/12286636",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3231,7 +4843,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "9318606",
+    "source_url": "https://api.pexels.com/v1/videos/9318606",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3242,7 +4860,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  KSC-2014-3195"
+    "source_label": "NASA ARCHIVE  /  KSC-2014-3195",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-2014-3195",
+    "source_url": "https://images.nasa.gov/details/KSC-2014-3195",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -3253,7 +4875,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "9341151",
+    "source_url": "https://api.pexels.com/v1/videos/9341151",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3264,7 +4892,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "27456713",
+    "source_url": "https://api.pexels.com/v1/videos/27456713",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3275,7 +4909,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "35906862",
+    "source_url": "https://api.pexels.com/v1/videos/35906862",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3286,7 +4926,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "9666927",
+    "source_url": "https://api.pexels.com/v1/videos/9666927",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3297,7 +4943,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  KSC-2014-3238"
+    "source_label": "NASA ARCHIVE  /  KSC-2014-3238",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-2014-3238",
+    "source_url": "https://images.nasa.gov/details/KSC-2014-3238",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -3308,7 +4958,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36537207",
+    "source_url": "https://api.pexels.com/v1/videos/36537207",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3319,7 +4975,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "3995333",
+    "source_url": "https://api.pexels.com/v1/videos/3995333",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3330,7 +4992,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "18391079",
+    "source_url": "https://api.pexels.com/v1/videos/18391079",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3341,7 +5009,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34823922",
+    "source_url": "https://api.pexels.com/v1/videos/34823922",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3352,7 +5026,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Orion Underway Recovery Test 5 (URT-5) - Orion Boiler Plate Test"
+    "source_label": "NASA ARCHIVE  /  Orion Underway Recovery Test 5 (URT-5) - Orion Boiler Plate Test",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20161020-PH_SWW01_0004",
+    "source_url": "https://images.nasa.gov/details/KSC-20161020-PH_SWW01_0004",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -3363,7 +5041,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38964846",
+    "source_url": "https://api.pexels.com/v1/videos/38964846",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3374,7 +5058,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "5419488",
+    "source_url": "https://api.pexels.com/v1/videos/5419488",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3385,7 +5075,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "34127882",
+    "source_url": "https://api.pexels.com/v1/videos/34127882",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3396,7 +5092,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "31174618",
+    "source_url": "https://api.pexels.com/v1/videos/31174618",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3407,7 +5109,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  KSC-2014-3225"
+    "source_label": "NASA ARCHIVE  /  KSC-2014-3225",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-2014-3225",
+    "source_url": "https://images.nasa.gov/details/KSC-2014-3225",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -3418,7 +5124,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "7615701",
+    "source_url": "https://api.pexels.com/v1/videos/7615701",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3429,7 +5141,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "39061727",
+    "source_url": "https://api.pexels.com/v1/videos/39061727",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3440,7 +5158,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "36309875",
+    "source_url": "https://api.pexels.com/v1/videos/36309875",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3451,7 +5175,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "38645618",
+    "source_url": "https://api.pexels.com/v1/videos/38645618",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3462,7 +5192,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  KSC-2014-3202"
+    "source_label": "NASA ARCHIVE  /  KSC-2014-3202",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-2014-3202",
+    "source_url": "https://images.nasa.gov/details/KSC-2014-3202",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -3473,7 +5207,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "ARCHIVE IMAGE"
+    "source_label": "ARCHIVE IMAGE",
+    "provider": "Pexels",
+    "source_id": "39371136",
+    "source_url": "https://api.pexels.com/v1/videos/39371136",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3484,7 +5224,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": true,
-    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES"
+    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES",
+    "provider": "Pexels",
+    "source_id": "3949992",
+    "source_url": "https://api.pexels.com/v1/videos/3949992",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3495,7 +5241,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": true,
-    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES"
+    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES",
+    "provider": "Pexels",
+    "source_id": "34501024",
+    "source_url": "https://api.pexels.com/v1/videos/34501024",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3506,7 +5258,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": true,
-    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES"
+    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES",
+    "provider": "Pexels",
+    "source_id": "3967401",
+    "source_url": "https://api.pexels.com/v1/videos/3967401",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3517,7 +5275,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  Orion Underway Recovery Test 5 (URT-5) - Orion Boiler Plate Test"
+    "source_label": "NASA ARCHIVE  /  Orion Underway Recovery Test 5 (URT-5) - Orion Boiler Plate Test",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-20161020-PH_SWW01_0002",
+    "source_url": "https://images.nasa.gov/details/KSC-20161020-PH_SWW01_0002",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -3528,7 +5290,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": true,
-    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES"
+    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES",
+    "provider": "Pexels",
+    "source_id": "15432102",
+    "source_url": "https://api.pexels.com/v1/videos/15432102",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3539,7 +5307,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": true,
-    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES"
+    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES",
+    "provider": "Pexels",
+    "source_id": "34932667",
+    "source_url": "https://api.pexels.com/v1/videos/34932667",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3550,7 +5324,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": true,
-    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES"
+    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES",
+    "provider": "Pexels",
+    "source_id": "25792126",
+    "source_url": "https://api.pexels.com/v1/videos/25792126",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3561,7 +5341,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": true,
-    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES"
+    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES",
+    "provider": "Pexels",
+    "source_id": "39996446",
+    "source_url": "https://api.pexels.com/v1/videos/39996446",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3572,7 +5358,11 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  KSC-2014-3198"
+    "source_label": "NASA ARCHIVE  /  KSC-2014-3198",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-2014-3198",
+    "source_url": "https://images.nasa.gov/details/KSC-2014-3198",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -3583,7 +5373,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": true,
-    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES"
+    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES",
+    "provider": "Pexels",
+    "source_id": "38623682",
+    "source_url": "https://api.pexels.com/v1/videos/38623682",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3594,7 +5390,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": true,
-    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES"
+    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES",
+    "provider": "Pexels",
+    "source_id": "3649613",
+    "source_url": "https://api.pexels.com/v1/videos/3649613",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3605,7 +5407,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": true,
-    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES"
+    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES",
+    "provider": "Pexels",
+    "source_id": "11073549",
+    "source_url": "https://api.pexels.com/v1/videos/11073549",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3616,7 +5424,13 @@
     "media_type": "video",
     "style_version": "archive-mixed-media-v2",
     "illustrative": true,
-    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES"
+    "source_label": "ILLUSTRATIVE FOOTAGE / ASTEROID FAMILIES",
+    "provider": "Pexels",
+    "source_id": "3947192",
+    "source_url": "https://api.pexels.com/v1/videos/3947192",
+    "license": "Pexels Content License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_status": "Recovered provider ID; API authentication required; item page and creator not checked"
   },
   {
     "part": 6,
@@ -3627,6 +5441,10 @@
     "media_type": "image",
     "style_version": "archive-mixed-media-v2",
     "illustrative": false,
-    "source_label": "NASA ARCHIVE  /  KSC-2014-3224"
+    "source_label": "NASA ARCHIVE  /  KSC-2014-3224",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-2014-3224",
+    "source_url": "https://images.nasa.gov/details/KSC-2014-3224",
+    "source_status": "Recovered from registry; item rights not checked"
   }
 ]

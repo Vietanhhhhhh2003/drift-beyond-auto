@@ -91,7 +91,13 @@ def _publish_slot(
         entry["rendered_files"] = {path.name: file_hash(path) for path in companions if path.is_file()}
         entry["render_version"] = version
         entry["phase"] = "rendered"
-        journal.save()
+        history = journal.root / "queue" / "media_history"
+        if journal.kind == "long" and history.is_dir():
+            sources = tuple(path for path in (history / f"{options.video.stem}.json",
+                                              history / f"{options.video.stem}.thumbnail.json") if path.is_file())
+            journal.save(extra_paths=sources)
+        else:
+            journal.save()
     else:
         emit(journal.root, journal.kind, "render", "reused", slot=slot)
         print(f"Reusing hash-verified render for {slot}: {options.video.name}")

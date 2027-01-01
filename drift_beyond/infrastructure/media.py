@@ -13,9 +13,9 @@ from functools import partial
 from html import unescape
 
 from pathlib import Path
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import requests
 from PIL import Image, ImageDraw
@@ -34,6 +34,23 @@ NASA_SCIENCE_MEDIA_URL = "https://science.nasa.gov/wp-json/wp/v2/media"
 NOAA_VIDEO_SEARCH_URL = "https://data.noaa.gov/onestop/api/search/search/granule"
 WIKIMEDIA_API_URL = "https://commons.wikimedia.org/w/api.php"
 OPENVERSE_API_URL = "https://api.openverse.org/v1/images/"
+
+def selected_media_source(path: Path) -> dict:
+    return _NASA_SELECTED_METADATA.get(path.name, {}).copy()
+
+
+def _stock_source(item: dict, provider: str) -> dict:
+    if provider == "Pexels":
+        creator = item.get("photographer") or (item.get("user") or {}).get("name")
+        url = item.get("url")
+        license_url = "https://www.pexels.com/license/"
+    else:
+        creator = item.get("user")
+        url = item.get("pageURL")
+        license_url = "https://pixabay.com/service/license-summary/"
+    return {"provider": provider, "source_url": url, "source_id": str(item.get("id", "")),
+            "license": f"{provider} Content License", "license_url": license_url,
+            "video_credit": f"{creator} / {provider}" if creator else provider}
 
 OCEAN_KEYWORDS = (
     "ocean", "sea", "deep sea", "marine", "anglerfish", "jellyfish",
@@ -167,7 +184,7 @@ def _fetch_wikimedia_media(
                     "gsrnamespace": 6,
                     "gsrlimit": 20,
                     "prop": "imageinfo",
-                    "iiprop": "url|size|mime",
+                    "iiprop": "url|size|mime|extmetadata",
                     "iiurlwidth": 1920,
                     "format": "json",
                 }),
@@ -187,6 +204,10 @@ def _fetch_wikimedia_media(
                 if not infos:
                     continue
                 info = infos[0]
+                metadata = info.get("extmetadata") or {}
+                license_name = (metadata.get("LicenseShortName") or {}).get("value", "")
+                if not isinstance(license_name, str) or license_name.casefold() not in {"public domain", "cc0"}:
+                    continue
                 mime = info.get("mime", "")
                 if mime not in ("image/jpeg", "image/png"):
                     continue
@@ -203,6 +224,11 @@ def _fetch_wikimedia_media(
                     session, url, out_file, wiki_id, "image", used_ids, registry_path, record_usage
                 )
                 if result is not None:
+                    _NASA_SELECTED_METADATA[out_file.name] = {
+                        "provider": "Wikimedia Commons", "title": page.get("title", ""), "source_id": wiki_id,
+                        "source_url": info.get("descriptionurl"), "license": license_name,
+                        "video_credit": "Wikimedia Commons",
+                    }
                     return result
         except Exception as exc:
             print(f"Wikimedia request failed for {q!r}: {type(exc).__name__}")
@@ -347,7 +373,14 @@ def _fetch_nasa_only(
                         record_usage, min_bytes=10_000,
                     )
                     if result is not None:
-                        _NASA_SELECTED_METADATA[out_file.name] = data_list[0]
+                        info = data_list[0]
+                        _NASA_SELECTED_METADATA[out_file.name] = {
+                            **info, "provider": "NASA Image and Video Library", "source_id": nasa_id,
+                            "source_url": f"https://images.nasa.gov/details/{quote(nasa_id, safe='')}",
+                            "license": "NASA media usage guidelines",
+                            "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+                            "video_credit": info.get("photographer") or info.get("center") or "NASA",
+                        }
                         return result
             except Exception as exc:
                 print(f"NASA {current_type} request failed for {query!r}: {type(exc).__name__}")
@@ -470,12 +503,7 @@ def _fetch_nasa_science_video(
     return None
 
 
-def _fetch_noaa_video(
-    query: str, media_type: str, cache_dir: Path, used_ids: set[str], registry_path: Path,
-    record_usage: bool, session: requests.Session, *, require_video: bool = True, min_duration: float = 0.0,
-) -> tuple[Path, str] | None:
-    if media_type != "video":
-        return None
+def noaa_video_segments(query: str, session: requests.Session, min_duration: float = 0.0) -> Iterator[dict]:
     for offset in range(0, 300, 100):
         key = (query, offset)
         if key not in _NOAA_VIDEO_SEARCH:
@@ -489,7 +517,7 @@ def _fetch_noaa_video(
                 _NOAA_VIDEO_SEARCH[key] = response.json().get("data", [])
             except (requests.RequestException, ValueError) as exc:
                 print(f"NOAA Ocean Exploration search failed for {query!r}: {type(exc).__name__}")
-                return None
+                return
         items = _NOAA_VIDEO_SEARCH[key]
         for item in items:
             data = item.get("attributes") or {}
@@ -504,20 +532,32 @@ def _fetch_noaa_video(
                         or not url.path.lower().endswith(".mp4")):
                     continue
                 asset_id = f"noaa_{_slug_hash(url.path)}"
-                path = cache_dir / f"{asset_id}.mp4"
-                result = _download_and_register(session, url.geturl(), path, asset_id, "video",
-                                                used_ids, registry_path, record_usage)
-                if result is not None:
-                    _NASA_SELECTED_METADATA[path.name] = {
-                        "provider": "NOAA Ocean Exploration", "title": title,
-                        "source_url": f"https://data.noaa.gov/onestop/collections/details/{data['internalParentIdentifier']}"
-                        if data.get("internalParentIdentifier") else url.geturl(),
-                        "license": "Public domain",
-                        "video_credit": "NOAA OCEAN EXPLORATION",
-                    }
-                    return result
+                yield {
+                    "source_id": asset_id, "download_url": url.geturl(), "duration": int(duration[1]),
+                    "provider": "NOAA Ocean Exploration", "title": title,
+                    "source_url": f"https://data.noaa.gov/onestop/collections/details/{data['internalParentIdentifier']}"
+                    if data.get("internalParentIdentifier") else url.geturl(),
+                    "license": "Public domain", "license_url": "https://oceanexplorer.noaa.gov/faqs/",
+                    "video_credit": "NOAA OCEAN EXPLORATION",
+                }
         if len(items) < 100:
             break
+
+
+def _fetch_noaa_video(
+    query: str, media_type: str, cache_dir: Path, used_ids: set[str], registry_path: Path,
+    record_usage: bool, session: requests.Session, *, require_video: bool = True, min_duration: float = 0.0,
+) -> tuple[Path, str] | None:
+    if media_type != "video":
+        return None
+    for clip in noaa_video_segments(query, session, min_duration):
+        asset_id = clip["source_id"]
+        path = cache_dir / f"{asset_id}.mp4"
+        result = _download_and_register(session, clip["download_url"], path, asset_id, "video",
+                                        used_ids, registry_path, record_usage, max_bytes=256 * 1024**2)
+        if result is not None:
+            _NASA_SELECTED_METADATA[path.name] = clip
+            return result
     return None
 
 
@@ -593,6 +633,13 @@ def _fetch_openverse_media(
                     session, url, out_file, ov_id, "image", used_ids, registry_path, record_usage
                 )
                 if res is not None:
+                    creator = item.get("creator")
+                    _NASA_SELECTED_METADATA[out_file.name] = {
+                        "provider": item.get("source") or "Openverse", "title": item.get("title"),
+                        "source_id": ov_raw_id, "source_url": item.get("foreign_landing_url"),
+                        "license": " ".join(filter(None, (item.get("license"), item.get("license_version")))).upper(),
+                        "license_url": item.get("license_url"), "video_credit": creator or "Openverse",
+                    }
                     return res
         except Exception as exc:
             print(f"Openverse request failed for {q!r}: {type(exc).__name__}")
@@ -652,6 +699,7 @@ def _fetch_pexels_media(
                         session, files[0]["link"], out_file, pid, "video", used_ids, registry_path, record_usage
                     )
                     if res is not None:
+                        _NASA_SELECTED_METADATA[out_file.name] = _stock_source(vid, "Pexels")
                         return res
                 if not payload.get("next_page"):
                     break
@@ -683,6 +731,7 @@ def _fetch_pexels_media(
                     session, url, out_file, pid, "image", used_ids, registry_path, record_usage
                 )
                 if res is not None:
+                    _NASA_SELECTED_METADATA[out_file.name] = _stock_source(photo, "Pexels")
                     return res
             if not payload.get("next_page"):
                 break
@@ -730,6 +779,7 @@ def _fetch_pixabay_media(
                         session, url, out_file, pid, "video", used_ids, registry_path, record_usage
                     )
                     if res is not None:
+                        _NASA_SELECTED_METADATA[out_file.name] = _stock_source(hit, "Pixabay")
                         return res
         if require_video:
             return None
@@ -753,6 +803,7 @@ def _fetch_pixabay_media(
                     session, url, out_file, pid, "image", used_ids, registry_path, record_usage
                 )
                 if res is not None:
+                    _NASA_SELECTED_METADATA[out_file.name] = _stock_source(hit, "Pixabay")
                     return res
     except Exception as exc:
         print(f"Pixabay {media_type} request failed for {query!r}: {type(exc).__name__}")
@@ -768,6 +819,7 @@ def _fetch_media_candidate(
     nasa_only: bool = False,
     require_video: bool = False,
     min_duration: float = 0.0,
+    prefer_archive: bool = False,
 ) -> tuple[Path, str]:
     """
     Download a Public Domain / CC video or image matching `query`, skipping any asset ID in `used_ids`.
@@ -797,6 +849,9 @@ def _fetch_media_candidate(
                                             _fetch_nasa_science_video, _fetch_wikimedia_video,
                                             _fetch_additional_archive_video]
         )
+        if prefer_archive and not nasa_only:
+            video_providers = [_fetch_noaa_video, _fetch_additional_archive_video, _fetch_nasa_science_video,
+                               _fetch_wikimedia_video, _fetch_pexels_media, _fetch_pixabay_media]
         for provider in video_providers:
             result = attempt(provider, query, "video", cache_dir, used_ids, registry_path,
                               record_usage, session, require_video=True,
@@ -810,7 +865,7 @@ def _fetch_media_candidate(
             raise RuntimeError(f"No unused NASA media for {query!r}")
         return result
 
-    if _is_ocean_query(query):
+    if _is_ocean_query(query) or prefer_archive:
         providers = [
             partial(attempt, _fetch_pexels_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
             partial(attempt, _fetch_pixabay_media, query, media_type, cache_dir, used_ids, registry_path, record_usage, session),
@@ -866,7 +921,8 @@ def similar_image(signature: str, exclusions: set[str]) -> bool:
                for old in exclusions if old.startswith("dhash:"))
 
 
-def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=True, *, strict=False, nasa_only=False, require_video=False, min_duration=0.0):
+def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=True, *, strict=False, nasa_only=False,
+                     require_video=False, min_duration=0.0, require_source=False):
     """Reserve globally unique sources by provider ID, file name and content hash.
 
     Strict documentary renders stop when real sources are exhausted. They never
@@ -881,13 +937,23 @@ def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=T
             before_candidate = excluded.copy()
             if require_video:
                 path, kind = _fetch_media_candidate(query, "video", cache_dir, excluded, False,
-                                                   nasa_only=nasa_only, require_video=True, min_duration=min_duration)
+                                                   nasa_only=nasa_only, require_video=True, min_duration=min_duration,
+                                                   prefer_archive=require_source)
                 if kind != "video":
                     raise RuntimeError(f"Video footage required for {query!r}")
             elif nasa_only:
                 path, kind = _fetch_media_candidate(query, media_type, cache_dir, excluded, False, nasa_only=True)
             else:
-                path, kind = _fetch_media_candidate(query, media_type, cache_dir, excluded, False)
+                path, kind = _fetch_media_candidate(query, media_type, cache_dir, excluded, False,
+                                                   prefer_archive=require_source)
+            if require_source:
+                source = selected_media_source(path)
+                if (not all(source.get(key) for key in ("source_url", "license", "video_credit"))
+                        or source["license"] not in {"Public domain", "CC0", "CC BY 4.0", "CC BY 3.0",
+                                                     "CC0 1.0", "PDM 1.0", "Pexels Content License",
+                                                     "Pixabay Content License"}):
+                    excluded.add("file:" + path.name)
+                    continue
             if kind == "video" and min_duration > 0:
                 import imageio_ffmpeg
                 from drift_beyond.infrastructure.ffmpeg import get_media_duration

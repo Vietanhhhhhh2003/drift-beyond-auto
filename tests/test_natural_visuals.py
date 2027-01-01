@@ -17,6 +17,13 @@ class NaturalVisualTests(unittest.TestCase):
             self.assertAlmostEqual(sum(d for kind, d in plan if kind == 'video') / duration, 0.8)
             self.assertTrue(all(0 < d <= 16 for _, d in plan))
 
+    def test_extended_archive_uses_long_uncut_shots_and_preserves_ratio(self):
+        plan = footage_plan(4 * 3600, extended_archive=True)
+        footage = [seconds for kind, seconds in plan if kind == "video"]
+        self.assertEqual(len(footage), 96)
+        self.assertEqual(sum(footage), 192 * 60)
+        self.assertEqual(sum(seconds for _, seconds in plan), 4 * 3600)
+
     def test_captions_stop_before_sleep_portion(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'voice.srt'

@@ -68,6 +68,30 @@ inside the frame, with a separate source caption when metadata is available.
 Parallax is disabled for documentary sources; any future use must be restricted
 to explicitly identified illustrations.
 
+### The Last Light
+
+The January series uses a separate, source-linked draft and preview workflow.
+[The episode audit](THE_LAST_LIGHT_2027_01_AUDIT.md) lists the approved briefs,
+research and archive leads. Draft The Last Light checkpoints each scene and
+exports the completed script as an artifact. Preview The Last Light accepts that
+run ID and episode number and renders the long video, Shorts and source records
+without YouTube credentials. For a local copy, run
+`python run_long_pipeline.py --review-episode path/to/draft.json --out output/review`.
+
+The series uses longer observational shots of up to 120 seconds, splitting a shot
+into distinct clips if the longer footage is unavailable. The time split remains
+80% footage and 20% graphics or archive images. Each episode includes an original
+qualitative diagram in its opening section. Archive lookups still need real clips
+with attributable source and license records. A complete script artifact is a
+review draft. Queue a script for the ordinary publishing workflow after checking
+its rendered evidence, subtitles, credits and companion Shorts.
+
+The historical source backfill recovers provider IDs and lookup URLs where the
+original filenames or registry support them. Recovered Pexels URLs are API
+references and do not establish individual creator credit. Recovered NASA
+records need individual rights review. New long videos, Shorts and thumbnails
+keep their selected source metadata with the render.
+
 Shots use 0.25-second fades through black, preserving narration and chapter timing.
 Chapter titles and the mascot appear only during the first six seconds of a chapter.
 Up to two statistic captions follow their spoken sentences during the opening

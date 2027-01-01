@@ -6,6 +6,7 @@ from drift_beyond.domain.schemas import load_episode
 from drift_beyond.paths import PROJECT_ROOT
 
 import argparse
+import json
 from datetime import date, datetime
 from functools import partial
 from collections.abc import Callable
@@ -17,6 +18,7 @@ import shutil
 from pathlib import Path
 
 from drift_beyond.infrastructure.queue import cleanup_uploaded_files, load_published_titles, save_published_titles
+from drift_beyond.infrastructure.runtime_state import atomic_json
 from drift_beyond.application.content_generation import collect_existing_titles, generate_long_episode, is_duplicate_title
 from drift_beyond.rendering.shorts import build_short
 from drift_beyond.rendering.sleep import build_long_from_episode
@@ -54,11 +56,19 @@ def publish_episode(ep_path: Path, out: Path, *, privacy: str, root: Path, keep_
     for part in range(1, len(slots)):
         slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", ep_path.stem).strip("_")
         short_mp4 = out / f"{slug}_short_{part:02d}.mp4"
+        def render_short(part_number: int = part, video: Path = short_mp4) -> Path:
+            result = build_short(ep_path, out, part=part_number)
+            manifest = video.with_suffix(".visuals.json")
+            if manifest.is_file():
+                atomic_json(root / "queue" / "media_history" / f"{video.stem}.json",
+                            json.loads(manifest.read_text(encoding="utf-8")))
+            return result
+
         publish_slot(journal, f"short_{part}", UploadOptions(
             video=short_mp4, privacy=privacy, related_url=f"https://youtu.be/{long_id}",
             secrets=root / "client_secrets.json", token=root / "youtube_token.json",
             auto_comment=f'Find "{data["title"]}" on Drift Beyond. Which mystery should we explore next?'),
-            partial(build_short, ep_path, out, part=part), youtube)
+            render_short, youtube)
     history = root / "queue" / "published_history.json"
     titles = load_published_titles(history)
     titles.add(data["title"].strip().lower())
@@ -128,6 +138,7 @@ def run_cli() -> None:
     parser.add_argument("--campaign-through", type=date.fromisoformat,
                         help="Through this Vietnam calendar date, select 3–5 hour episodes with 4–5 Shorts.")
     parser.add_argument("--companion-recipe", type=Path, help="Publish two extra Shorts for a completed documentary.")
+    parser.add_argument("--review-episode", type=Path, help="Render a draft and its Shorts locally for review without uploading.")
     files = parser.add_mutually_exclusive_group()
     files.add_argument("--keep-files", dest="keep_files", action="store_true", default=True)
     files.add_argument("--cleanup", dest="keep_files", action="store_false")
@@ -136,6 +147,21 @@ def run_cli() -> None:
 
     if args.parts is not None and args.parts < 1:
         parser.error("--parts must be positive")
+    if args.review_episode:
+        if args.companion_recipe:
+            parser.error("--review-episode and --companion-recipe cannot be combined")
+        data = load_episode(args.review_episode)
+        if args.dry_run:
+            print(f"Dry run: would render review copies for {data['title']}")
+            return
+        if args.out.resolve() == (base_dir / "output").resolve():
+            args.out = args.out / "review"
+        with publisher_lock(base_dir):
+            build_long_from_episode(args.review_episode, args.out / f"{args.review_episode.stem}.mp4",
+                                    resume=True, write_history=False)
+            for number in range(1, min(5, len(data.get("short_clips", []))) + 1):
+                build_short(args.review_episode, args.out, part=number)
+        return
     with (nullcontext() if args.dry_run else publisher_lock(base_dir)):
         if args.companion_recipe:
             publish_additional_shorts(args.companion_recipe, args.out, base_dir, dry_run=args.dry_run)

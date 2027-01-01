@@ -1,0 +1,62 @@
+name: Preview The Last Light
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft_run:
+        description: 'Run ID from Draft The Last Light'
+        type: string
+        required: true
+      episode:
+        description: 'Episode number from 1 to 22'
+        type: number
+        required: true
+      draft_attempt:
+        description: 'Attempt number of the draft run'
+        type: number
+        default: 1
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          pip install -r requirements.lock
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.draft_run }}
+          name: last-light-draft-${{ inputs.episode }}-attempt-${{ inputs.draft_attempt }}
+          path: output/draft
+      - name: Render only the requested source-linked review draft
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          EPISODE_NUMBER: ${{ inputs.episode }}
+        run: |
+          shopt -s nullglob
+          printf -v episode '%02d' "$EPISODE_NUMBER"
+          drafts=(output/draft/scripts/long_202701*_the_last_light_"${episode}"_*.json)
+          if [ "${#drafts[@]}" -ne 1 ]; then
+            echo "The draft artifact must contain one finished script for this episode."
+            exit 1
+          fi
+          python -u run_long_pipeline.py --review-episode "${drafts[0]}" --out output/review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: last-light-review-${{ inputs.episode }}-attempt-${{ github.run_attempt }}
+          path: output/review/
+          if-no-files-found: warn
+          retention-days: 14

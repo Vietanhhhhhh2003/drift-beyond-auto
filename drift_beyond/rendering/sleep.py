@@ -27,14 +27,14 @@ from drift_beyond.infrastructure.runtime_state import atomic_json
 from drift_beyond.infrastructure.ffmpeg import get_media_duration, run_cmd
 from drift_beyond.infrastructure.speech import synthesize_tts
 from drift_beyond.rendering.mascot import ensure_space_mascot
-from drift_beyond.infrastructure.media import fetch_nasa_media
+from drift_beyond.infrastructure.media import fetch_nasa_media, selected_media_source
 from drift_beyond.rendering.thumbnail import generate_thumbnail
 from drift_beyond.infrastructure.content_history import check_episode_uniqueness
 from drift_beyond.infrastructure.queue import load_published_titles
 from drift_beyond.domain.media_selection import is_earth_moon_query, broader_visual_queries
 from drift_beyond.rendering.settings import FPS
 from drift_beyond.rendering.editorial import SentenceCue, STYLE_VERSION, TRANSITION_SECONDS, footage_plan, archive_label, sentence_cues, text_card
-from drift_beyond.infrastructure.media import _NASA_SELECTED_METADATA
+from drift_beyond.rendering.ocean_diagrams import draw_ocean_diagram
 
 WIDTH = 1280
 HEIGHT = 720
@@ -348,6 +348,9 @@ def _render_scheduled_parts(
     cues_by_part: dict[int, list[SentenceCue]] | None = None,
     context_queries_by_part: dict[int, list[str]] | None = None,
     limit_bitrate: bool = False,
+    extended_archive: bool = False,
+    write_history: bool = True,
+    original_diagram: tuple[int, str] | None = None,
 ) -> tuple[list[str], Path | None]:
     """Render a montage of distinct visuals for each narrated part."""
     if visual_seconds <= 0:
@@ -376,9 +379,13 @@ def _render_scheduled_parts(
         overlay_png = create_part_overlay_png(p_idx, total_parts, ep_title, next_title, work / f"part_ov_{p_idx:02d}.png")
         visual_clips: list[Path] = []
         part_media: set[Path] = set()
-        exhausted_queries: set[tuple[str, str, float]] = set()
-        plan = footage_plan(use_dur, visual_seconds)
-        visuals_per_part = len(plan)
+        exhausted_queries: set[tuple[str, str, float, int]] = set()
+        plan: list[tuple[str, int]] = []
+        boundary = 0.0
+        for kind, seconds in footage_plan(use_dur, visual_seconds, extended_archive=extended_archive):
+            frames = round((boundary + seconds) * FPS) - round(boundary * FPS)
+            plan.append((kind, frames))
+            boundary += seconds
         explicit_context = (context_queries_by_part or {}).get(p_idx, [])
         queries = list(dict.fromkeys([
             part_query, *explicit_context,
@@ -388,25 +395,52 @@ def _render_scheduled_parts(
         lunar = is_earth_moon_query(part_query)
         if lunar:
             queries.extend(["Apollo Moon", "lunar surface", "Moon geology"])
-        for visual_idx, (planned_type, planned_duration) in enumerate(plan, start=1):
+        visual_idx, start_frame = 1, 0
+        while visual_idx <= len(plan):
             prior = previous.get((p_idx, visual_idx))
             visual_clip = work / f"part_{p_idx:02d}_visual_{visual_idx:02d}.mp4"
-            shot_duration = (round(visual_idx * planned_duration * FPS) - round((visual_idx - 1) * planned_duration * FPS)) / FPS
+            planned_type, frames = plan[visual_idx - 1]
             require_video = planned_type == "video"
+            if (extended_archive and require_video and prior
+                    and prior.get("start_frame") == start_frame and prior.get("media_type") == "video"):
+                prior_frames = round(prior["duration"] * FPS)
+                if 0 < prior_frames < frames:
+                    plan[visual_idx - 1:visual_idx] = [("video", prior_frames), ("video", frames - prior_frames)]
+                    frames = prior_frames
+            shot_duration = frames / FPS
             if (prior and prior.get("style_version") == VISUAL_STYLE_VERSION
                     and prior.get("media_type") == planned_type
+                    and (not extended_archive or (prior.get("start_frame") == start_frame and prior.get("source_url")
+                                                  and prior.get("license")))
                     and abs(prior["duration"] - shot_duration) < 0.01 and visual_clip.is_file()):
                 actual = get_media_duration(ffmpeg_exe, visual_clip)
                 if abs(actual - shot_duration) < 0.2:
                     visual_clips.append(visual_clip)
                     manifest.append(prior)
                     part_media.add((cache_dir / prior["source"]).resolve())
-                    print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{visuals_per_part}] Reusing verified render")
+                    print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{len(plan)}] Reusing verified render")
+                    visual_idx += 1
+                    start_frame += frames
                     continue
             # Preserve the footage ratio when only shorter, unused archive clips remain.
             rates = (1.0, 0.75) if require_video else (1.0,)
-            for playback_factor, query in ((rate, query) for rate in rates for query in queries):
-                query_key = (query, planned_type, playback_factor)
+            original = original_diagram if p_idx == 1 and not require_video and not any(
+                entry.get("provider") == "Drift Beyond" for entry in manifest) else None
+            native_metadata = None
+            search_order = [(1.0, "Original explanatory diagram")] if original else [
+                (rate, query) for rate in rates for query in queries]
+            for playback_factor, query in search_order:
+                if original:
+                    diagram_index, reference_url = original
+                    media_path = work / f"ocean_diagram_{diagram_index:02d}.png"
+                    draw_ocean_diagram(diagram_index, media_path, _load_font(42, bold=True), _load_font(22))
+                    resolved_type = "image"
+                    native_metadata = {"provider": "Drift Beyond", "source_id": f"the-last-light-{diagram_index:02d}",
+                                       "source_url": reference_url, "license": "Original Drift Beyond graphic",
+                                       "video_credit": "DRIFT BEYOND / DIAGRAM",
+                                       "title": "Qualitative diagram based on the cited research"}
+                    break
+                query_key = (query, planned_type, playback_factor, frames if require_video else 0)
                 if query_key in exhausted_queries:
                     continue
                 try:
@@ -416,6 +450,7 @@ def _render_scheduled_parts(
                         nasa_only=lunar,
                         require_video=require_video,
                         min_duration=shot_duration * playback_factor if require_video else 0.0,
+                        **({"require_source": True} if extended_archive else {}),
                     )
                     if resolved_type != planned_type:
                         raise RuntimeError(f"Expected {planned_type}, received {resolved_type}")
@@ -424,26 +459,32 @@ def _render_scheduled_parts(
                     print(f"No usable {planned_type} for {query!r}: {exc}")
                     exhausted_queries.add(query_key)
             else:
+                if extended_archive and require_video and frames > 32 * FPS:
+                    half = frames // 2
+                    plan[visual_idx - 1:visual_idx] = [("video", half), ("video", frames - half)]
+                    print(f"Splitting {shot_duration:.1f}s footage request for {part_query!r}")
+                    continue
                 raise RuntimeError(f"Unused documentary sources exhausted for {part_query!r}")
             if media_path.resolve() in part_media:
                 raise RuntimeError(f"Repeated visual in Part {p_idx}: {media_path.name}")
             part_media.add(media_path.resolve())
             used_media_ids.add(f"local:{media_path.resolve()}")
-            print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{visuals_per_part}] "
+            print(f"[Part {p_idx}/{total_parts}, visual {visual_idx}/{len(plan)}] "
                   f"{ep_title} ({resolved_type}: {media_path.name})")
-            shot_start = round((visual_idx - 1) * planned_duration * FPS) / FPS
+            shot_start = start_frame / FPS
             cues: list[SentenceCue] = [{"text": cue["text"], "start": cue["start"] - shot_start, "end": cue["end"] - shot_start}
                     for cue in (cues_by_part or {}).get(p_idx, [])
                     if shot_start <= cue["start"] and cue["end"] <= shot_start + shot_duration]
-            metadata = _NASA_SELECTED_METADATA.get(media_path.name, {})
-            illustrative = query != part_query and query in context_queries
+            metadata = native_metadata or selected_media_source(media_path)
+            illustrative = native_metadata is not None or query != part_query and query in context_queries
             illustration_caption = ("ILLUSTRATIVE FOOTAGE / " if require_video else "ILLUSTRATIVE IMAGE / ") + query.upper() if illustrative else None
             video_credit = metadata.get("video_credit")
-            playback_rate = metadata.get("playback_rate", 1.0)
+            original_playback_rate = float(metadata.get("playback_rate", 1.0))
+            playback_rate = original_playback_rate
             if playback_factor < 1.0:
                 duration = get_media_duration(ffmpeg_exe, media_path) / playback_rate
                 playback_rate *= min(1.0, duration / shot_duration)
-                if playback_rate < metadata.get("playback_rate", 1.0):
+                if playback_rate < original_playback_rate:
                     rate_label = f"Playback at {playback_rate:.2f}x"
                     video_credit = f"{video_credit} / {rate_label}" if video_credit else rate_label
             caption = "ARCHIVE IMAGE"
@@ -457,13 +498,16 @@ def _render_scheduled_parts(
                                     playback_rate=playback_rate, limit_bitrate=limit_bitrate)
             visual_clips.append(visual_clip)
             manifest.append({"part": p_idx, "visual": visual_idx, "query": query,
-                             "source": media_path.name, "duration": shot_duration,
+                             "source": media_path.name, "duration": shot_duration, "start_frame": start_frame,
                              "media_type": resolved_type, "style_version": VISUAL_STYLE_VERSION,
                              "illustrative": illustrative, "source_label": illustration_caption or video_credit or caption,
                              **({"credit": video_credit} if video_credit else {}),
-                             **{key: metadata[key] for key in ("provider", "source_url", "license") if key in metadata},
+                             **{key: metadata[key] for key in ("provider", "source_url", "source_id", "license", "license_url")
+                                if metadata.get(key)},
                              **({"playback_rate": playback_rate} if playback_rate != 1.0 else {})})
             atomic_json(manifest_path, manifest)
+            visual_idx += 1
+            start_frame += frames
         visual_list = work / f"part_{p_idx:02d}_visuals.txt"
         visual_list.write_text("\n".join(f"file '{p.name}'" for p in visual_clips), encoding="utf-8")
         if thumb_bg_frame is None:
@@ -498,14 +542,13 @@ def _render_scheduled_parts(
     concat_list = work / "parts_concat.txt"
     concat_list.write_text("\n".join(f"file '{p.name}'" for p in part_mp4s), encoding="utf-8")
     run_cmd([ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(out_mp4)])
-    history = PROJECT_ROOT / "queue" / "media_history"
-    history.mkdir(parents=True, exist_ok=True)
     atomic_json(manifest_path, manifest)
-    atomic_json(history / f"{out_mp4.stem}.json", manifest)
+    if write_history:
+        atomic_json(PROJECT_ROOT / "queue" / "media_history" / f"{out_mp4.stem}.json", manifest)
     return chapters_meta, thumb_bg_frame
 
 
-def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = False) -> Path:
+def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = False, write_history: bool = True) -> Path:
     """Build an animated dark-screen documentary from one multi-chapter episode."""
     base_dir = PROJECT_ROOT
     data = load_episode(ep_path)
@@ -551,8 +594,13 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
         if not isinstance(queries, list) or any(not isinstance(q, str) or not q.strip() for q in queries):
             raise ValueError("context_visual_queries must contain non-empty search strings")
         context_queries_by_part[idx] = [q.strip() for q in queries]
+    last_light = data.get("series") == "the_last_light"
+    episode_number = re.search(r"_the_last_light_(\d\d)_", slug) if last_light else None
+    original_diagram = (int(episode_number[1]), data["source_links"][0]) if episode_number else None
     chapters_meta, _ = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4, resume=resume, cues_by_part=cues_by_part,
-                                             context_queries_by_part=context_queries_by_part, limit_bitrate=extended)
+                                             context_queries_by_part=context_queries_by_part, limit_bitrate=extended,
+                                             extended_archive=last_light, write_history=write_history,
+                                             original_diagram=original_diagram)
     if extended:
         total_seconds = get_media_duration(ffmpeg_exe, out_mp4)
         if not 3 * 3600 <= total_seconds <= 5 * 3600:
@@ -565,11 +613,10 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
     manifest_path = out_mp4.with_suffix(".visuals.json")
     if manifest_path.is_file():
         visuals = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if any(visual.get("license") == "CC BY 4.0" for visual in visuals):
-            desc += "\n\nCC BY 4.0 archival footage is excerpted and credited on screen. "
-            desc += "https://creativecommons.org/licenses/by/4.0/"
-            if repository := os.getenv("GITHUB_REPOSITORY"):
-                desc += f"\nSource entries: https://github.com/{repository}/blob/main/queue/media_history/{quote(out_mp4.stem)}.json"
+        if any(str(visual.get("license", "")).startswith("CC BY ") for visual in visuals):
+            desc += "\n\nCreative Commons archival material is excerpted and credited on screen."
+        if write_history and (repository := os.getenv("GITHUB_REPOSITORY")):
+            desc += f"\nSource entries: https://github.com/{repository}/blob/main/queue/media_history/{quote(out_mp4.stem)}.json"
     tags = ", ".join(data.get("tags", ["space documentary", "sleep documentary", "drift beyond"]))
     meta = out_mp4.with_name(f"{out_mp4.stem}_youtube_meta.txt")
     meta.write_text(
@@ -581,6 +628,14 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
     target_thumb = out_mp4.with_name(f"{out_mp4.stem}_thumbnail.jpg")
     if gen_thumb.is_file() and gen_thumb != target_thumb:
         shutil.move(str(gen_thumb), str(target_thumb))
+    thumb_source = gen_thumb.with_suffix(".source.json")
+    if thumb_source.is_file():
+        target_source = target_thumb.with_suffix(".source.json")
+        if thumb_source != target_source:
+            thumb_source.replace(target_source)
+        if write_history:
+            atomic_json(PROJECT_ROOT / "queue" / "media_history" / f"{out_mp4.stem}.thumbnail.json",
+                        json.loads(target_source.read_text(encoding="utf-8")))
 
     total_mins = total_seconds / 60.0
     print(f"Created {total_mins:.1f}m Long Documentary ({len(scheduled)} chapters) -> {out_mp4}")

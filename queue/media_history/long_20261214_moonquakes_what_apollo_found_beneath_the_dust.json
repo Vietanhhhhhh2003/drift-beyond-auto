@@ -5,7 +5,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_a8f019a170.jpg",
     "duration": 32.0,
-    "sha256": "edad582692372de2127732f36ff5d3681171ce10b50802ba35cd7d86d6a97e7c"
+    "sha256": "edad582692372de2127732f36ff5d3681171ce10b50802ba35cd7d86d6a97e7c",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900966",
+    "source_url": "https://images.nasa.gov/details/6900966",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -13,7 +17,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_aaeb226136.jpg",
     "duration": 32.0,
-    "sha256": "7145ee0d729c232331ac48f6a1f32b18ad222f61eebe7a38b58e063e1eff0fe0"
+    "sha256": "7145ee0d729c232331ac48f6a1f32b18ad222f61eebe7a38b58e063e1eff0fe0",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S72-37260",
+    "source_url": "https://images.nasa.gov/details/S72-37260",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -21,7 +29,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_1a86bfcbfe.jpg",
     "duration": 32.0,
-    "sha256": "f4fbc3ba564d7d8d7986140680823f8c10da3927e046d25489e2434c536369d0"
+    "sha256": "f4fbc3ba564d7d8d7986140680823f8c10da3927e046d25489e2434c536369d0",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S72-37259",
+    "source_url": "https://images.nasa.gov/details/S72-37259",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -29,7 +41,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_f88dc5d85f.jpg",
     "duration": 32.0,
-    "sha256": "0b7957ebfd3ba78c9143c604de573e09198835a1506f726813620d48870d0eab"
+    "sha256": "0b7957ebfd3ba78c9143c604de573e09198835a1506f726813620d48870d0eab",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as16-113-18347",
+    "source_url": "https://images.nasa.gov/details/as16-113-18347",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -37,7 +53,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_8a151d7b2c.jpg",
     "duration": 32.0,
-    "sha256": "9bd75dcd19ad81b21f5f73aefe321ca94a470f5d3dabbc020d02522596b10adc"
+    "sha256": "9bd75dcd19ad81b21f5f73aefe321ca94a470f5d3dabbc020d02522596b10adc",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S71-41422",
+    "source_url": "https://images.nasa.gov/details/S71-41422",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -45,7 +65,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_1781f22cfa.jpg",
     "duration": 32.0,
-    "sha256": "2c00673d9cd4b5a371423e3659430e18858017f73004563f934ece8618a98f9a"
+    "sha256": "2c00673d9cd4b5a371423e3659430e18858017f73004563f934ece8618a98f9a",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-67-09376",
+    "source_url": "https://images.nasa.gov/details/as14-67-09376",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -53,7 +77,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_3cfac5d86b.jpg",
     "duration": 32.0,
-    "sha256": "ca340dbeac8684f30e77728214949d2e8fd06553843d10c1a8019880774c72d3"
+    "sha256": "ca340dbeac8684f30e77728214949d2e8fd06553843d10c1a8019880774c72d3",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S71-17609",
+    "source_url": "https://images.nasa.gov/details/S71-17609",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -61,7 +89,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_ab1a2ffa7e.jpg",
     "duration": 32.0,
-    "sha256": "f8d76ead29f384103dcbeec4da3235f8cdfb71bb768a8f791df58071b4fc9b75"
+    "sha256": "f8d76ead29f384103dcbeec4da3235f8cdfb71bb768a8f791df58071b4fc9b75",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-37-5551",
+    "source_url": "https://images.nasa.gov/details/as11-37-5551",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -69,7 +101,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_1d07c8ef34.jpg",
     "duration": 32.0,
-    "sha256": "2f904f1a2a7aaf11b79c83a4bade9eb4eaa5a2d866b33dc887bdd5b47a31ae5b"
+    "sha256": "2f904f1a2a7aaf11b79c83a4bade9eb4eaa5a2d866b33dc887bdd5b47a31ae5b",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-40-5942",
+    "source_url": "https://images.nasa.gov/details/as11-40-5942",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -77,7 +113,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_d7857c39dc.jpg",
     "duration": 32.0,
-    "sha256": "0ce3535127d98db596e829cce6bef807813636b4d8bfd9ee71f55a9686ad76e8"
+    "sha256": "0ce3535127d98db596e829cce6bef807813636b4d8bfd9ee71f55a9686ad76e8",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-40-5951",
+    "source_url": "https://images.nasa.gov/details/as11-40-5951",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -85,7 +125,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_84e28336bc.jpg",
     "duration": 32.0,
-    "sha256": "242dc350597e49cea0c9cbbbc6d85e5ddadbe4a4ed9a1cb147f08c49382d8999"
+    "sha256": "242dc350597e49cea0c9cbbbc6d85e5ddadbe4a4ed9a1cb147f08c49382d8999",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S71-19509",
+    "source_url": "https://images.nasa.gov/details/S71-19509",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -93,7 +137,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_04e8e0fc21.jpg",
     "duration": 32.0,
-    "sha256": "d347754c16b616f8baad222d236616e8d16f9746117bab3ff6b3fd6443ddb1d7"
+    "sha256": "d347754c16b616f8baad222d236616e8d16f9746117bab3ff6b3fd6443ddb1d7",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S71-15273",
+    "source_url": "https://images.nasa.gov/details/S71-15273",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -101,7 +149,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_85af7b233d.jpg",
     "duration": 32.0,
-    "sha256": "157d7979169acfa2646be6375dbc4e558c98a348af981fcbb244ab1a81c479d0"
+    "sha256": "157d7979169acfa2646be6375dbc4e558c98a348af981fcbb244ab1a81c479d0",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-67-09361",
+    "source_url": "https://images.nasa.gov/details/as14-67-09361",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -109,7 +161,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_1580915624.jpg",
     "duration": 32.0,
-    "sha256": "fe8f83d0fd43eac286df1430d53f3960ce694fab0da8788fd194cb4cb1e6a7fc"
+    "sha256": "fe8f83d0fd43eac286df1430d53f3960ce694fab0da8788fd194cb4cb1e6a7fc",
+    "provider": "NASA Image and Video Library",
+    "source_id": "KSC-as11-40-5927",
+    "source_url": "https://images.nasa.gov/details/KSC-as11-40-5927",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -117,7 +173,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_eae7d030af.jpg",
     "duration": 32.0,
-    "sha256": "a7f779f26661d69a15ce986865e3d0bc59f6bca2e4d414c55a1b79569685dbf1"
+    "sha256": "a7f779f26661d69a15ce986865e3d0bc59f6bca2e4d414c55a1b79569685dbf1",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as12-47-6918",
+    "source_url": "https://images.nasa.gov/details/as12-47-6918",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -125,7 +185,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_3892551813.jpg",
     "duration": 32.0,
-    "sha256": "6bce402a291f95e9d5b49cc6bf89407bab674366f76c57e7fd2b48e5dd2a2b29"
+    "sha256": "6bce402a291f95e9d5b49cc6bf89407bab674366f76c57e7fd2b48e5dd2a2b29",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S72-55065",
+    "source_url": "https://images.nasa.gov/details/S72-55065",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -133,7 +197,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_d5b0cd0a2b.jpg",
     "duration": 32.0,
-    "sha256": "c5e9863b848ab237f0eb9a38788e3141959296ee3e0c37c55832c1e6e84c98f6"
+    "sha256": "c5e9863b848ab237f0eb9a38788e3141959296ee3e0c37c55832c1e6e84c98f6",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S69-39587",
+    "source_url": "https://images.nasa.gov/details/S69-39587",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -141,7 +209,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_2a56dd6090.jpg",
     "duration": 32.0,
-    "sha256": "abe0ce008ecea67dbb0b0e2806b83a93b354faeb2243f97c6a11d3466ec0f57e"
+    "sha256": "abe0ce008ecea67dbb0b0e2806b83a93b354faeb2243f97c6a11d3466ec0f57e",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S69-39588",
+    "source_url": "https://images.nasa.gov/details/S69-39588",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -149,7 +221,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_ed03ceed93.jpg",
     "duration": 32.0,
-    "sha256": "dae49fadc007726929c4c9ad52971177d2f78a6eaff84f19aa9b581771acfae8"
+    "sha256": "dae49fadc007726929c4c9ad52971177d2f78a6eaff84f19aa9b581771acfae8",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-40-5948",
+    "source_url": "https://images.nasa.gov/details/as11-40-5948",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -157,7 +233,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_bcf7f8b4cf.jpg",
     "duration": 32.0,
-    "sha256": "a5e35ebe892f01d558feedadab5c550d7f6e7471d908d135d1c5df81a4de1709"
+    "sha256": "a5e35ebe892f01d558feedadab5c550d7f6e7471d908d135d1c5df81a4de1709",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900959",
+    "source_url": "https://images.nasa.gov/details/6900959",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -165,7 +245,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_0560beefb0.jpg",
     "duration": 32.0,
-    "sha256": "e9636071b0abc4a67b01207645b1e08520674b29781527db121fd18a45a7f8e1"
+    "sha256": "e9636071b0abc4a67b01207645b1e08520674b29781527db121fd18a45a7f8e1",
+    "provider": "NASA Image and Video Library",
+    "source_id": "7035876",
+    "source_url": "https://images.nasa.gov/details/7035876",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -173,7 +257,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_ae7cd9982a.jpg",
     "duration": 32.0,
-    "sha256": "6f587f3a8809b5ede67505d28233f87e7dcb0dfa90510e9c5074a6d498448e50"
+    "sha256": "6f587f3a8809b5ede67505d28233f87e7dcb0dfa90510e9c5074a6d498448e50",
+    "provider": "NASA Image and Video Library",
+    "source_id": "7036672",
+    "source_url": "https://images.nasa.gov/details/7036672",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -181,7 +269,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_fbd7d53ed4.jpg",
     "duration": 32.0,
-    "sha256": "107e6d9a66949712d73c81dc5deb5dae5409cd4de38dbed7811277a731a69906"
+    "sha256": "107e6d9a66949712d73c81dc5deb5dae5409cd4de38dbed7811277a731a69906",
+    "provider": "NASA Image and Video Library",
+    "source_id": "9312448",
+    "source_url": "https://images.nasa.gov/details/9312448",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -189,7 +281,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_4f65c77968.jpg",
     "duration": 32.0,
-    "sha256": "82be380a7c3e7ed035209e9ed084c6db7bdf2438e08cad2f4552618f337ee95a"
+    "sha256": "82be380a7c3e7ed035209e9ed084c6db7bdf2438e08cad2f4552618f337ee95a",
+    "provider": "NASA Image and Video Library",
+    "source_id": "7036668",
+    "source_url": "https://images.nasa.gov/details/7036668",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -197,7 +293,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_b880bbdf04.jpg",
     "duration": 32.0,
-    "sha256": "291ff09a92b707bf3a9e27ea58d4cf530bcb626a4ffc8abd618440aa1ee3e8ba"
+    "sha256": "291ff09a92b707bf3a9e27ea58d4cf530bcb626a4ffc8abd618440aa1ee3e8ba",
+    "provider": "NASA Image and Video Library",
+    "source_id": "0600897",
+    "source_url": "https://images.nasa.gov/details/0600897",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -205,7 +305,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_1fac264eba.jpg",
     "duration": 32.0,
-    "sha256": "399c4ec1cfc250962a8940f37e303b48218a6fda6bf63155ce984a9a95c1ab40"
+    "sha256": "399c4ec1cfc250962a8940f37e303b48218a6fda6bf63155ce984a9a95c1ab40",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900957",
+    "source_url": "https://images.nasa.gov/details/6900957",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -213,7 +317,11 @@
     "query": "Apollo seismic experiment",
     "source": "nasa_b46794727d.jpg",
     "duration": 32.0,
-    "sha256": "3ada89f799745e5e35360bb768c3c958b5dd20cc037f855fa3b42d70e22abb60"
+    "sha256": "3ada89f799745e5e35360bb768c3c958b5dd20cc037f855fa3b42d70e22abb60",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S72-03145",
+    "source_url": "https://images.nasa.gov/details/S72-03145",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 1,
@@ -221,7 +329,11 @@
     "query": "Apollo Moon",
     "source": "nasa_fe8de62d64.jpg",
     "duration": 32.0,
-    "sha256": "5a62a6dd9abf471ef2de216c4eade4e3c219ac2cc14354a992ea0941f2f9a4b8"
+    "sha256": "5a62a6dd9abf471ef2de216c4eade4e3c219ac2cc14354a992ea0941f2f9a4b8",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-42-6179",
+    "source_url": "https://images.nasa.gov/details/as11-42-6179",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -229,7 +341,11 @@
     "query": "Apollo booster impact",
     "source": "nasa_9290f88763.jpg",
     "duration": 32.0,
-    "sha256": "8de875674867ed2c0b03e80b0797e4879b87c6665cfa84c61b95cad670566666"
+    "sha256": "8de875674867ed2c0b03e80b0797e4879b87c6665cfa84c61b95cad670566666",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA12912",
+    "source_url": "https://images.nasa.gov/details/PIA12912",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -237,7 +353,11 @@
     "query": "Apollo booster impact",
     "source": "nasa_30911adf46.jpg",
     "duration": 32.0,
-    "sha256": "e4f125123086c82651dc16bfa01662ceac9297c91fcc8fec2a0c3e0bb2dd01b0"
+    "sha256": "e4f125123086c82651dc16bfa01662ceac9297c91fcc8fec2a0c3e0bb2dd01b0",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA12911",
+    "source_url": "https://images.nasa.gov/details/PIA12911",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -245,7 +365,11 @@
     "query": "Apollo Moon",
     "source": "nasa_5f7fb264aa.jpg",
     "duration": 32.0,
-    "sha256": "2984c36097cbbc56384ddc7c4a111ea2c2da5f20241d889e3c0e239857baa619"
+    "sha256": "2984c36097cbbc56384ddc7c4a111ea2c2da5f20241d889e3c0e239857baa619",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as08-14-2505",
+    "source_url": "https://images.nasa.gov/details/as08-14-2505",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -253,7 +377,11 @@
     "query": "Apollo Moon",
     "source": "nasa_b7dcd44c81.jpg",
     "duration": 32.0,
-    "sha256": "5d1250bd8ac340b400b34dca0cf892432bfcdf6b368cd530231a53bc86a19535"
+    "sha256": "5d1250bd8ac340b400b34dca0cf892432bfcdf6b368cd530231a53bc86a19535",
+    "provider": "NASA Image and Video Library",
+    "source_id": "9407069",
+    "source_url": "https://images.nasa.gov/details/9407069",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -261,7 +389,11 @@
     "query": "Apollo Moon",
     "source": "nasa_ac70e5791a.jpg",
     "duration": 32.0,
-    "sha256": "f0958079986f47cdb4a1ba88a644dd001a39e920f854e32102130ffa07df5ff0"
+    "sha256": "f0958079986f47cdb4a1ba88a644dd001a39e920f854e32102130ffa07df5ff0",
+    "provider": "NASA Image and Video Library",
+    "source_id": "9407070",
+    "source_url": "https://images.nasa.gov/details/9407070",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -269,7 +401,11 @@
     "query": "Apollo Moon",
     "source": "nasa_3db59c0445.jpg",
     "duration": 32.0,
-    "sha256": "1451fa75a460dd169825fc2ceab4df533be59527248b752075918ce0a1df9fc6"
+    "sha256": "1451fa75a460dd169825fc2ceab4df533be59527248b752075918ce0a1df9fc6",
+    "provider": "NASA Image and Video Library",
+    "source_id": "9407067",
+    "source_url": "https://images.nasa.gov/details/9407067",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -277,7 +413,11 @@
     "query": "Apollo Moon",
     "source": "nasa_57c6513676.jpg",
     "duration": 32.0,
-    "sha256": "8a51effff3f6f9d7d89e5aba0dc147bec8fa95c9a38884789ec90dc76fa55eeb"
+    "sha256": "8a51effff3f6f9d7d89e5aba0dc147bec8fa95c9a38884789ec90dc76fa55eeb",
+    "provider": "NASA Image and Video Library",
+    "source_id": "9407071",
+    "source_url": "https://images.nasa.gov/details/9407071",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -285,7 +425,11 @@
     "query": "Apollo Moon",
     "source": "nasa_c8202fcaf8.jpg",
     "duration": 32.0,
-    "sha256": "f115e6f08281c95330e70281e80d8e7b3a819cf398ab9bd2d65595327af341a2"
+    "sha256": "f115e6f08281c95330e70281e80d8e7b3a819cf398ab9bd2d65595327af341a2",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6901056",
+    "source_url": "https://images.nasa.gov/details/6901056",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -293,7 +437,11 @@
     "query": "Apollo Moon",
     "source": "nasa_02a8cf221b.jpg",
     "duration": 32.0,
-    "sha256": "87d837e619c52cd0573872e525d3c7ba1957baf6f4847211cede3e33671b2a7d"
+    "sha256": "87d837e619c52cd0573872e525d3c7ba1957baf6f4847211cede3e33671b2a7d",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900620",
+    "source_url": "https://images.nasa.gov/details/6900620",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -301,7 +449,11 @@
     "query": "Apollo Moon",
     "source": "nasa_13e657ce9b.jpg",
     "duration": 32.0,
-    "sha256": "d8cac8261b5062880fbaedc66e82cc1c113e9330a6490b55931d2b64435c7bfb"
+    "sha256": "d8cac8261b5062880fbaedc66e82cc1c113e9330a6490b55931d2b64435c7bfb",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900563",
+    "source_url": "https://images.nasa.gov/details/6900563",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -309,7 +461,11 @@
     "query": "Apollo Moon",
     "source": "nasa_c7359649bd.jpg",
     "duration": 32.0,
-    "sha256": "d01f0c48138b890e595f40b9fd5a75b6806351a7b81306ce2c91462f47e7c1bf"
+    "sha256": "d01f0c48138b890e595f40b9fd5a75b6806351a7b81306ce2c91462f47e7c1bf",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6901057",
+    "source_url": "https://images.nasa.gov/details/6901057",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -317,7 +473,11 @@
     "query": "Apollo Moon",
     "source": "nasa_c4cf72062d.jpg",
     "duration": 32.0,
-    "sha256": "190f72e5b0dc3293fef603fcd6474caddc26fb5265ff19dbab0047e038578db0"
+    "sha256": "190f72e5b0dc3293fef603fcd6474caddc26fb5265ff19dbab0047e038578db0",
+    "provider": "NASA Image and Video Library",
+    "source_id": "8902815",
+    "source_url": "https://images.nasa.gov/details/8902815",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -325,7 +485,11 @@
     "query": "Apollo Moon",
     "source": "nasa_f77f6d041c.jpg",
     "duration": 32.0,
-    "sha256": "808b344c3e38a37f6cb6685e3a94c23fa0d8f5dd12ace7a70f583b026bca30a8"
+    "sha256": "808b344c3e38a37f6cb6685e3a94c23fa0d8f5dd12ace7a70f583b026bca30a8",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as8-14-2392",
+    "source_url": "https://images.nasa.gov/details/as8-14-2392",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -333,7 +497,11 @@
     "query": "Apollo Moon",
     "source": "nasa_955a2a2107.jpg",
     "duration": 32.0,
-    "sha256": "d8026ea26abe996638508d5e5b24c38d9ec994c003b18cdacb88a7c47c2f84a9"
+    "sha256": "d8026ea26abe996638508d5e5b24c38d9ec994c003b18cdacb88a7c47c2f84a9",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as13-60-8703",
+    "source_url": "https://images.nasa.gov/details/as13-60-8703",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -341,7 +509,11 @@
     "query": "Apollo Moon",
     "source": "nasa_fa3e326381.jpg",
     "duration": 32.0,
-    "sha256": "9eac7c6fe2a9531a985e0d9fa23507694eed4b23c4ea9f50be9b0c7168aa84b1"
+    "sha256": "9eac7c6fe2a9531a985e0d9fa23507694eed4b23c4ea9f50be9b0c7168aa84b1",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-44-6667",
+    "source_url": "https://images.nasa.gov/details/as11-44-6667",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -349,7 +521,11 @@
     "query": "Apollo Moon",
     "source": "nasa_74b460b25f.jpg",
     "duration": 32.0,
-    "sha256": "194d6a1028ef98ad993554da6442b50593129046f40b03c9d0f568ffa209692c"
+    "sha256": "194d6a1028ef98ad993554da6442b50593129046f40b03c9d0f568ffa209692c",
+    "provider": "NASA Image and Video Library",
+    "source_id": "PIA13037",
+    "source_url": "https://images.nasa.gov/details/PIA13037",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -357,7 +533,11 @@
     "query": "Apollo Moon",
     "source": "nasa_07ee6b7326.jpg",
     "duration": 32.0,
-    "sha256": "e0b3d832c9ebc52b961cbed6f9b97a427883935a925f2dab72173c75cd589972"
+    "sha256": "e0b3d832c9ebc52b961cbed6f9b97a427883935a925f2dab72173c75cd589972",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900948",
+    "source_url": "https://images.nasa.gov/details/6900948",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -365,7 +545,11 @@
     "query": "Apollo Moon",
     "source": "nasa_c83bc31bba.jpg",
     "duration": 32.0,
-    "sha256": "0670143af2f38f2823e0dac72a49179039267223eb0fb3aac53ac362ecce64c2"
+    "sha256": "0670143af2f38f2823e0dac72a49179039267223eb0fb3aac53ac362ecce64c2",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-40-5902",
+    "source_url": "https://images.nasa.gov/details/as11-40-5902",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -373,7 +557,11 @@
     "query": "Apollo Moon",
     "source": "nasa_28761e12ce.jpg",
     "duration": 32.0,
-    "sha256": "ed03318612413de2dbfdc1e27b6f93c5c41f1300dc27d5a8d9283924da724fa3"
+    "sha256": "ed03318612413de2dbfdc1e27b6f93c5c41f1300dc27d5a8d9283924da724fa3",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900960",
+    "source_url": "https://images.nasa.gov/details/6900960",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -381,7 +569,11 @@
     "query": "Apollo Moon",
     "source": "nasa_2955e80489.jpg",
     "duration": 32.0,
-    "sha256": "5afe1980975f7e89d33009323b10b2f585e4d186b022babb89ba3ab92334d052"
+    "sha256": "5afe1980975f7e89d33009323b10b2f585e4d186b022babb89ba3ab92334d052",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-44-6551",
+    "source_url": "https://images.nasa.gov/details/as11-44-6551",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -389,7 +581,11 @@
     "query": "Apollo Moon",
     "source": "nasa_93ac924e38.jpg",
     "duration": 32.0,
-    "sha256": "fac1c283f4c5dee93f67890adadb06da34feb14e9d140bbbc13f02f4e241637e"
+    "sha256": "fac1c283f4c5dee93f67890adadb06da34feb14e9d140bbbc13f02f4e241637e",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as12-48-7034",
+    "source_url": "https://images.nasa.gov/details/as12-48-7034",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -397,7 +593,11 @@
     "query": "Apollo Moon",
     "source": "nasa_19ce436b24.jpg",
     "duration": 32.0,
-    "sha256": "a5c98716a68343e84085f0e4290d7f71b930dac7d740d1374716c6731e77d9fc"
+    "sha256": "a5c98716a68343e84085f0e4290d7f71b930dac7d740d1374716c6731e77d9fc",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as12-46-6728",
+    "source_url": "https://images.nasa.gov/details/as12-46-6728",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -405,7 +605,11 @@
     "query": "Apollo Moon",
     "source": "nasa_6e91057ba5.jpg",
     "duration": 32.0,
-    "sha256": "f5d2347316e42d51ebabd6f62f3c66123252e4e56f68896fc707704fc027018c"
+    "sha256": "f5d2347316e42d51ebabd6f62f3c66123252e4e56f68896fc707704fc027018c",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as12-46-6825",
+    "source_url": "https://images.nasa.gov/details/as12-46-6825",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -413,7 +617,11 @@
     "query": "Apollo Moon",
     "source": "nasa_a8f2e84897.jpg",
     "duration": 32.0,
-    "sha256": "07ac41ab39debc2b5e942f4a2c15204e5f4a09b7e98ab86e2d1f9402f2b56caa"
+    "sha256": "07ac41ab39debc2b5e942f4a2c15204e5f4a09b7e98ab86e2d1f9402f2b56caa",
+    "provider": "NASA Image and Video Library",
+    "source_id": "AS12-46-6832",
+    "source_url": "https://images.nasa.gov/details/AS12-46-6832",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -421,7 +629,11 @@
     "query": "Apollo Moon",
     "source": "nasa_65372040a3.jpg",
     "duration": 32.0,
-    "sha256": "00a8ee575acd1a65d0aad82cfb022c093f5975bc5bfc917b097eeea90fb783f2"
+    "sha256": "00a8ee575acd1a65d0aad82cfb022c093f5975bc5bfc917b097eeea90fb783f2",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as12-46-6790",
+    "source_url": "https://images.nasa.gov/details/as12-46-6790",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -429,7 +641,11 @@
     "query": "Apollo Moon",
     "source": "nasa_1ad32dd806.jpg",
     "duration": 32.0,
-    "sha256": "18fc2abbf019950ae84f0a5b4ad9751edc52cb515797889dbf211df872588801"
+    "sha256": "18fc2abbf019950ae84f0a5b4ad9751edc52cb515797889dbf211df872588801",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900613",
+    "source_url": "https://images.nasa.gov/details/6900613",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -437,7 +653,11 @@
     "query": "Apollo Moon",
     "source": "nasa_1f092abd6a.jpg",
     "duration": 32.0,
-    "sha256": "11bf4a79c95db5bc8722652f52d13e5907053afb66253412c475e080ace16878"
+    "sha256": "11bf4a79c95db5bc8722652f52d13e5907053afb66253412c475e080ace16878",
+    "provider": "NASA Image and Video Library",
+    "source_id": "AS08-18-2891",
+    "source_url": "https://images.nasa.gov/details/AS08-18-2891",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -445,7 +665,11 @@
     "query": "Apollo Moon",
     "source": "nasa_2df473ffd1.jpg",
     "duration": 32.0,
-    "sha256": "3263385f29f5f511a4b9cb081d9fbf73e4dbf708ca2d99c823247b675e223ae9"
+    "sha256": "3263385f29f5f511a4b9cb081d9fbf73e4dbf708ca2d99c823247b675e223ae9",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as08-14-2383",
+    "source_url": "https://images.nasa.gov/details/as08-14-2383",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -453,7 +677,11 @@
     "query": "Apollo Moon",
     "source": "nasa_8cbebe15ce.jpg",
     "duration": 32.0,
-    "sha256": "41906a8e1e91fbd7d031c89cc82a0a513743d089cf55059daab2a39c0a0d872a"
+    "sha256": "41906a8e1e91fbd7d031c89cc82a0a513743d089cf55059daab2a39c0a0d872a",
+    "provider": "NASA Image and Video Library",
+    "source_id": "AS12-46-6795",
+    "source_url": "https://images.nasa.gov/details/AS12-46-6795",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 2,
@@ -461,7 +689,11 @@
     "query": "Apollo Moon",
     "source": "nasa_0fd918505c.jpg",
     "duration": 32.0,
-    "sha256": "0785664a5523059a366523639b22c35c0dd10c0d8e8315e8a813de6a43fe2035"
+    "sha256": "0785664a5523059a366523639b22c35c0dd10c0d8e8315e8a813de6a43fe2035",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6901217",
+    "source_url": "https://images.nasa.gov/details/6901217",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -469,7 +701,11 @@
     "query": "Apollo Moon",
     "source": "nasa_487ba54b46.jpg",
     "duration": 31.3,
-    "sha256": "75e078bb2f4da605d9fef6b96ef1967aff9eb1432c37ef2564af7af89764e505"
+    "sha256": "75e078bb2f4da605d9fef6b96ef1967aff9eb1432c37ef2564af7af89764e505",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6902080",
+    "source_url": "https://images.nasa.gov/details/6902080",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -477,7 +713,11 @@
     "query": "Apollo Moon",
     "source": "nasa_894575e950.jpg",
     "duration": 31.3,
-    "sha256": "cdfc0ecdef51d36cf0bb202c88536f5e5adb5e3476e6324a03dea58a5b0c8535"
+    "sha256": "cdfc0ecdef51d36cf0bb202c88536f5e5adb5e3476e6324a03dea58a5b0c8535",
+    "provider": "NASA Image and Video Library",
+    "source_id": "AS12-46-6780",
+    "source_url": "https://images.nasa.gov/details/AS12-46-6780",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -485,7 +725,11 @@
     "query": "Apollo Moon",
     "source": "nasa_78a5fb82eb.jpg",
     "duration": 31.3,
-    "sha256": "333c5460bf47eb834b3b34c1eba9bff9f1223475671e7bc0ffa8476768bff31c"
+    "sha256": "333c5460bf47eb834b3b34c1eba9bff9f1223475671e7bc0ffa8476768bff31c",
+    "provider": "NASA Image and Video Library",
+    "source_id": "AS12-47-6949",
+    "source_url": "https://images.nasa.gov/details/AS12-47-6949",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -493,7 +737,11 @@
     "query": "Apollo Moon",
     "source": "nasa_956542a134.jpg",
     "duration": 31.3,
-    "sha256": "b8b3d105650d5e0190064d0e30540989d81770f9d889bf8ca609d38422b63d06"
+    "sha256": "b8b3d105650d5e0190064d0e30540989d81770f9d889bf8ca609d38422b63d06",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as08-14-2431",
+    "source_url": "https://images.nasa.gov/details/as08-14-2431",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -501,7 +749,11 @@
     "query": "Apollo Moon",
     "source": "nasa_b5a5ec3644.jpg",
     "duration": 31.3,
-    "sha256": "0bf30077c04d0321c6acf62a4b205e8a1193b2a4ab68b30bd124189cd35136cc"
+    "sha256": "0bf30077c04d0321c6acf62a4b205e8a1193b2a4ab68b30bd124189cd35136cc",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as08-14-2432",
+    "source_url": "https://images.nasa.gov/details/as08-14-2432",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -509,7 +761,11 @@
     "query": "Apollo Moon",
     "source": "nasa_325a9ba39a.jpg",
     "duration": 31.3,
-    "sha256": "b587211c3fe643c08fbfc016b8a7f8acb28a42cfac6343c81ebf8fa9225ecf2e"
+    "sha256": "b587211c3fe643c08fbfc016b8a7f8acb28a42cfac6343c81ebf8fa9225ecf2e",
+    "provider": "NASA Image and Video Library",
+    "source_id": "9515834",
+    "source_url": "https://images.nasa.gov/details/9515834",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -517,7 +773,11 @@
     "query": "Apollo Moon",
     "source": "nasa_a585a10371.jpg",
     "duration": 31.3,
-    "sha256": "f082f48c827a0ad27a0378b2d784ee4c908c532fd96f03ac1ccdd44211c23237"
+    "sha256": "f082f48c827a0ad27a0378b2d784ee4c908c532fd96f03ac1ccdd44211c23237",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as08-12-2058",
+    "source_url": "https://images.nasa.gov/details/as08-12-2058",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -525,7 +785,11 @@
     "query": "Apollo Moon",
     "source": "nasa_8808123584.jpg",
     "duration": 31.3,
-    "sha256": "8fb894d13fef96758cc734890b666700ace71638a2b98a8d51ea268529783688"
+    "sha256": "8fb894d13fef96758cc734890b666700ace71638a2b98a8d51ea268529783688",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S69-32242",
+    "source_url": "https://images.nasa.gov/details/S69-32242",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -533,7 +797,11 @@
     "query": "Apollo Moon",
     "source": "nasa_c046f0cf4c.jpg",
     "duration": 31.3,
-    "sha256": "2936525b10ecf2e4edeff5fa17e0f9cfd044ab84fe1f240aef05091b05389d09"
+    "sha256": "2936525b10ecf2e4edeff5fa17e0f9cfd044ab84fe1f240aef05091b05389d09",
+    "provider": "NASA Image and Video Library",
+    "source_id": "jsc2004e52779",
+    "source_url": "https://images.nasa.gov/details/jsc2004e52779",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -541,7 +809,11 @@
     "query": "Apollo Moon",
     "source": "nasa_c723f7e6e5.jpg",
     "duration": 31.3,
-    "sha256": "fe6ef52863c08c705cabdcc1b3e1892409f717a0d50af21e9e6c6accbc5300bb"
+    "sha256": "fe6ef52863c08c705cabdcc1b3e1892409f717a0d50af21e9e6c6accbc5300bb",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as12-46-6726",
+    "source_url": "https://images.nasa.gov/details/as12-46-6726",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -549,7 +821,11 @@
     "query": "Apollo Moon",
     "source": "nasa_cde77b27fa.jpg",
     "duration": 31.3,
-    "sha256": "149af20b62561ba59bdda3cf4147c6fbe957f59c75b673966c36e8b666916fd8"
+    "sha256": "149af20b62561ba59bdda3cf4147c6fbe957f59c75b673966c36e8b666916fd8",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-66-09293",
+    "source_url": "https://images.nasa.gov/details/as14-66-09293",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -557,7 +833,11 @@
     "query": "Apollo Moon",
     "source": "nasa_d171a76895.jpg",
     "duration": 31.3,
-    "sha256": "f1767329dc6cc597c65da4aeba9080a4d37cce444ec03f9e1f72919589f50459"
+    "sha256": "f1767329dc6cc597c65da4aeba9080a4d37cce444ec03f9e1f72919589f50459",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as12-47-6898",
+    "source_url": "https://images.nasa.gov/details/as12-47-6898",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -565,7 +845,11 @@
     "query": "Apollo Moon",
     "source": "nasa_af24b10fca.jpg",
     "duration": 31.3,
-    "sha256": "c2db4701069cc3a116f10f2bdb2a37881413063e0384c6a5ef1d3f49ff825eb1"
+    "sha256": "c2db4701069cc3a116f10f2bdb2a37881413063e0384c6a5ef1d3f49ff825eb1",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-64-9181",
+    "source_url": "https://images.nasa.gov/details/as14-64-9181",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -573,7 +857,11 @@
     "query": "Apollo Moon",
     "source": "nasa_badf84eda9.jpg",
     "duration": 31.3,
-    "sha256": "8ed7973f01dc6a43182f941a0eb918aafc836f8b29ea3d9157f11388f60db0be"
+    "sha256": "8ed7973f01dc6a43182f941a0eb918aafc836f8b29ea3d9157f11388f60db0be",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S69-34476",
+    "source_url": "https://images.nasa.gov/details/S69-34476",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -581,7 +869,11 @@
     "query": "Apollo Moon",
     "source": "nasa_355777a839.jpg",
     "duration": 31.3,
-    "sha256": "438038d84975ad931dff84768ba74868a3efd45172817e9071442a8dc41cb254"
+    "sha256": "438038d84975ad931dff84768ba74868a3efd45172817e9071442a8dc41cb254",
+    "provider": "NASA Image and Video Library",
+    "source_id": "AS12-47-6938",
+    "source_url": "https://images.nasa.gov/details/AS12-47-6938",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -589,7 +881,11 @@
     "query": "Apollo Moon",
     "source": "nasa_7c424cb4f5.jpg",
     "duration": 31.3,
-    "sha256": "a66186daddfb3bd510b4bfc9178085c8a49fe39f10f59ba4573059f453cf15c9"
+    "sha256": "a66186daddfb3bd510b4bfc9178085c8a49fe39f10f59ba4573059f453cf15c9",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-66-09244",
+    "source_url": "https://images.nasa.gov/details/as14-66-09244",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -597,7 +893,11 @@
     "query": "Apollo Moon",
     "source": "nasa_db534900f0.jpg",
     "duration": 31.3,
-    "sha256": "85c8c090beb38563e55a5ae179ec6858c91b0e2641a86eb8fdc657b7ad4a6fde"
+    "sha256": "85c8c090beb38563e55a5ae179ec6858c91b0e2641a86eb8fdc657b7ad4a6fde",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as17-152-23274",
+    "source_url": "https://images.nasa.gov/details/as17-152-23274",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -605,7 +905,11 @@
     "query": "Apollo Moon",
     "source": "nasa_e7cdba182e.jpg",
     "duration": 31.3,
-    "sha256": "494e01b08b3a186e2cb2bf82f3c305519b21fc9edf78f79084cfd5ea0027218b"
+    "sha256": "494e01b08b3a186e2cb2bf82f3c305519b21fc9edf78f79084cfd5ea0027218b",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-44-6552",
+    "source_url": "https://images.nasa.gov/details/as11-44-6552",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -613,7 +917,11 @@
     "query": "Apollo Moon",
     "source": "nasa_1573eaedd7.jpg",
     "duration": 31.3,
-    "sha256": "7942a788912f11a2a1cdcd636a62a10c59c24b4a9f4c0c97a12be41b3f21dcf7"
+    "sha256": "7942a788912f11a2a1cdcd636a62a10c59c24b4a9f4c0c97a12be41b3f21dcf7",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-44-6549",
+    "source_url": "https://images.nasa.gov/details/as11-44-6549",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -621,7 +929,11 @@
     "query": "Apollo Moon",
     "source": "nasa_4ea8338984.jpg",
     "duration": 31.3,
-    "sha256": "f65828e531cae483703d588069ee8ebe765ae37756d06c2c8bfbb7ae0f122ff0"
+    "sha256": "f65828e531cae483703d588069ee8ebe765ae37756d06c2c8bfbb7ae0f122ff0",
+    "provider": "NASA Image and Video Library",
+    "source_id": "AS12-48-7134",
+    "source_url": "https://images.nasa.gov/details/AS12-48-7134",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -629,7 +941,11 @@
     "query": "Apollo Moon",
     "source": "nasa_c5c382bfcc.jpg",
     "duration": 31.3,
-    "sha256": "f439080a50b1569e19f6fb11c3794ff6b970499716354b6deeb8e29b6958a1eb"
+    "sha256": "f439080a50b1569e19f6fb11c3794ff6b970499716354b6deeb8e29b6958a1eb",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900598",
+    "source_url": "https://images.nasa.gov/details/6900598",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -637,7 +953,11 @@
     "query": "Apollo Moon",
     "source": "nasa_f7a22f124a.jpg",
     "duration": 31.3,
-    "sha256": "e8749dad495038234eac8c9ce0d067c42d2d0a6f05afc4d6ce0a2533c5bee912"
+    "sha256": "e8749dad495038234eac8c9ce0d067c42d2d0a6f05afc4d6ce0a2533c5bee912",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S68-55816",
+    "source_url": "https://images.nasa.gov/details/S68-55816",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -645,7 +965,11 @@
     "query": "Apollo Moon",
     "source": "nasa_95ca0d424f.jpg",
     "duration": 31.3,
-    "sha256": "fdb90b95ceab57989aec6f3795766fce13bbddc599ce376510575d2bece44fa8"
+    "sha256": "fdb90b95ceab57989aec6f3795766fce13bbddc599ce376510575d2bece44fa8",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-66-09278",
+    "source_url": "https://images.nasa.gov/details/as14-66-09278",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -653,7 +977,11 @@
     "query": "Apollo Moon",
     "source": "nasa_18099048e7.jpg",
     "duration": 31.3,
-    "sha256": "770004ef5c4db4166e629e4b15a2404bef220d9ea1bc2bee74bcd570fcbef9d0"
+    "sha256": "770004ef5c4db4166e629e4b15a2404bef220d9ea1bc2bee74bcd570fcbef9d0",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900611",
+    "source_url": "https://images.nasa.gov/details/6900611",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -661,7 +989,11 @@
     "query": "Apollo Moon",
     "source": "nasa_93da239865.jpg",
     "duration": 31.3,
-    "sha256": "a7572282be149da1cba76db32a50a8e1c7d4cc57a5a94c91ffec8d854152c45a"
+    "sha256": "a7572282be149da1cba76db32a50a8e1c7d4cc57a5a94c91ffec8d854152c45a",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6901201",
+    "source_url": "https://images.nasa.gov/details/6901201",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 3,
@@ -669,7 +1001,11 @@
     "query": "Apollo Moon",
     "source": "nasa_261dd1031d.jpg",
     "duration": 31.3,
-    "sha256": "460d0cd83ba28b864d5bdeb095d4c27a4d6bf48b70d64b528599c50638c66222"
+    "sha256": "460d0cd83ba28b864d5bdeb095d4c27a4d6bf48b70d64b528599c50638c66222",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900601",
+    "source_url": "https://images.nasa.gov/details/6900601",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -677,7 +1013,11 @@
     "query": "Apollo Moon",
     "source": "nasa_ed5b742c40.jpg",
     "duration": 31.2,
-    "sha256": "6fd5499c74f525a260a52e9ad07cb62aa3511795918226222b726e679fb7b6b7"
+    "sha256": "6fd5499c74f525a260a52e9ad07cb62aa3511795918226222b726e679fb7b6b7",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900994",
+    "source_url": "https://images.nasa.gov/details/6900994",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -685,7 +1025,11 @@
     "query": "Apollo Moon",
     "source": "nasa_912ecdd0d2.jpg",
     "duration": 31.2,
-    "sha256": "cee8ce660838c4831a9c8610380d29ff9859ab161bd7d6889c391c7db73fd90e"
+    "sha256": "cee8ce660838c4831a9c8610380d29ff9859ab161bd7d6889c391c7db73fd90e",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6901208",
+    "source_url": "https://images.nasa.gov/details/6901208",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -693,7 +1037,11 @@
     "query": "Apollo Moon",
     "source": "nasa_ac5070cf75.jpg",
     "duration": 31.2,
-    "sha256": "ec9e1dd0e8037e449b64b9c70c2b94d71cedcc5fc9562861ce509bba6cb78b1f"
+    "sha256": "ec9e1dd0e8037e449b64b9c70c2b94d71cedcc5fc9562861ce509bba6cb78b1f",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as13-60-8635",
+    "source_url": "https://images.nasa.gov/details/as13-60-8635",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -701,7 +1049,11 @@
     "query": "Apollo Moon",
     "source": "nasa_f58d77c232.jpg",
     "duration": 31.2,
-    "sha256": "7c86e3cb9521471793a3bd3083eb54b5eda12a44a89a73d287cebb5642d1287f"
+    "sha256": "7c86e3cb9521471793a3bd3083eb54b5eda12a44a89a73d287cebb5642d1287f",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as08-13-2320",
+    "source_url": "https://images.nasa.gov/details/as08-13-2320",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -709,7 +1061,11 @@
     "query": "Apollo Moon",
     "source": "nasa_19bed8b24c.jpg",
     "duration": 31.2,
-    "sha256": "fbbc4e89cd848fd9982b03715df10b96aacffc0d707777124a337469e967a019"
+    "sha256": "fbbc4e89cd848fd9982b03715df10b96aacffc0d707777124a337469e967a019",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-64-9129",
+    "source_url": "https://images.nasa.gov/details/as14-64-9129",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -717,7 +1073,11 @@
     "query": "Apollo Moon",
     "source": "nasa_4a6617a338.jpg",
     "duration": 31.2,
-    "sha256": "4c50c510a2f60cf81fc6fd09386a5cf02542a48280cc9b006018d1c3a2b1bfcf"
+    "sha256": "4c50c510a2f60cf81fc6fd09386a5cf02542a48280cc9b006018d1c3a2b1bfcf",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as12-48-7110",
+    "source_url": "https://images.nasa.gov/details/as12-48-7110",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -725,7 +1085,11 @@
     "query": "Apollo Moon",
     "source": "nasa_ff42c89160.jpg",
     "duration": 31.2,
-    "sha256": "56511840e62ce2c2f3618eed699940b6530c8797331a63cccc895b794c8c4f75"
+    "sha256": "56511840e62ce2c2f3618eed699940b6530c8797331a63cccc895b794c8c4f75",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900561",
+    "source_url": "https://images.nasa.gov/details/6900561",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -733,7 +1097,11 @@
     "query": "Apollo Moon",
     "source": "nasa_4b0280682d.jpg",
     "duration": 31.2,
-    "sha256": "c960a6989b62b3b2b9e4d74e8467938a7a18428931d94b54568170fe85a8d593"
+    "sha256": "c960a6989b62b3b2b9e4d74e8467938a7a18428931d94b54568170fe85a8d593",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6901249",
+    "source_url": "https://images.nasa.gov/details/6901249",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -741,7 +1109,11 @@
     "query": "Apollo Moon",
     "source": "nasa_b18a91afd9.jpg",
     "duration": 31.2,
-    "sha256": "b4f2899d303221adbcf2f7ef3637a928c6227cdca2a1991ae0ed13e779131cb3"
+    "sha256": "b4f2899d303221adbcf2f7ef3637a928c6227cdca2a1991ae0ed13e779131cb3",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as17-152-23311",
+    "source_url": "https://images.nasa.gov/details/as17-152-23311",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -749,7 +1121,11 @@
     "query": "Apollo Moon",
     "source": "nasa_65f0dddc68.jpg",
     "duration": 31.2,
-    "sha256": "88edf68eb54adcb1a7e55605f368f2b7e017b29823467c4ef7dd808d66d631ac"
+    "sha256": "88edf68eb54adcb1a7e55605f368f2b7e017b29823467c4ef7dd808d66d631ac",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S69-39333",
+    "source_url": "https://images.nasa.gov/details/S69-39333",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -757,7 +1133,11 @@
     "query": "Apollo Moon",
     "source": "nasa_a1fe216b24.jpg",
     "duration": 31.2,
-    "sha256": "1e458fced0d91c71a21ecc42191d88cba519ac3affabc3536fe916fb1182daaf"
+    "sha256": "1e458fced0d91c71a21ecc42191d88cba519ac3affabc3536fe916fb1182daaf",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-37-5505",
+    "source_url": "https://images.nasa.gov/details/as11-37-5505",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -765,7 +1145,11 @@
     "query": "Apollo Moon",
     "source": "nasa_a7d78559d8.jpg",
     "duration": 31.2,
-    "sha256": "4f437f69eaafea927e73d10364e724ca73a0859194e540f0ef264f8a21931ebc"
+    "sha256": "4f437f69eaafea927e73d10364e724ca73a0859194e540f0ef264f8a21931ebc",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as16-120-19187",
+    "source_url": "https://images.nasa.gov/details/as16-120-19187",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -773,7 +1157,11 @@
     "query": "Apollo Moon",
     "source": "nasa_3ab1b89beb.jpg",
     "duration": 31.2,
-    "sha256": "63de8cc8536b3f9f69eca84c7067ee86c2b74131411f9bc6ad13105d06eeda5c"
+    "sha256": "63de8cc8536b3f9f69eca84c7067ee86c2b74131411f9bc6ad13105d06eeda5c",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900602",
+    "source_url": "https://images.nasa.gov/details/6900602",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -781,7 +1169,11 @@
     "query": "Apollo Moon",
     "source": "nasa_0fad69cf93.jpg",
     "duration": 31.2,
-    "sha256": "bf877f563edeb52912e97a9a74686c0f78d7f56b992f22ab00bf6f7bfda6a695"
+    "sha256": "bf877f563edeb52912e97a9a74686c0f78d7f56b992f22ab00bf6f7bfda6a695",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900599",
+    "source_url": "https://images.nasa.gov/details/6900599",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -789,7 +1181,11 @@
     "query": "Apollo Moon",
     "source": "nasa_dc254004e9.jpg",
     "duration": 31.2,
-    "sha256": "9a0254ff05828f31904f1edf552bad6e9c9583274e34d9029e31ecf7d062be0b"
+    "sha256": "9a0254ff05828f31904f1edf552bad6e9c9583274e34d9029e31ecf7d062be0b",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S71-16637",
+    "source_url": "https://images.nasa.gov/details/S71-16637",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -797,7 +1193,11 @@
     "query": "Apollo Moon",
     "source": "nasa_557f74361f.jpg",
     "duration": 31.2,
-    "sha256": "916210f5bd7ea198c9225138160701cbd14f2c27ec7b7cf5f5850ea50a575fb4"
+    "sha256": "916210f5bd7ea198c9225138160701cbd14f2c27ec7b7cf5f5850ea50a575fb4",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900552",
+    "source_url": "https://images.nasa.gov/details/6900552",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -805,7 +1205,11 @@
     "query": "Apollo Moon",
     "source": "nasa_d2eca88db0.jpg",
     "duration": 31.2,
-    "sha256": "c76be2663ae2a3f885fd5466b767b6308d4a09d5e4c974880adb8a47d8e8bf33"
+    "sha256": "c76be2663ae2a3f885fd5466b767b6308d4a09d5e4c974880adb8a47d8e8bf33",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6902079",
+    "source_url": "https://images.nasa.gov/details/6902079",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -813,7 +1217,11 @@
     "query": "Apollo Moon",
     "source": "nasa_6fd6738207.jpg",
     "duration": 31.2,
-    "sha256": "8ab35dcea95524a2b13d53630e1a6fc49b0dab419f05af4c01741ed617107b3a"
+    "sha256": "8ab35dcea95524a2b13d53630e1a6fc49b0dab419f05af4c01741ed617107b3a",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900591",
+    "source_url": "https://images.nasa.gov/details/6900591",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -821,7 +1229,11 @@
     "query": "Apollo Moon",
     "source": "nasa_7c57d0d552.jpg",
     "duration": 31.2,
-    "sha256": "035493d4025c75afa80af12ef7f3aafd19e75eace2e1c36eaec6ab1f053554a3"
+    "sha256": "035493d4025c75afa80af12ef7f3aafd19e75eace2e1c36eaec6ab1f053554a3",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900619",
+    "source_url": "https://images.nasa.gov/details/6900619",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -829,7 +1241,11 @@
     "query": "Apollo Moon",
     "source": "nasa_9028283821.jpg",
     "duration": 31.2,
-    "sha256": "40d13b74a75b0d1c2aa8201759b9ecdc1af5e34057b8d64ed950fc29d0b316e3"
+    "sha256": "40d13b74a75b0d1c2aa8201759b9ecdc1af5e34057b8d64ed950fc29d0b316e3",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900548",
+    "source_url": "https://images.nasa.gov/details/6900548",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -837,7 +1253,11 @@
     "query": "Apollo Moon",
     "source": "nasa_d0979a0065.jpg",
     "duration": 31.2,
-    "sha256": "029fcb9e086d6bd60cb51b525fd94295991207e5a3c6309afa4b2f632c430c41"
+    "sha256": "029fcb9e086d6bd60cb51b525fd94295991207e5a3c6309afa4b2f632c430c41",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900937",
+    "source_url": "https://images.nasa.gov/details/6900937",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -845,7 +1265,11 @@
     "query": "Apollo Moon",
     "source": "nasa_11bc7b0d08.jpg",
     "duration": 31.2,
-    "sha256": "62e959c0feffa9ab4738c4d109ecda2c11e929102509cb71e3bceae917b151f5"
+    "sha256": "62e959c0feffa9ab4738c4d109ecda2c11e929102509cb71e3bceae917b151f5",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as08-13-2319",
+    "source_url": "https://images.nasa.gov/details/as08-13-2319",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -853,7 +1277,11 @@
     "query": "Apollo Moon",
     "source": "nasa_3f48c63b41.jpg",
     "duration": 31.2,
-    "sha256": "68ffc48cc63b1974573ce0b4df8a0853b157940408cc25e1ddffde40cfafcf1e"
+    "sha256": "68ffc48cc63b1974573ce0b4df8a0853b157940408cc25e1ddffde40cfafcf1e",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900614",
+    "source_url": "https://images.nasa.gov/details/6900614",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -861,7 +1289,11 @@
     "query": "Apollo Moon",
     "source": "nasa_2e3b1f2f91.jpg",
     "duration": 31.2,
-    "sha256": "4c688ace3a8eda715539435de01b9552663d01b7c4ee60473a2ea84371d6596c"
+    "sha256": "4c688ace3a8eda715539435de01b9552663d01b7c4ee60473a2ea84371d6596c",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900550",
+    "source_url": "https://images.nasa.gov/details/6900550",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -869,7 +1301,11 @@
     "query": "Apollo Moon",
     "source": "nasa_6c1125a6bd.jpg",
     "duration": 31.2,
-    "sha256": "6af416c36516c829eab4a3cb43a662ef333b81fac58973d142dfc121c3a673ea"
+    "sha256": "6af416c36516c829eab4a3cb43a662ef333b81fac58973d142dfc121c3a673ea",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S69-34478",
+    "source_url": "https://images.nasa.gov/details/S69-34478",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -877,7 +1313,11 @@
     "query": "Apollo Moon",
     "source": "nasa_cb606aa87e.jpg",
     "duration": 31.2,
-    "sha256": "2c53ed366233b20a10c7549e25d8aa93ac95c3ba7ad400b6e9488e10485e649e"
+    "sha256": "2c53ed366233b20a10c7549e25d8aa93ac95c3ba7ad400b6e9488e10485e649e",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-64-9140",
+    "source_url": "https://images.nasa.gov/details/as14-64-9140",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 4,
@@ -885,7 +1325,11 @@
     "query": "Apollo Moon",
     "source": "nasa_17b0c5ad61.jpg",
     "duration": 31.2,
-    "sha256": "5f730fe49232193be3f0fa4566a148c5233c5b00083a490b417ea13918326a4c"
+    "sha256": "5f730fe49232193be3f0fa4566a148c5233c5b00083a490b417ea13918326a4c",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as17-152-23272",
+    "source_url": "https://images.nasa.gov/details/as17-152-23272",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -893,7 +1337,11 @@
     "query": "Apollo Moon",
     "source": "nasa_0a2fc3631c.jpg",
     "duration": 31.4,
-    "sha256": "5671359064771227006bcf93794664731cf06132f4bde56d8d9a1f5b0a60daeb"
+    "sha256": "5671359064771227006bcf93794664731cf06132f4bde56d8d9a1f5b0a60daeb",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900595",
+    "source_url": "https://images.nasa.gov/details/6900595",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -901,7 +1349,11 @@
     "query": "Apollo Moon",
     "source": "nasa_c05e092344.jpg",
     "duration": 31.4,
-    "sha256": "e95e2fe1dfd11053afc15da929fcbdf91b8390559e507d8dbba41862a62ed712"
+    "sha256": "e95e2fe1dfd11053afc15da929fcbdf91b8390559e507d8dbba41862a62ed712",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900606",
+    "source_url": "https://images.nasa.gov/details/6900606",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -909,7 +1361,11 @@
     "query": "Apollo Moon",
     "source": "nasa_7d918110e0.jpg",
     "duration": 31.4,
-    "sha256": "935b77363b33f8416b8edabc1b5620db7fc1dba7c60930e2eaa4e0922ee64291"
+    "sha256": "935b77363b33f8416b8edabc1b5620db7fc1dba7c60930e2eaa4e0922ee64291",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6901186",
+    "source_url": "https://images.nasa.gov/details/6901186",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -917,7 +1373,11 @@
     "query": "Apollo Moon",
     "source": "nasa_32e12db210.jpg",
     "duration": 31.4,
-    "sha256": "bc053c0f4eab2f0e2c21b991ed511e062f32850e5bc77ca500383974425a37a1"
+    "sha256": "bc053c0f4eab2f0e2c21b991ed511e062f32850e5bc77ca500383974425a37a1",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6901225",
+    "source_url": "https://images.nasa.gov/details/6901225",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -925,7 +1385,11 @@
     "query": "Apollo Moon",
     "source": "nasa_1ddb0950de.jpg",
     "duration": 31.4,
-    "sha256": "6110e1520d3feeb057adc487340fdd6e192fd711f06cea11fb1adedc182e1bf6"
+    "sha256": "6110e1520d3feeb057adc487340fdd6e192fd711f06cea11fb1adedc182e1bf6",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-44-6550",
+    "source_url": "https://images.nasa.gov/details/as11-44-6550",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -933,7 +1397,11 @@
     "query": "Apollo Moon",
     "source": "nasa_c45a23d145.jpg",
     "duration": 31.4,
-    "sha256": "157d8bc0a6af08f3a06ed0e98e4a2c8f3c62be93ec4214dc563af31597a6c5e9"
+    "sha256": "157d8bc0a6af08f3a06ed0e98e4a2c8f3c62be93ec4214dc563af31597a6c5e9",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900553",
+    "source_url": "https://images.nasa.gov/details/6900553",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -941,7 +1409,11 @@
     "query": "Apollo Moon",
     "source": "nasa_2254aa9a46.jpg",
     "duration": 31.4,
-    "sha256": "609d2b17cac3765bd87f6ef4d06ff5fcf50e622b4270054816dcc573809acc10"
+    "sha256": "609d2b17cac3765bd87f6ef4d06ff5fcf50e622b4270054816dcc573809acc10",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900612",
+    "source_url": "https://images.nasa.gov/details/6900612",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -949,7 +1421,11 @@
     "query": "Apollo Moon",
     "source": "nasa_9b373faab8.jpg",
     "duration": 31.4,
-    "sha256": "c5c5c1624f35b109ace594f1e216138ae86ab7cd83689b730630030f0e4e7983"
+    "sha256": "c5c5c1624f35b109ace594f1e216138ae86ab7cd83689b730630030f0e4e7983",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-40-5899",
+    "source_url": "https://images.nasa.gov/details/as11-40-5899",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -957,7 +1433,11 @@
     "query": "Apollo Moon",
     "source": "nasa_37a08e0341.jpg",
     "duration": 31.4,
-    "sha256": "e2d149fac8c8ef742a9e93954fb38b94e700483ca67ba09e1deb7e84da89da75"
+    "sha256": "e2d149fac8c8ef742a9e93954fb38b94e700483ca67ba09e1deb7e84da89da75",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-66-09277",
+    "source_url": "https://images.nasa.gov/details/as14-66-09277",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -965,7 +1445,11 @@
     "query": "Apollo Moon",
     "source": "nasa_551d8034f0.jpg",
     "duration": 31.4,
-    "sha256": "a514030dcaf2eb80dd8d5f33c675edcea4dd5e22b11eb05a8f697bf43c8ca8eb"
+    "sha256": "a514030dcaf2eb80dd8d5f33c675edcea4dd5e22b11eb05a8f697bf43c8ca8eb",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6903159",
+    "source_url": "https://images.nasa.gov/details/6903159",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -973,7 +1457,11 @@
     "query": "Apollo Moon",
     "source": "nasa_cea0dea44d.jpg",
     "duration": 31.4,
-    "sha256": "2e5c8131b5c6c159b9d38dad8632a4d7dae5e98d436f9bc4e8221352beb55939"
+    "sha256": "2e5c8131b5c6c159b9d38dad8632a4d7dae5e98d436f9bc4e8221352beb55939",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900588",
+    "source_url": "https://images.nasa.gov/details/6900588",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -981,7 +1469,11 @@
     "query": "Apollo Moon",
     "source": "nasa_3d1ac65598.jpg",
     "duration": 31.4,
-    "sha256": "4203b957022e6498700fe36898f2761f904b852424748840d0edaef0e8909309"
+    "sha256": "4203b957022e6498700fe36898f2761f904b852424748840d0edaef0e8909309",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S69-39334",
+    "source_url": "https://images.nasa.gov/details/S69-39334",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -989,7 +1481,11 @@
     "query": "Apollo Moon",
     "source": "nasa_fd6c2831f2.jpg",
     "duration": 31.4,
-    "sha256": "1571a3503ccc01742e0e04f27ac0f6416035939c866410100e3acba1e152bfb3"
+    "sha256": "1571a3503ccc01742e0e04f27ac0f6416035939c866410100e3acba1e152bfb3",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-44-6665",
+    "source_url": "https://images.nasa.gov/details/as11-44-6665",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -997,7 +1493,11 @@
     "query": "Apollo Moon",
     "source": "nasa_38e3633cf7.jpg",
     "duration": 31.4,
-    "sha256": "1cb5676a632cb74eece0311caf3e3b606c725946c4162b803e8102fa40f15765"
+    "sha256": "1cb5676a632cb74eece0311caf3e3b606c725946c4162b803e8102fa40f15765",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S69-32245",
+    "source_url": "https://images.nasa.gov/details/S69-32245",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1005,7 +1505,11 @@
     "query": "Apollo Moon",
     "source": "nasa_1331a00b2e.jpg",
     "duration": 31.4,
-    "sha256": "be908244aba8c3f620f943095fdcf96549ab75b65e0cffabc4cc5d28d6c7cbdc"
+    "sha256": "be908244aba8c3f620f943095fdcf96549ab75b65e0cffabc4cc5d28d6c7cbdc",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900592",
+    "source_url": "https://images.nasa.gov/details/6900592",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1013,7 +1517,11 @@
     "query": "Apollo Moon",
     "source": "nasa_149cc38f61.jpg",
     "duration": 31.4,
-    "sha256": "2f23ac964fafa745a23d17d148f5a474c5268fe640de9d3a488e69c31942857e"
+    "sha256": "2f23ac964fafa745a23d17d148f5a474c5268fe640de9d3a488e69c31942857e",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as10-27-3956",
+    "source_url": "https://images.nasa.gov/details/as10-27-3956",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1021,7 +1529,11 @@
     "query": "Apollo Moon",
     "source": "nasa_7f21579697.jpg",
     "duration": 31.4,
-    "sha256": "1725d80a2255c53bc34bc2642935c82c105268a8e1e2ae1b7000f045aee166bf"
+    "sha256": "1725d80a2255c53bc34bc2642935c82c105268a8e1e2ae1b7000f045aee166bf",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-43-6412",
+    "source_url": "https://images.nasa.gov/details/as11-43-6412",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1029,7 +1541,11 @@
     "query": "Apollo Moon",
     "source": "nasa_27493ed296.jpg",
     "duration": 31.4,
-    "sha256": "a8cf60cd4e934db829931960acf5ab97e89d7eaaf8cf04f6e85e85c9678d9227"
+    "sha256": "a8cf60cd4e934db829931960acf5ab97e89d7eaaf8cf04f6e85e85c9678d9227",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-66-9233",
+    "source_url": "https://images.nasa.gov/details/as14-66-9233",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1037,7 +1553,11 @@
     "query": "Apollo Moon",
     "source": "nasa_487c3e95fd.jpg",
     "duration": 31.4,
-    "sha256": "7b7cf22677b438f01e8bfca7d17cd63156e5b4851ad22a5bf230814546a461d0"
+    "sha256": "7b7cf22677b438f01e8bfca7d17cd63156e5b4851ad22a5bf230814546a461d0",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-66-09322",
+    "source_url": "https://images.nasa.gov/details/as14-66-09322",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1045,7 +1565,11 @@
     "query": "Apollo Moon",
     "source": "nasa_9511967b29.jpg",
     "duration": 31.4,
-    "sha256": "3052a6934ef8c5afb68e34e9c6ebf8b7b8c0723b1738ecf07b1c7ca7041f2086"
+    "sha256": "3052a6934ef8c5afb68e34e9c6ebf8b7b8c0723b1738ecf07b1c7ca7041f2086",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as08-18-2883",
+    "source_url": "https://images.nasa.gov/details/as08-18-2883",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1053,7 +1577,11 @@
     "query": "Apollo Moon",
     "source": "nasa_c82dd7dd58.jpg",
     "duration": 31.4,
-    "sha256": "94b41cbb19a46ccea7361a30e3a18166c194737481ea8f057086d1c43db8e340"
+    "sha256": "94b41cbb19a46ccea7361a30e3a18166c194737481ea8f057086d1c43db8e340",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as17-134-20466",
+    "source_url": "https://images.nasa.gov/details/as17-134-20466",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1061,7 +1589,11 @@
     "query": "Apollo Moon",
     "source": "nasa_a48fcf3e94.jpg",
     "duration": 31.4,
-    "sha256": "6d49d28cddd2bb294eac6ac268ca31845e8bbd8f813f1c64b2a5af48753dbe61"
+    "sha256": "6d49d28cddd2bb294eac6ac268ca31845e8bbd8f813f1c64b2a5af48753dbe61",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as08-13-2327",
+    "source_url": "https://images.nasa.gov/details/as08-13-2327",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1069,7 +1601,11 @@
     "query": "Apollo Moon",
     "source": "nasa_c52fb6609f.jpg",
     "duration": 31.4,
-    "sha256": "05bfadfeca1a19f505ec1da4b8d836dacce7f83d4bebaceee5619eef39b9eba2"
+    "sha256": "05bfadfeca1a19f505ec1da4b8d836dacce7f83d4bebaceee5619eef39b9eba2",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as17-152-23279",
+    "source_url": "https://images.nasa.gov/details/as17-152-23279",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1077,7 +1613,11 @@
     "query": "Apollo Moon",
     "source": "nasa_93cb719bc0.jpg",
     "duration": 31.4,
-    "sha256": "36dad3314b64319ea75465c4293719eb131d943566eb462e8bac3281e02c3bd4"
+    "sha256": "36dad3314b64319ea75465c4293719eb131d943566eb462e8bac3281e02c3bd4",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as17-148-22727",
+    "source_url": "https://images.nasa.gov/details/as17-148-22727",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1085,7 +1625,11 @@
     "query": "Apollo Moon",
     "source": "nasa_b6d7ac757b.jpg",
     "duration": 31.4,
-    "sha256": "56456bd99cc5491128d9f3b103e245e86acc837f073f095123769f120d4a2278"
+    "sha256": "56456bd99cc5491128d9f3b103e245e86acc837f073f095123769f120d4a2278",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900618",
+    "source_url": "https://images.nasa.gov/details/6900618",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 5,
@@ -1093,7 +1637,11 @@
     "query": "Apollo Moon",
     "source": "nasa_f94c89da88.jpg",
     "duration": 31.4,
-    "sha256": "8508fb24ae77796455cb07ab3013f139e1cc7f80f51ee4b2196145bbdeb310ed"
+    "sha256": "8508fb24ae77796455cb07ab3013f139e1cc7f80f51ee4b2196145bbdeb310ed",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6901184",
+    "source_url": "https://images.nasa.gov/details/6901184",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1101,7 +1649,11 @@
     "query": "Apollo Moon",
     "source": "nasa_a91a9f399d.jpg",
     "duration": 32.0,
-    "sha256": "af7168957b7e21733cd2151223f6b2b4894aea6f235c7ff7785e99b4defae3ed"
+    "sha256": "af7168957b7e21733cd2151223f6b2b4894aea6f235c7ff7785e99b4defae3ed",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6901511",
+    "source_url": "https://images.nasa.gov/details/6901511",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1109,7 +1661,11 @@
     "query": "Apollo Moon",
     "source": "nasa_e25a2d12f2.jpg",
     "duration": 32.0,
-    "sha256": "8ebd9134b2268fb6920312bb30f3b45dd1b50c50d73a7a93000147446cccc512"
+    "sha256": "8ebd9134b2268fb6920312bb30f3b45dd1b50c50d73a7a93000147446cccc512",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S71-41424",
+    "source_url": "https://images.nasa.gov/details/S71-41424",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1117,7 +1673,11 @@
     "query": "Apollo Moon",
     "source": "nasa_1086e50750.jpg",
     "duration": 32.0,
-    "sha256": "d6be6b0f32d8bd9ff8605069c9943c636862a10eb4b99eb22cc6c102e50ca528"
+    "sha256": "d6be6b0f32d8bd9ff8605069c9943c636862a10eb4b99eb22cc6c102e50ca528",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900956",
+    "source_url": "https://images.nasa.gov/details/6900956",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1125,7 +1685,11 @@
     "query": "Apollo Moon",
     "source": "nasa_e0bfa0a7c4.jpg",
     "duration": 32.0,
-    "sha256": "93050eae5dd1499cd75f971e9ed3c312e08d181e1a7925abcdb069b04ac3b01a"
+    "sha256": "93050eae5dd1499cd75f971e9ed3c312e08d181e1a7925abcdb069b04ac3b01a",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900604",
+    "source_url": "https://images.nasa.gov/details/6900604",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1133,7 +1697,11 @@
     "query": "Apollo Moon",
     "source": "nasa_884ddd818d.jpg",
     "duration": 32.0,
-    "sha256": "6a8b5fbeb2cf25949c1e3567660d0cb0964f7cb7c082cf85f1c2d73bf420a76e"
+    "sha256": "6a8b5fbeb2cf25949c1e3567660d0cb0964f7cb7c082cf85f1c2d73bf420a76e",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900555",
+    "source_url": "https://images.nasa.gov/details/6900555",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1141,7 +1709,11 @@
     "query": "Apollo Moon",
     "source": "nasa_8eea6c3e4b.jpg",
     "duration": 32.0,
-    "sha256": "870efc4ec3f898a07c01c0bb7818ad9915c789dd1a5a9f0f5e140fbaa899fa8d"
+    "sha256": "870efc4ec3f898a07c01c0bb7818ad9915c789dd1a5a9f0f5e140fbaa899fa8d",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900554",
+    "source_url": "https://images.nasa.gov/details/6900554",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1149,7 +1721,11 @@
     "query": "Apollo Moon",
     "source": "nasa_0a0c66a3f2.jpg",
     "duration": 32.0,
-    "sha256": "e2d6de1746d5fe9e6dbba7aed35c24c3f1401b239511e6b29f383771c25532d7"
+    "sha256": "e2d6de1746d5fe9e6dbba7aed35c24c3f1401b239511e6b29f383771c25532d7",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S71-39868",
+    "source_url": "https://images.nasa.gov/details/S71-39868",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1157,7 +1733,11 @@
     "query": "Apollo Moon",
     "source": "nasa_7149d11f93.jpg",
     "duration": 32.0,
-    "sha256": "3386c6422c8f38a9a0955e108c1cb7bd09164ab16b077dcb326addbb4508061d"
+    "sha256": "3386c6422c8f38a9a0955e108c1cb7bd09164ab16b077dcb326addbb4508061d",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as12-48-7136",
+    "source_url": "https://images.nasa.gov/details/as12-48-7136",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1165,7 +1745,11 @@
     "query": "Apollo Moon",
     "source": "nasa_f10293427a.jpg",
     "duration": 32.0,
-    "sha256": "005c88bb07f0436330a7d8df0c682884e92b499d4453473a322f0de182cc93ed"
+    "sha256": "005c88bb07f0436330a7d8df0c682884e92b499d4453473a322f0de182cc93ed",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-37-5545",
+    "source_url": "https://images.nasa.gov/details/as11-37-5545",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1173,7 +1757,11 @@
     "query": "Apollo Moon",
     "source": "nasa_7ecd103a4e.jpg",
     "duration": 32.0,
-    "sha256": "a6847a7ade28bdc229d7067fcaf8f599f18c9adb87bcf468c0f7b05d130c15db"
+    "sha256": "a6847a7ade28bdc229d7067fcaf8f599f18c9adb87bcf468c0f7b05d130c15db",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S70-34685",
+    "source_url": "https://images.nasa.gov/details/S70-34685",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1181,7 +1769,11 @@
     "query": "Apollo Moon",
     "source": "nasa_60b2d5ef2d.jpg",
     "duration": 32.0,
-    "sha256": "f03e4cbd196f169caf06d2217d6a9d7cb4e84bb7d23336ba57e62bebdcf36328"
+    "sha256": "f03e4cbd196f169caf06d2217d6a9d7cb4e84bb7d23336ba57e62bebdcf36328",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900564",
+    "source_url": "https://images.nasa.gov/details/6900564",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1189,7 +1781,11 @@
     "query": "Apollo Moon",
     "source": "nasa_df963ee209.jpg",
     "duration": 32.0,
-    "sha256": "37a73c3e42bd528f6d47ea6c93328ce1c51f848ca8211f811ac7e07495599ac3"
+    "sha256": "37a73c3e42bd528f6d47ea6c93328ce1c51f848ca8211f811ac7e07495599ac3",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900629",
+    "source_url": "https://images.nasa.gov/details/6900629",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1197,7 +1793,11 @@
     "query": "Apollo Moon",
     "source": "nasa_76823c4983.jpg",
     "duration": 32.0,
-    "sha256": "ecb8b55cc6db2a330c8f8eac5d36a9ff47f4cf49174dca82bbfa89840454c51e"
+    "sha256": "ecb8b55cc6db2a330c8f8eac5d36a9ff47f4cf49174dca82bbfa89840454c51e",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900623",
+    "source_url": "https://images.nasa.gov/details/6900623",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1205,7 +1805,11 @@
     "query": "Apollo Moon",
     "source": "nasa_a6fbd42d74.jpg",
     "duration": 32.0,
-    "sha256": "e60120b76a93f0f01307253993c12bda20020ebcadde303b58ac7a669b3935c0"
+    "sha256": "e60120b76a93f0f01307253993c12bda20020ebcadde303b58ac7a669b3935c0",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900544",
+    "source_url": "https://images.nasa.gov/details/6900544",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1213,7 +1817,11 @@
     "query": "Apollo Moon",
     "source": "nasa_14d2933628.jpg",
     "duration": 32.0,
-    "sha256": "f1952ce27d2054be0be2caf700c575bddb591aebccc6b43882ac6089b2bc5cbf"
+    "sha256": "f1952ce27d2054be0be2caf700c575bddb591aebccc6b43882ac6089b2bc5cbf",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900622",
+    "source_url": "https://images.nasa.gov/details/6900622",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1221,7 +1829,11 @@
     "query": "Apollo Moon",
     "source": "nasa_6849be100c.jpg",
     "duration": 32.0,
-    "sha256": "b9fb8be0f83473a4e6421c91ef019053c3d1869e319030f7b9d5201a8ee4f79e"
+    "sha256": "b9fb8be0f83473a4e6421c91ef019053c3d1869e319030f7b9d5201a8ee4f79e",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-66-9306",
+    "source_url": "https://images.nasa.gov/details/as14-66-9306",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1229,7 +1841,11 @@
     "query": "Apollo Moon",
     "source": "nasa_519787c970.jpg",
     "duration": 32.0,
-    "sha256": "220405723f99eabe58e99dcda45fb73b6864043d26f928c398a6ebcb84e4c756"
+    "sha256": "220405723f99eabe58e99dcda45fb73b6864043d26f928c398a6ebcb84e4c756",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as11-40-5964",
+    "source_url": "https://images.nasa.gov/details/as11-40-5964",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1237,7 +1853,11 @@
     "query": "Apollo Moon",
     "source": "nasa_1a0172190d.jpg",
     "duration": 32.0,
-    "sha256": "20bcb0dbbede5658f56fb79ab95891f55ab3d69a637e691c4a6ade9da880d09f"
+    "sha256": "20bcb0dbbede5658f56fb79ab95891f55ab3d69a637e691c4a6ade9da880d09f",
+    "provider": "NASA Image and Video Library",
+    "source_id": "S71-16574",
+    "source_url": "https://images.nasa.gov/details/S71-16574",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1245,7 +1865,11 @@
     "query": "Apollo Moon",
     "source": "nasa_b302e2113f.jpg",
     "duration": 32.0,
-    "sha256": "65ba8f5aa723f3848ef68afa772c45b973d39bb254817197a8bc75fe2c3defcc"
+    "sha256": "65ba8f5aa723f3848ef68afa772c45b973d39bb254817197a8bc75fe2c3defcc",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as14-66-09305",
+    "source_url": "https://images.nasa.gov/details/as14-66-09305",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1253,7 +1877,11 @@
     "query": "Apollo Moon",
     "source": "nasa_b002f33539.jpg",
     "duration": 32.0,
-    "sha256": "1cba36b92edf4bea85fb175e736b6d5b096c5954511f6430f3463d88c4bd0ad5"
+    "sha256": "1cba36b92edf4bea85fb175e736b6d5b096c5954511f6430f3463d88c4bd0ad5",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900597",
+    "source_url": "https://images.nasa.gov/details/6900597",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1261,7 +1889,11 @@
     "query": "Apollo Moon",
     "source": "nasa_fa4dea13f5.jpg",
     "duration": 32.0,
-    "sha256": "1f6218621b18ffc1911cc8b96b3c1c734e9adfdfcb2852497ebcd9f6482384c2"
+    "sha256": "1f6218621b18ffc1911cc8b96b3c1c734e9adfdfcb2852497ebcd9f6482384c2",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6901203",
+    "source_url": "https://images.nasa.gov/details/6901203",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1269,7 +1901,11 @@
     "query": "Apollo Moon",
     "source": "nasa_40b1177b07.jpg",
     "duration": 32.0,
-    "sha256": "10f658cf13a916bedff62ebbd7c0c4360837e78b2024ec1ba2bac3867ce96834"
+    "sha256": "10f658cf13a916bedff62ebbd7c0c4360837e78b2024ec1ba2bac3867ce96834",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900625",
+    "source_url": "https://images.nasa.gov/details/6900625",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1277,7 +1913,11 @@
     "query": "Apollo Moon",
     "source": "nasa_6db0515d4c.jpg",
     "duration": 32.0,
-    "sha256": "28c53ed60269f95975c43eb5d9ecaa2c94b0089d4cb74bd6ab7765236f59f7bd"
+    "sha256": "28c53ed60269f95975c43eb5d9ecaa2c94b0089d4cb74bd6ab7765236f59f7bd",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900605",
+    "source_url": "https://images.nasa.gov/details/6900605",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1285,7 +1925,11 @@
     "query": "Apollo Moon",
     "source": "nasa_4ca0d4defa.jpg",
     "duration": 32.0,
-    "sha256": "0faf090c52d16a2d33df2a79ac186d1c9d69fd1738bf6ee1d3c48b80d5f185bf"
+    "sha256": "0faf090c52d16a2d33df2a79ac186d1c9d69fd1738bf6ee1d3c48b80d5f185bf",
+    "provider": "NASA Image and Video Library",
+    "source_id": "as12-48-7099",
+    "source_url": "https://images.nasa.gov/details/as12-48-7099",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1293,7 +1937,11 @@
     "query": "Apollo Moon",
     "source": "nasa_334b26ff24.jpg",
     "duration": 32.0,
-    "sha256": "9666526faf05c7880f739a2c7cbd9f73ba697d41f1db53d179896dc82a567620"
+    "sha256": "9666526faf05c7880f739a2c7cbd9f73ba697d41f1db53d179896dc82a567620",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900587",
+    "source_url": "https://images.nasa.gov/details/6900587",
+    "source_status": "Recovered from registry; item rights not checked"
   },
   {
     "part": 6,
@@ -1301,6 +1949,10 @@
     "query": "Apollo Moon",
     "source": "nasa_7f1731f5c3.jpg",
     "duration": 32.0,
-    "sha256": "010a49575eefb2dd4d891ef55807fcb3cc46b859decab2128927e6d9104606f8"
+    "sha256": "010a49575eefb2dd4d891ef55807fcb3cc46b859decab2128927e6d9104606f8",
+    "provider": "NASA Image and Video Library",
+    "source_id": "6900617",
+    "source_url": "https://images.nasa.gov/details/6900617",
+    "source_status": "Recovered from registry; item rights not checked"
   }
 ]

@@ -11,7 +11,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
-from drift_beyond.infrastructure.media import fetch_nasa_media
+from drift_beyond.infrastructure.media import fetch_nasa_media, selected_media_source
+from drift_beyond.infrastructure.runtime_state import atomic_json
 
 THUMB_W = 1280
 THUMB_H = 720
@@ -76,7 +77,9 @@ def generate_thumbnail(episode_path: Path, out_dir: Path, *, cache_dir: Path | N
     if cache_dir is None:
         cache_dir = out_dir.parent / "assets_cache"
     bg_query = data.get("thumbnail_query") or data["scenes"][0]["query"]
-    bg_path, _ = fetch_nasa_media(bg_query, "image", cache_dir)
+    last_light = data.get("series") == "the_last_light"
+    bg_path, _ = fetch_nasa_media(bg_query, "image", cache_dir,
+                                 **({"strict": True, "require_source": True} if last_light else {}))
 
     with Image.open(bg_path).convert("RGB") as src:
         # Cover-resize to 1280x720
@@ -162,6 +165,9 @@ def generate_thumbnail(episode_path: Path, out_dir: Path, *, cache_dir: Path | N
     out_jpg = out_dir / f"{slug}_thumbnail.jpg"
     base.convert("RGB").save(out_jpg, "JPEG", quality=93, optimize=True)
     print(f"Created thumbnail -> {out_jpg}")
+    atomic_json(out_jpg.with_suffix(".source.json"), {
+        "query": bg_query, "source": bg_path.name, **selected_media_source(bg_path),
+    })
     return out_jpg
 
 

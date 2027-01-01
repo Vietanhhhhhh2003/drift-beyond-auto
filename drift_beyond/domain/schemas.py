@@ -23,6 +23,7 @@ class Scene(BaseModel):
     visual_query: NonBlank | None = None
     visual_queries: list[NonBlank] = Field(default_factory=list)
     context_visual_queries: list[NonBlank] = Field(default_factory=list)
+    source_links: list[NonBlank] = Field(default_factory=list)
     media_type: Literal["video", "image"] = "video"
     audio_sample: AudioSample | None = None
     chapter: str = ""
@@ -41,6 +42,7 @@ class Episode(BaseModel):
 
     title: NonBlank
     extended_runtime: bool = False
+    series: Literal["", "the_last_light"] = ""
     scenes: list[Scene] = Field(min_length=1)
     short_clips: list[ShortClip] = Field(default_factory=list)
     voice: NonBlank = "en-US-AndrewNeural"
@@ -61,6 +63,15 @@ class Episode(BaseModel):
     thumbnail_text: str = ""
     thumbnail_subtitle: str = ""
     channel_name: str = "Drift Beyond"
+
+    @model_validator(mode="after")
+    def require_last_light_sources(self) -> "Episode":
+        if self.series == "the_last_light" and (
+            not self.extended_runtime or not self.source_links
+            or any(not scene.source_links for scene in [*self.scenes, *self.short_clips])
+        ):
+            raise ValueError("The Last Light requires extended runtime and source links for its scenes and Shorts")
+        return self
 
 
 def validate_episode(data: Any, path: Path) -> None:

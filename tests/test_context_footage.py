@@ -290,6 +290,42 @@ class ContextFootageTests(unittest.TestCase):
                 self.assertAlmostEqual(call.kwargs["playback_rate"], 10 / 12)
                 self.assertEqual(call.kwargs["video_credit"], "Playback at 0.83x")
 
+    def test_extended_archive_splits_unavailable_long_shot_and_keeps_provenance(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            selected = []
+            def fetch(_query, kind, *args, **kwargs):
+                self.assertTrue(kwargs["require_source"])
+                if kwargs["min_duration"] > 40:
+                    raise RuntimeError("No unused footage of requested length")
+                path = root / f"archive_{len(selected)}"
+                selected.append(path)
+                return path, kind
+
+            with (
+                patch.object(sleep, "PROJECT_ROOT", root),
+                patch.object(sleep, "ensure_space_mascot"),
+                patch.object(sleep, "create_watermark_png"),
+                patch.object(sleep, "generate_space_ambient"),
+                patch.object(sleep, "create_part_overlay_png"),
+                patch.object(sleep, "fetch_nasa_media", side_effect=fetch),
+                patch.object(sleep, "selected_media_source", return_value={
+                    "source_url": "https://example.invalid/archive", "license": "Public domain",
+                    "provider": "Archive", "video_credit": "Archive",
+                }),
+                patch.object(sleep, "get_media_duration", return_value=40),
+                patch.object(sleep, "create_part_visual_loop"),
+                patch.object(sleep, "run_cmd"),
+            ):
+                sleep._render_scheduled_parts("ffmpeg", [("Ocean", "sea", root / "voice.mp3", 150)],
+                                              root, root, root / "out.mp4", extended_archive=True, write_history=False)
+            entries = json.loads((root / "out.visuals.json").read_text())
+            self.assertEqual([entry["duration"] for entry in entries], [30] * 5)
+            self.assertEqual([entry["start_frame"] for entry in entries], [n * 30 * sleep.FPS for n in range(5)])
+            self.assertEqual([entry["media_type"] for entry in entries], ["video"] * 4 + ["image"])
+            self.assertTrue(all(entry["source_url"] and entry["license"] for entry in entries))
+            self.assertFalse((root / "queue").exists())
+
     def test_rejected_short_clip_is_not_reserved_globally(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

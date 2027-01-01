@@ -7,6 +7,7 @@ from drift_beyond.paths import PROJECT_ROOT
 
 import argparse
 import asyncio
+import json
 import re
 from pathlib import Path
 
@@ -20,7 +21,8 @@ from drift_beyond.infrastructure.ffmpeg import get_media_duration, run_cmd
 from drift_beyond.infrastructure.speech import synthesize_tts
 from drift_beyond.domain.subtitles import shift_srt_entries
 from drift_beyond.rendering.mascot import detect_mascot_theme, ensure_space_mascot
-from drift_beyond.infrastructure.media import fetch_nasa_media, load_used_nasa_ids
+from drift_beyond.infrastructure.media import fetch_nasa_media, load_used_nasa_ids, selected_media_source
+from drift_beyond.infrastructure.runtime_state import atomic_json
 from drift_beyond.domain.media_selection import broader_visual_queries
 
 SHORT_W = 1080
@@ -174,6 +176,7 @@ def build_short(
     part: int = 1,
 ) -> Path:
     data = load_episode(episode_path)
+    last_light = data.get("series") == "the_last_light"
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", episode_path.stem).strip("_")
     channel_name = str(data.get("channel_name", "Drift Beyond")).strip()
     voice = data.get("voice", "en-US-AndrewNeural")
@@ -195,7 +198,7 @@ def build_short(
         chapters = all_scenes[:midpoint] if part == 1 else all_scenes[midpoint:]
         chapter_queries = [scene.get("visual_query") or scene.get("query") for scene in [*chapters, *all_scenes]]
         queries = dict.fromkeys([query, *chapter_queries])
-        selected_scenes = [{**clip, "visual_queries": [q for q in queries if q][:3]}]
+        selected_scenes = [{**clip, "visual_queries": [query] if last_light else [q for q in queries if q][:3]}]
         description = f'Watch "{video_title}" on {channel_name}.\n\n{description}'
     elif part == 2 and len(all_scenes) >= 4:
         start_scene_idx = len(all_scenes) // 2
@@ -217,6 +220,9 @@ def build_short(
     mascot_mov = ensure_space_mascot(ffmpeg_exe, cache_dir, theme=detect_mascot_theme(data)) if use_mascot else None
     hook_png = create_short_hook_overlay(hook_title, channel_name, work_dir / "hook_overlay.png")
     used_nasa_ids = load_used_nasa_ids(cache_dir / "used_nasa_ids.json")
+    source_path = out_dir / f"{slug}_{suffix}.visuals.json"
+    previous = json.loads(source_path.read_text(encoding="utf-8")) if source_path.is_file() else {}
+    sources: dict[str, list[dict]] = {}
 
     clips: list[Path] = []
     srt_blocks: list[str] = []
@@ -235,16 +241,21 @@ def build_short(
             break
 
         clip_path = work_dir / f"s_{idx:02d}.mp4"
-        if not clip_path.is_file() or not clip_path.stat().st_size:
+        source_key = str(idx)
+        if not clip_path.is_file() or not clip_path.stat().st_size or (last_light and source_key not in previous):
             media = []
+            scene_sources = []
             illustrative = False
             for query in (scene.get("visual_queries") or [scene.get("visual_query") or scene.get("query") or "deep space"]):
-                candidates = [query, *broader_visual_queries(query)]
+                candidates = dict.fromkeys([query, *scene.get("context_visual_queries", []), *broader_visual_queries(query)])
                 for candidate in candidates:
                     try:
                         visual = fetch_nasa_media(candidate, scene.get("media_type", "video"), cache_dir,
-                                                  used_ids=used_nasa_ids, strict=True)
+                                                  used_ids=used_nasa_ids, strict=True,
+                                                  **({"require_source": True} if last_light else {}))
                         media.append(visual)
+                        scene_sources.append({"source": visual[0].name, "media_type": visual[1], "query": candidate,
+                                              "illustrative": candidate != query, **selected_media_source(visual[0])})
                         illustrative = illustrative or candidate != query
                         break
                     except RuntimeError as exc:
@@ -271,6 +282,10 @@ def build_short(
                 out_mp4=temp_clip,
             )
             temp_clip.replace(clip_path)
+            previous[source_key] = scene_sources
+            atomic_json(source_path, previous)
+        if source_key in previous:
+            sources[source_key] = previous[source_key]
         clips.append(clip_path)
         actual_dur = get_media_duration(ffmpeg_exe, clip_path)
         blocks, srt_idx, srt_last_end = shift_srt_entries(
@@ -318,6 +333,15 @@ def build_short(
         ])
 
     short_tags = list(dict.fromkeys([*data.get("tags", []), "shorts", "youtubeshorts"]))
+    source_lines = list(dict.fromkeys(f"{entry.get('video_credit', entry.get('provider', 'Archive'))} — "
+                                     f"{entry['source_url']} ({entry['license']})"
+                                     for group in sources.values() for entry in group
+                                     if entry.get("source_url") and entry.get("license")))
+    if source_lines:
+        description += "\n\nVisual credits\n" + "\n".join(source_lines)
+    if last_light:
+        description += "\n\nFurther reading\n" + "\n".join(data["source_links"])
+    atomic_json(source_path, sources)
     meta_txt = out_dir / f"{slug}_{suffix}_youtube_meta.txt"
     meta_txt.write_text(
         f"TITLE:\n{short_title or hook_title} #shorts\n\n"

@@ -1,5 +1,6 @@
 """Restrained documentary graphics and sentence-aligned text cues."""
 from pathlib import Path
+from math import ceil
 from typing import TypedDict
 import re
 
@@ -11,12 +12,15 @@ STYLE_VERSION = "archive-mixed-media-v2"
 TRANSITION_SECONDS = 0.25
 
 
-def footage_plan(duration: float, max_shot: float = 16.0) -> list[tuple[str, float]]:
+def footage_plan(duration: float, max_shot: float = 16.0, *, extended_archive: bool = False) -> list[tuple[str, float]]:
     """Equal-length groups of four footage shots and one archive image: 80% by time."""
-    import math
     if duration <= 0 or max_shot <= 0:
         raise ValueError("Narration and maximum shot durations must be positive")
-    groups = max(1, math.ceil(duration / (5 * max_shot)))
+    if extended_archive:
+        groups = ceil(duration / 150)
+        step = duration / groups
+        return [shot for _ in range(groups) for shot in (("video", step * 0.8), ("image", step * 0.2))]
+    groups = ceil(duration / (5 * max_shot))
     count = groups * 5
     return [("image" if (i + 1) % 5 == 0 else "video", duration / count) for i in range(count)]
 
