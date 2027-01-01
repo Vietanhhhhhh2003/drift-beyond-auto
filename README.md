@@ -88,8 +88,9 @@ its rendered evidence, subtitles, credits and companion Shorts.
 
 `python plan_last_light_media.py` builds an offline review ledger in
 `output/the-last-light-footage.json`. It assigns different NOAA catalog IDs to
-each episode and flags shortages. The ledger is a list of candidates for footage
-review, with the live renderer checking the chosen assets and their provenance.
+each episode and flags shortages. The [production copy](planning/the_last_light_2027_01_footage.json)
+lets the renderer prioritize the selected episode's candidates and reserve the others
+for their assigned episodes. The renderer still checks the chosen assets and provenance.
 
 The historical source backfill recovers provider IDs and lookup URLs where the
 original filenames or registry support them. Recovered Pexels URLs are API

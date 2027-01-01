@@ -12,7 +12,7 @@ from drift_beyond.paths import PROJECT_ROOT
 from generate_last_light import read_plan
 
 
-def allocate(candidates: dict[int, dict[str, dict]], target: int) -> dict[int, list[dict]]:
+def allocate(candidates: dict[int, dict[str, dict]], targets: dict[int, int]) -> dict[int, list[dict]]:
     # An augmenting path can reassign assets when two episodes share a query pool.
     owners: dict[str, int] = {}
     order = sorted(candidates, key=lambda number: (len(candidates[number]), number))
@@ -28,9 +28,10 @@ def allocate(candidates: dict[int, dict[str, dict]], target: int) -> dict[int, l
                 return True
         return False
 
-    for _ in range(target):
+    for slot in range(max(targets.values(), default=0)):
         for number in order:
-            assign(number, set())
+            if slot < targets[number]:
+                assign(number, set())
     selected: dict[int, list[dict]] = {number: [] for number in candidates}
     for asset, number in owners.items():
         selected[number].append(candidates[number][asset])
@@ -51,7 +52,7 @@ def main() -> None:
     def scan(query: str) -> tuple[str, dict[str, dict]]:
         with requests.Session() as session:
             items = {}
-            for clip in noaa_video_segments(query, session, min_duration=90):
+            for clip in noaa_video_segments(query, session, min_duration=45):
                 source_id = clip["source_id"]
                 if source_id not in used and f"file:{source_id}.mp4" not in used:
                     items[source_id] = {**clip, "query": query}
@@ -68,17 +69,26 @@ def main() -> None:
                 bucket.setdefault(source_id, clip)
         candidates[number] = bucket
     target = 96
-    allocation = allocate(candidates, target)
+    long_candidates = {number: {key: clip for key, clip in bucket.items() if clip["duration"] >= 90}
+                       for number, bucket in candidates.items()}
+    allocation = allocate(long_candidates, dict.fromkeys(candidates, target))
+    allocated_ids = {clip["source_id"] for clips in allocation.values() for clip in clips}
+    shorter_candidates = {number: {key: clip for key, clip in bucket.items() if key not in allocated_ids}
+                          for number, bucket in candidates.items()}
+    supplement = allocate(shorter_candidates, {number: 2 * (target - len(clips))
+                                               for number, clips in allocation.items()})
     result = []
     for episode in episodes:
         number = episode.number
+        planned = len(allocation[number]) + len(supplement[number]) // 2
         result.append({"episode": number, "day": f"2027-01-{episode.day}", "title": episode.title,
                        "queries": queries[number], "pool_size": len(candidates[number]),
-                       "candidate_count": len(allocation[number]), "candidates": allocation[number]})
-        print(f"{number:02d} {len(allocation[number]):3d}/{target} unique clips: {episode.title}", flush=True)
+                       "planned_blocks": planned, "candidate_count": len(allocation[number]) + len(supplement[number]),
+                       "long_candidates": allocation[number], "split_candidates": supplement[number]})
+        print(f"{number:02d} {planned:3d}/{target} blocks ({len(supplement[number])} split candidates): {episode.title}", flush=True)
     atomic_json(args.out, {
         "status": "Catalog candidates only. Check actual footage, rights, credits and scientific relevance.",
-        "target": target, "minimum_source_seconds": 90, "episode_count": len(result), "episodes": result,
+        "blocks_per_episode": target, "minimum_source_seconds": 45, "episode_count": len(result), "episodes": result,
     })
 
 

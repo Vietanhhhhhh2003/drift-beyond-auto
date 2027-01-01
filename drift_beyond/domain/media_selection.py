@@ -45,7 +45,7 @@ _CONTEXT_QUERIES = (
      ('surface ocean', 'ocean offshore', 'ocean water column', 'plankton', 'water column transect')),
     (r'\b(?:midwater|marine snow|larvacean|atolla|barreleye|photophore|water column|bioluminescence|diel)\b',
      ('midwater transect', 'water column transect', 'midwater fish', 'gelatinous zooplankton',
-      'water column particles', 'deep sea plankton')),
+      'water column particles', 'deep sea plankton', 'midwater', 'pelagic')),
     (r'\b(?:sediment core|push core|bioturbation|abyssal plain|seafloor mud|baited lander)\b',
      ('seafloor transect', 'benthic transect', 'soft sediment', 'seafloor sediment', 'ROV sampling')),
     (r'\b(?:cold seep|methane seep|anacapa seep|microbial mats?)\b',

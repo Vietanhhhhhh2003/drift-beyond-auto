@@ -8,6 +8,7 @@ import os
 import random
 import re
 import threading
+from datetime import datetime, timezone
 from time import monotonic
 from functools import partial
 from html import unescape
@@ -36,7 +37,10 @@ WIKIMEDIA_API_URL = "https://commons.wikimedia.org/w/api.php"
 OPENVERSE_API_URL = "https://api.openverse.org/v1/images/"
 
 def selected_media_source(path: Path) -> dict:
-    return _NASA_SELECTED_METADATA.get(path.name, {}).copy()
+    metadata = _NASA_SELECTED_METADATA.get(path.name)
+    if not metadata:
+        return {}
+    return {**metadata, "retrieved_at": datetime.now(timezone.utc).date().isoformat()}
 
 
 def _stock_source(item: dict, provider: str) -> dict:
@@ -550,8 +554,20 @@ def _fetch_noaa_video(
 ) -> tuple[Path, str] | None:
     if media_type != "video":
         return None
-    for clip in noaa_video_segments(query, session, min_duration):
+    return _download_noaa_candidates(noaa_video_segments(query, session, min_duration), session, cache_dir,
+                                     used_ids, registry_path, record_usage)
+
+
+def _download_noaa_candidates(
+    clips: Iterator[dict], session: requests.Session, cache_dir: Path, used_ids: set[str],
+    registry_path: Path, record_usage: bool,
+) -> tuple[Path, str] | None:
+    for clip in clips:
         asset_id = clip["source_id"]
+        url = urlsplit(clip["download_url"])
+        if (url.scheme != "https" or url.hostname not in {"data.nodc.noaa.gov", "www.ncei.noaa.gov"}
+                or not url.path.lower().endswith(".mp4") or asset_id != f"noaa_{_slug_hash(url.path)}"):
+            continue
         path = cache_dir / f"{asset_id}.mp4"
         result = _download_and_register(session, clip["download_url"], path, asset_id, "video",
                                         used_ids, registry_path, record_usage, max_bytes=256 * 1024**2)
@@ -820,6 +836,7 @@ def _fetch_media_candidate(
     require_video: bool = False,
     min_duration: float = 0.0,
     prefer_archive: bool = False,
+    planned_sources: tuple[dict, ...] = (),
 ) -> tuple[Path, str]:
     """
     Download a Public Domain / CC video or image matching `query`, skipping any asset ID in `used_ids`.
@@ -842,6 +859,11 @@ def _fetch_media_candidate(
         return result
 
     if require_video:
+        if planned_sources:
+            clips = (entry for entry in planned_sources if entry["duration"] + 1 / 30 >= min_duration)
+            planned_result = _download_noaa_candidates(clips, session, cache_dir, used_ids, registry_path, record_usage)
+            if planned_result is not None:
+                return planned_result
         video_providers = [_fetch_nasa_only, _fetch_nasa_science_video] if nasa_only else (
             [_fetch_pexels_media, _fetch_pixabay_media, _fetch_nasa_only, _fetch_nasa_science_video,
              _fetch_wikimedia_video, _fetch_noaa_video, _fetch_additional_archive_video]
@@ -922,7 +944,7 @@ def similar_image(signature: str, exclusions: set[str]) -> bool:
 
 
 def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=True, *, strict=False, nasa_only=False,
-                     require_video=False, min_duration=0.0, require_source=False):
+                     require_video=False, min_duration=0.0, require_source=False, planned_sources=()):
     """Reserve globally unique sources by provider ID, file name and content hash.
 
     Strict documentary renders stop when real sources are exhausted. They never
@@ -935,8 +957,10 @@ def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=T
             excluded.update(used_ids)
         for _ in range(40):
             before_candidate = excluded.copy()
-            archive_options = {"prefer_archive": True} if require_source else {}
+            archive_options: dict[str, Any] = {"prefer_archive": True} if require_source else {}
             if require_video:
+                if planned_sources:
+                    archive_options["planned_sources"] = planned_sources
                 path, kind = _fetch_media_candidate(query, "video", cache_dir, excluded, False,
                                                    nasa_only=nasa_only, require_video=True, min_duration=min_duration,
                                                    **archive_options)

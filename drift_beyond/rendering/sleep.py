@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
 from drift_beyond.domain.schemas import load_episode
 from drift_beyond.paths import PROJECT_ROOT
 
@@ -351,6 +352,8 @@ def _render_scheduled_parts(
     extended_archive: bool = False,
     write_history: bool = True,
     original_diagram: tuple[int, str] | None = None,
+    planned_noaa: dict[str, tuple[dict, ...]] | None = None,
+    reserved_elsewhere: set[str] | None = None,
 ) -> tuple[list[str], Path | None]:
     """Render a montage of distinct visuals for each narrated part."""
     if visual_seconds <= 0:
@@ -364,7 +367,7 @@ def _render_scheduled_parts(
     chapters_meta: list[str] = []
     current_offset = 0.0
     total_parts = len(scheduled)
-    used_media_ids: set[str] = set()
+    used_media_ids: set[str] = set(reserved_elsewhere or ())
     thumb_bg_frame: Path | None = None
     manifest: list[dict] = []
     manifest_path = out_mp4.with_suffix(".visuals.json")
@@ -443,6 +446,7 @@ def _render_scheduled_parts(
                 query_key = (query, planned_type, playback_factor, frames if require_video else 0)
                 if query_key in exhausted_queries:
                     continue
+                sources = (planned_noaa or {}).get(query.casefold(), ())
                 try:
                     media_path, resolved_type = fetch_nasa_media(
                         query, "video" if require_video else "image", cache_dir,
@@ -451,6 +455,7 @@ def _render_scheduled_parts(
                         require_video=require_video,
                         min_duration=shot_duration * playback_factor if require_video else 0.0,
                         **({"require_source": True} if extended_archive else {}),
+                        **({"planned_sources": sources} if sources and require_video else {}),
                     )
                     if resolved_type != planned_type:
                         raise RuntimeError(f"Expected {planned_type}, received {resolved_type}")
@@ -502,7 +507,8 @@ def _render_scheduled_parts(
                              "media_type": resolved_type, "style_version": VISUAL_STYLE_VERSION,
                              "illustrative": illustrative, "source_label": illustration_caption or video_credit or caption,
                              **({"credit": video_credit} if video_credit else {}),
-                             **{key: metadata[key] for key in ("provider", "source_url", "source_id", "license", "license_url")
+                             **{key: metadata[key] for key in ("provider", "source_url", "source_id", "license", "license_url",
+                                                               "retrieved_at")
                                 if metadata.get(key)},
                              **({"playback_rate": playback_rate} if playback_rate != 1.0 else {})})
             atomic_json(manifest_path, manifest)
@@ -597,10 +603,22 @@ def build_long_from_episode(ep_path: Path, out_mp4: Path, *, resume: bool = Fals
     last_light = data.get("series") == "the_last_light"
     episode_number = re.search(r"_the_last_light_(\d\d)_", slug) if last_light else None
     original_diagram = (int(episode_number[1]), data["source_links"][0]) if episode_number else None
+    planned: dict[str, list[dict]] = defaultdict(list)
+    reserved_elsewhere = set()
+    plan_path = base_dir / "planning" / "the_last_light_2027_01_footage.json"
+    if episode_number and plan_path.is_file():
+        for item in json.loads(plan_path.read_text(encoding="utf-8"))["episodes"]:
+            for clip in [*item["long_candidates"], *item["split_candidates"]]:
+                if item["episode"] == int(episode_number[1]):
+                    planned[clip["query"].casefold()].append(clip)
+                else:
+                    reserved_elsewhere.add(clip["source_id"])
     chapters_meta, _ = _render_scheduled_parts(ffmpeg_exe, scheduled, work, cache_dir, out_mp4, resume=resume, cues_by_part=cues_by_part,
                                              context_queries_by_part=context_queries_by_part, limit_bitrate=extended,
                                              extended_archive=last_light, write_history=write_history,
-                                             original_diagram=original_diagram)
+                                             original_diagram=original_diagram,
+                                             planned_noaa={q: tuple(clips) for q, clips in planned.items()},
+                                             reserved_elsewhere=reserved_elsewhere)
     if extended:
         total_seconds = get_media_duration(ffmpeg_exe, out_mp4)
         if not 3 * 3600 <= total_seconds <= 5 * 3600:

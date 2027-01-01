@@ -250,9 +250,9 @@ def build_short(
                 candidates = dict.fromkeys([query, *scene.get("context_visual_queries", []), *broader_visual_queries(query)])
                 for candidate in candidates:
                     try:
+                        source_options = {"require_source": True, "require_video": True, "min_duration": dur} if last_light else {}
                         visual = fetch_nasa_media(candidate, scene.get("media_type", "video"), cache_dir,
-                                                  used_ids=used_nasa_ids, strict=True,
-                                                  **({"require_source": True} if last_light else {}))
+                                                  used_ids=used_nasa_ids, strict=True, **source_options)
                         media.append(visual)
                         scene_sources.append({"source": visual[0].name, "media_type": visual[1], "query": candidate,
                                               "illustrative": candidate != query, **selected_media_source(visual[0])})
