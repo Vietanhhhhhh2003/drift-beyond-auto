@@ -935,17 +935,18 @@ def fetch_nasa_media(query, media_type, cache_dir, used_ids=None, record_usage=T
             excluded.update(used_ids)
         for _ in range(40):
             before_candidate = excluded.copy()
+            archive_options = {"prefer_archive": True} if require_source else {}
             if require_video:
                 path, kind = _fetch_media_candidate(query, "video", cache_dir, excluded, False,
                                                    nasa_only=nasa_only, require_video=True, min_duration=min_duration,
-                                                   prefer_archive=require_source)
+                                                   **archive_options)
                 if kind != "video":
                     raise RuntimeError(f"Video footage required for {query!r}")
             elif nasa_only:
                 path, kind = _fetch_media_candidate(query, media_type, cache_dir, excluded, False, nasa_only=True)
             else:
                 path, kind = _fetch_media_candidate(query, media_type, cache_dir, excluded, False,
-                                                   prefer_archive=require_source)
+                                                   **archive_options)
             if require_source:
                 source = selected_media_source(path)
                 if (not all(source.get(key) for key in ("source_url", "license", "video_credit"))

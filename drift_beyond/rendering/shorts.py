@@ -212,7 +212,7 @@ def build_short(
     suffix = f"short_{part:02d}"
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
     work_dir = out_dir.parent / "work" / f"{slug}_{suffix}"
-    cache_dir = out_dir.parent / "assets_cache"
+    cache_dir = (PROJECT_ROOT if last_light else out_dir.parent) / "assets_cache"
     work_dir = work_dir / file_hash(episode_path)[:16]
     work_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -334,18 +334,18 @@ def build_short(
 
     short_tags = list(dict.fromkeys([*data.get("tags", []), "shorts", "youtubeshorts"]))
     source_lines = list(dict.fromkeys(f"{entry.get('video_credit', entry.get('provider', 'Archive'))} — "
-                                     f"{entry['source_url']} ({entry['license']})"
+                                     f"{entry['source_url']} ({entry.get('license_url') or entry['license']})"
                                      for group in sources.values() for entry in group
                                      if entry.get("source_url") and entry.get("license")))
     if source_lines:
-        description += "\n\nVisual credits\n" + "\n".join(source_lines)
+        description += "\n\nVisual credits (excerpts reframed for vertical video)\n" + "\n".join(source_lines)
     if last_light:
         description += "\n\nFurther reading\n" + "\n".join(data["source_links"])
     atomic_json(source_path, sources)
     meta_txt = out_dir / f"{slug}_{suffix}_youtube_meta.txt"
     meta_txt.write_text(
         f"TITLE:\n{short_title or hook_title} #shorts\n\n"
-        f"DESCRIPTION:\n{description}\n\n#shorts #space #cosmos\n\n"
+        f"DESCRIPTION:\n{description}\n\n{'#shorts #ocean #deepsea' if last_light else '#shorts #space #cosmos'}\n\n"
         f"TAGS:\n{', '.join(short_tags)}\n",
         encoding="utf-8",
     )

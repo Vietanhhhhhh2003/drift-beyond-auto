@@ -2,6 +2,13 @@
 
 Cập nhật ngày 01/01/2027, giờ Việt Nam. Phạm vi gồm hồ sơ kiếm tiền của kênh, quy trình xuất bản hiện tại và 22 phim trong [đề cương The Last Light](THE_LAST_LIGHT_2027_01.md).
 
+## Sau khi sửa quy trình
+
+- Chế độ dựng The Last Light ưu tiên cảnh dài tới 120 giây, có thể chia nhỏ thành các clip khác nhau và giữ tỷ lệ 80% theo thời gian. Mốc 4 giờ có thể cần từ khoảng 96 đoạn video dài nếu mọi nguồn đáp ứng, nhiều hơn khi phải chia. Phép tra 69 truy vấn mở rộng trả 2.940 ID chưa dùng có thời lượng ít nhất 90 giây, đã khử trùng trong danh mục. Một số truy vấn bị timeout. Các kết quả có thể chồng lặp về nội dung và chưa được phân bổ cho 22 tập.
+- Hai tập yếu nhất trong phép tra đó là tập 10 về hydrophone và tập 20 về seep. Đã thêm bối cảnh khảo sát/mapping cho tập 10 và từ khóa cảnh thảm vi sinh, seep, methane cho tập 20. Các từ khóa nói trên giúp tìm footage minh họa. Tập 10 vẫn cần bản ghi cụ thể và tập 20 vẫn cần bằng chứng đúng địa điểm Anacapa.
+- Đã bổ sung ID và đường dẫn tra cứu cho 9.455 cảnh Pexels và 536 cảnh NASA trong 15 hồ sơ lịch sử. URL Pexels cần xác thực API. Hồ sơ NASA đã khôi phục vẫn cần kiểm quyền theo tệp. Cảnh mới lấy URL gốc và credit khi nguồn cung cấp, đồng thời lưu hồ sơ cho phim dài, Shorts và thumbnail.
+- [Workflow bản nháp tháng 1](https://github.com/Vietanhhhhhh2003/drift-beyond-auto/actions/workflows/the_last_light_jan.yml) lưu checkpoint theo cảnh. [Workflow bản xem trước](https://github.com/Vietanhhhhhh2003/drift-beyond-auto/actions/workflows/the_last_light_preview.yml) dùng artifact bản nháp và xuất bản dựng để duyệt. Phần dưới ghi kết quả rà soát ban đầu.
+
 ## Kết quả
 
 - **Chưa có tập nào của The Last Light được xác nhận sẵn sàng phát hành.** Đề cương có đủ 22 suất. Không tìm thấy kịch bản tập hoàn chỉnh trong hàng đợi hoặc artifact đợt sinh kịch bản. Lần chạy theo lô thất bại do một số phân đoạn không đạt mục tiêu và nhánh dự phòng Gemini trả HTTP 404. Workflow hằng ngày trên `main` vẫn chọn hàng đợi chung và có thể tự sinh chủ đề khi hàng đợi trống. [Lần sinh kịch bản](https://github.com/Vietanhhhhhh2003/drift-beyond-auto/actions/runs/52125216685)
