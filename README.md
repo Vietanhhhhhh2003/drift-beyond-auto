@@ -86,6 +86,11 @@ with attributable source and license records. A complete script artifact is a
 review draft. Queue a script for the ordinary publishing workflow after checking
 its rendered evidence, subtitles, credits and companion Shorts.
 
+`python plan_last_light_media.py` builds an offline review ledger in
+`output/the-last-light-footage.json`. It assigns different NOAA catalog IDs to
+each episode and flags shortages. The ledger is a list of candidates for footage
+review, with the live renderer checking the chosen assets and their provenance.
+
 The historical source backfill recovers provider IDs and lookup URLs where the
 original filenames or registry support them. Recovered Pexels URLs are API
 references and do not establish individual creator credit. Recovered NASA

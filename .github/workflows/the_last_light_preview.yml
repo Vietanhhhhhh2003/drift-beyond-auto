@@ -34,6 +34,29 @@ jobs:
       - run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
           pip install -r requirements.lock
+      - name: Wait for the selected draft artifact
+        timeout-minutes: 105
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_RUN_ID: ${{ inputs.draft_run }}
+          ARTIFACT_NAME: last-light-draft-${{ inputs.episode }}-attempt-${{ inputs.draft_attempt }}
+        run: |
+          [[ "$DRAFT_RUN_ID" =~ ^[0-9]+$ ]] || exit 2
+          route="repos/$GITHUB_REPOSITORY/actions/runs/$DRAFT_RUN_ID"
+          for check in {1..105}; do
+            if gh api "$route/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | .name' |
+                 grep -Fxq -- "$ARTIFACT_NAME"; then
+              exit 0
+            fi
+            status="$(gh api "$route" --jq .status)"
+            if [[ "$status" == completed ]]; then
+              echo "Draft run completed without the selected artifact."
+              exit 1
+            fi
+            sleep 60
+          done
+          echo "The selected draft artifact did not arrive before the timeout."
+          exit 1
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
