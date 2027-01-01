@@ -2,7 +2,7 @@
   "version": 1,
   "episode": "long_20270101_030749_why_the_coldest_giant_trapped_its_own_heat.json",
   "fingerprint": "8dcb1a0eed439c7269ab167c8d433f418ac89c555029a3bca8e5e2fe71ff704c",
-  "completed": false,
+  "completed": true,
   "slots": {
     "long": {
       "rendered_files": {
